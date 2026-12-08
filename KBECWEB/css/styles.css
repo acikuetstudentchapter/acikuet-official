@@ -4290,7 +4290,7 @@ div[id*="netlify-badge"] {
    Kinetic Scroll Animations (2.0s / 2.2s Transitions & Fixed Ribbon)
    ========================================================================== */
 
-/* Persistent Top Ribbon (Permanently sticky at top as page scrolls) */
+/* Persistent Top Ribbon (Sticky White Scrolling Marquee Ticker) */
 .persistent-top-ribbon {
   position: sticky;
   top: 0;
@@ -4299,15 +4299,15 @@ div[id*="netlify-badge"] {
   height: calc(34px + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: 0;
-  padding-left: max(1.5rem, env(safe-area-inset-left));
-  padding-right: max(1.5rem, env(safe-area-inset-right));
-  background: #041d0e;
-  border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  padding-left: 0;
+  padding-right: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: none;
   z-index: 10005;
   display: flex;
   align-items: center;
-  justify-content: center;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
@@ -4316,14 +4316,75 @@ body {
   margin: 0 !important;
 }
 
-.top-ribbon-inner span {
-  font-family: var(--font-heading), 'Merriweather', Georgia, serif !important;
-  font-size: 0.95rem !important;
+.top-ribbon-inner {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.top-ribbon-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: topRibbonMarquee 32s linear infinite;
+}
+
+.persistent-top-ribbon:hover .top-ribbon-track {
+  animation-play-state: paused;
+}
+
+.top-ribbon-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.top-ribbon-inner .ribbon-item {
+  font-family: var(--font-main) !important;
+  font-size: 0.72rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.75px !important;
-  color: #ffffff !important;
-  text-transform: none !important;
-  display: inline-block !important;
+  letter-spacing: 0.12em !important;
+  color: #000000 !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.top-ribbon-inner .ribbon-icon {
+  font-size: 0.72rem;
+  color: #dc2626;
+}
+
+.top-ribbon-inner .ribbon-icon-dark {
+  font-size: 0.72rem;
+  color: #000000;
+}
+
+@keyframes topRibbonMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .top-ribbon-group {
+    gap: 1.75rem;
+    padding-right: 1.75rem;
+  }
+  .top-ribbon-inner .ribbon-item {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.09em !important;
+  }
 }
 
 /* 1. Events Section: 3-line drop-down header (2.0s duration) */
