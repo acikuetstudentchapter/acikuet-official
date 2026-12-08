@@ -174,27 +174,7 @@ function initHomepageCinematicAnimations() {
     });
   });
 
-  // 4. Message from Moderator (Card drops, photo pops, statement types out in 2.5s)
-  const modSec = document.getElementById('moderator-section');
-  const modBox = document.querySelector('.moderator-card-box');
-  const modTypeBlock = document.getElementById('moderator-type-block');
-
-  if (modSec && modBox) {
-    const modObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          modBox.classList.add('is-visible');
-          if (modTypeBlock) {
-            setTimeout(() => {
-              runSmoothTypewriter(modTypeBlock, 2600);
-            }, 300);
-          }
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
-    modObserver.observe(modSec);
-  }
+  // 4. Message from Moderator (Static card, no transition or typewriter)
 
   // 5. Message from President & Convener (Zooms from inside out over 2.5s)
   const leadersSec = document.getElementById('leaders-section');

@@ -1077,53 +1077,13 @@ section {
   text-align: center;
 }
 
-/* Staggered Animation Sequence for Moderator: 1. Text -> 2. Photo -> 3. Meta below */
-.moderator-anim-content {
-  opacity: 1;
-  transform: none;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
-}
-
-.moderator-anim-photo {
-  opacity: 1;
-  transform: none;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s, opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
-  will-change: transform, opacity;
-}
-
+/* Static Moderator Card (No transition/animation) */
+.moderator-anim-content,
+.moderator-anim-photo,
 .moderator-anim-meta {
-  opacity: 1;
-  transform: none;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.44s, opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.44s;
-  will-change: transform, opacity;
-}
-
-.moderator-card-box:not(.is-visible) .moderator-anim-content {
-  opacity: 0;
-  transform: translateY(25px);
-}
-
-.moderator-card-box:not(.is-visible) .moderator-anim-photo {
-  opacity: 0;
-  transform: scale(0.94);
-}
-
-.moderator-card-box:not(.is-visible) .moderator-anim-meta {
-  opacity: 0;
-  transform: translateY(15px);
-}
-
-.moderator-card-box.is-visible .moderator-anim-content,
-.moderator-card-box.is-visible .moderator-anim-photo,
-.moderator-card-box.is-visible .moderator-anim-meta {
-  opacity: 1;
-  transform: none;
-}
-
-.moderator-card-box.is-visible .moderator-anim-meta {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 .moderator-img {
@@ -1304,53 +1264,64 @@ section {
 .footer-social-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1.5rem;
+  gap: 1rem;
 }
 
 .footer-social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  background: #ffffff;
-  padding: 0.52rem 1.05rem;
-  border-radius: var(--radius-sm);
-  color: var(--text-dark) !important;
-  font-size: 0.9rem;
-  font-weight: 700;
-  border: 1.5px solid #d5cebf !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: var(--transition);
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  color: #111827 !important;
+  font-size: 1.35rem;
+  box-shadow: none !important;
+  transition: transform 0.25s ease, color 0.25s ease;
 }
 
 [data-theme="dark"] .footer-social-link {
-  background: #111e30;
-  border-color: #334155 !important;
+  background: transparent !important;
+  border: none !important;
   color: #e2e8f0 !important;
 }
 
 .footer-social-link i {
-  color: var(--text-dark) !important;
-  font-size: 0.95rem;
-  transition: var(--transition);
+  color: inherit !important;
+  font-size: 1.35rem !important;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .footer-social-link:hover {
-  background: #000000 !important;
-  border-color: var(--text-dark) !important;
-  color: #ffffff !important;
-  transform: translateY(-2px);
+  background: transparent !important;
+  border: none !important;
+  color: #15803D !important;
+  transform: translateY(-2px) scale(1.08);
 }
 
 .footer-social-link:hover i {
-  color: #ffffff !important;
+  color: #15803D !important;
 }
 
-/* Right 4 Columns */
+/* Right Directory Columns (3 Columns: Navigation, About Us, Department Coordinates) */
 .footer-right-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.1fr 1.35fr;
-  gap: 2rem;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1121px) {
+  .footer-right-columns:has(> div:nth-child(4)) {
+    grid-template-columns: 1fr 1fr 1.1fr 1.35fr;
+    gap: 2rem;
+  }
 }
 
 .footer-col-title {
@@ -1415,23 +1386,24 @@ section {
 }
 
 .footer-bottom-legal {
-  border-top: 1.5px solid var(--border-light);
+  border-top: 1px solid var(--border-light);
   padding-top: 1.75rem;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
-  text-align: center;
-  gap: 0.45rem;
-  font-size: 0.92rem;
-  color: var(--text-dark);
-  font-weight: 700;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  font-size: 0.88rem;
+  color: #052E16;
+  font-weight: 500;
   width: 100%;
+  text-align: left;
 }
 
 .footer-bottom-legal strong {
   color: var(--text-dark);
-  font-weight: 900;
+  font-weight: 800;
 }
 
 [data-theme="dark"] .footer-bottom-legal {
@@ -1441,8 +1413,42 @@ section {
 
 .footer-bottom-legal p,
 .footer-bottom-legal div {
-  text-align: center;
-  width: 100%;
+  text-align: left;
+  width: auto;
+  margin: 0;
+}
+
+.footer-bottom-legal .footer-designed-by {
+  margin-left: auto;
+  text-align: right;
+  font-weight: 700;
+  color: #052E16;
+}
+
+.footer-bottom-legal .footer-designed-by a {
+  color: #052E16;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footer-bottom-legal .footer-designed-by a:hover {
+  color: #15803D;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-bottom-legal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-bottom-legal p,
+  .footer-bottom-legal div,
+  .footer-bottom-legal .footer-designed-by {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
 }
 
 /* ==========================================================================
@@ -4598,35 +4604,16 @@ body {
   width: 28px;
 }
 
-/* 4. Moderator Section (Box drops with impact, photo and meta appear, text types out) */
-.moderator-card-box {
-  opacity: 0;
-  transform: translateY(-60px) scale(0.96);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
-}
-.moderator-card-box.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.moderator-anim-photo {
-  opacity: 0;
-  transform: scale(0.8) rotate(-2deg);
-  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s, opacity 0.7s ease 0.2s;
-}
-.moderator-card-box.is-visible .moderator-anim-photo {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-}
-
-.moderator-anim-meta {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, opacity 0.6s ease 0.35s;
-}
+/* 4. Moderator Section (Static card, no transition) */
+.moderator-card-box,
+.moderator-card-box.is-visible,
+.moderator-anim-photo,
+.moderator-card-box.is-visible .moderator-anim-photo,
+.moderator-anim-meta,
 .moderator-card-box.is-visible .moderator-anim-meta {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* 5. Executive Voice Cards (Left card from left, right card from right, statement types out) */
