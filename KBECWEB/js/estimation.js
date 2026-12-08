@@ -21,24 +21,24 @@
 
   // Authority Color Palette (Atelier White & Warm Beige System)
   const authorityColors = {
-    'Public Works Department (PWD)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'RAJUK': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'RAJUK / MoHPW': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'MoHPW / RAJUK': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'Department of Environment (DoE)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'DoE / MoEFCC': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'FSCD / Ministry of Home Affairs': { bg: '#FBF9F5', text: '#7C2D12', border: '#D8D3C9' },
-    'Local Government Engineering Department (LGED)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'Roads and Highways Department (RHD)': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'MoHPW / National Assembly': { bg: '#FBF9F5', text: '#374151', border: '#E7E5DE' },
-    'Housing and Building Research Institute (HBRI)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'Ministry of Housing and Public Works': { bg: '#FBF9F5', text: '#374151', border: '#E7E5DE' },
-    'Central Procurement Technical Unit (CPTU) / IMED': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'National Parliament of Bangladesh': { bg: '#FBF9F5', text: '#374151', border: '#E7E5DE' },
-    'Chittagong Development Authority (CDA)': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'National Parliament / CDA': { bg: '#F4F1EA', text: '#6F5C3E', border: '#D8D3C9' },
-    'Khulna Development Authority (KDA)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' },
-    'Local Government Division (LGD)': { bg: '#FAF8F4', text: '#182B1F', border: '#D8D3C9' }
+    'Public Works Department (PWD)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'RAJUK': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'RAJUK / MoHPW': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'MoHPW / RAJUK': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'Department of Environment (DoE)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'DoE / MoEFCC': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'FSCD / Ministry of Home Affairs': { bg: '#F6F1E7', text: '#7C2D12', border: '#CFC3AE' },
+    'Local Government Engineering Department (LGED)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'Roads and Highways Department (RHD)': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'MoHPW / National Assembly': { bg: '#F6F1E7', text: '#3F342A', border: '#DDD3C1' },
+    'Housing and Building Research Institute (HBRI)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'Ministry of Housing and Public Works': { bg: '#F6F1E7', text: '#3F342A', border: '#DDD3C1' },
+    'Central Procurement Technical Unit (CPTU) / IMED': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'National Parliament of Bangladesh': { bg: '#F6F1E7', text: '#3F342A', border: '#DDD3C1' },
+    'Chittagong Development Authority (CDA)': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'National Parliament / CDA': { bg: '#E8DFCF', text: '#6F5C3E', border: '#CFC3AE' },
+    'Khulna Development Authority (KDA)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' },
+    'Local Government Division (LGD)': { bg: '#EDE5D7', text: '#5C4932', border: '#CFC3AE' }
   };
 
   // Route Definitions
@@ -270,13 +270,13 @@
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1.5rem; background: #ffffff; border: 2px dashed #cbd5e1;">
-          <i class="fa-solid fa-file-circle-xmark" style="font-size: 3rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1.5rem; background: #FBF8F2; border: 2px dashed #DFD5C3;">
+          <i class="fa-solid fa-file-circle-xmark" style="font-size: 3rem; color: #CABB9F; margin-bottom: 1rem;"></i>
           <h3 style="font-size: 1.5rem; font-weight: 800; color: #000000; margin-bottom: 0.5rem;">No Matching Documents Found</h3>
-          <p style="color: #64748b; font-size: 1rem; max-width: 500px; margin: 0 auto 1.5rem;">
+          <p style="color: #6E5F4E; font-size: 1rem; max-width: 500px; margin: 0 auto 1.5rem;">
             No government codes or rate schedules matched your search query "${state.searchQuery}". Try searching for keywords like "RCC", "Beam", "DAP", "BNBC", "Pile", or "Tile".
           </p>
-          <button class="btn-clear-search" onclick="document.getElementById('doc-search-clear').click();" style="background: #182B1F; color: #ffffff; border: 2px solid #000000; padding: 0.65rem 1.5rem; font-weight: 700; cursor: pointer;">
+          <button class="btn-clear-search" onclick="document.getElementById('doc-search-clear').click();" style="background: #5C4932; color: #ffffff; border: 2px solid #000000; padding: 0.65rem 1.5rem; font-weight: 700; cursor: pointer;">
             Reset Search Filters
           </button>
         </div>
@@ -285,7 +285,7 @@
     }
 
     grid.innerHTML = filtered.map(d => {
-      const authStyle = authorityColors[d.authority] || { bg: '#f1f5f9', text: '#334155', border: '#cbd5e1' };
+      const authStyle = authorityColors[d.authority] || { bg: '#EDE5D7', text: '#3F342A', border: '#DFD5C3' };
 
       return `
         <article class="doc-card" id="card-${d.id}" data-id="${d.id}">
@@ -335,14 +335,14 @@
       const content = document.getElementById('doc-modal-content');
       if (!modal || !content) return;
 
-      const authStyle = authorityColors[doc.authority] || { bg: '#f1f5f9', text: '#334155', border: '#cbd5e1' };
+      const authStyle = authorityColors[doc.authority] || { bg: '#EDE5D7', text: '#3F342A', border: '#DFD5C3' };
 
       // Render connected documents tags
       const connectedHtml = (doc.connections && doc.connections.length > 0)
         ? doc.connections.map(c => {
           return `<span class="modal-conn-tag" onclick="window.filterByConnection('${escapeHTML(c)}')"><i class="fa-solid fa-link"></i> ${escapeHTML(c)}</span>`;
         }).join('')
-        : '<span style="color: #64748b; font-style: italic;">No specific cross-connections indexed.</span>';
+        : '<span style="color: #6E5F4E; font-style: italic;">No specific cross-connections indexed.</span>';
 
       content.innerHTML = `
         <div class="modal-header-banner">
@@ -357,10 +357,10 @@
           <h2 style="font-family: 'Merriweather', serif; font-size: 1.6rem; font-weight: 900; color: #000000; margin-bottom: 0.35rem; line-height: 1.3;">
             ${escapeHTML(doc.title_en)}
           </h2>
-          <div style="font-size: 1.1rem; font-weight: 700; color: #182B1F; margin-bottom: 0.75rem;">
+          <div style="font-size: 1.1rem; font-weight: 700; color: #5C4932; margin-bottom: 0.75rem;">
             ${escapeHTML(doc.title_bn)}
           </div>
-          <div style="font-family: 'Space Mono', monospace; font-size: 0.82rem; color: #475569; background: #f8fafc; padding: 0.4rem 0.75rem; border: 1px solid #e2e8f0; display: inline-block;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 0.82rem; color: #57493B; background: #F3ECE0; padding: 0.4rem 0.75rem; border: 1px solid #DDD3C1; display: inline-block;">
             Item ID: <strong>${doc.id}</strong> | Directory: ${escapeHTML(doc.category)}
           </div>
         </div>
@@ -368,25 +368,25 @@
         <div class="modal-body-content" style="padding: 1.5rem 0;">
           <div style="margin-bottom: 1.5rem;">
             <h4 style="font-size: 1.05rem; font-weight: 800; color: #000000; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">
-              <i class="fa-solid fa-compass-drafting" style="color: #182B1F;"></i> Technical Scope &amp; Applicable Clauses
+              <i class="fa-solid fa-compass-drafting" style="color: #5C4932;"></i> Technical Scope &amp; Applicable Clauses
             </h4>
-            <p style="font-size: 0.98rem; line-height: 1.7; color: #1e293b; background: #f8fafc; padding: 1.25rem; border-left: 4px solid #182B1F; border: 1px solid #e2e8f0; border-left-width: 4px;">
+            <p style="font-size: 0.98rem; line-height: 1.7; color: #2B2118; background: #F3ECE0; padding: 1.25rem; border-left: 4px solid #5C4932; border: 1px solid #DDD3C1; border-left-width: 4px;">
               ${escapeHTML(doc.scope)}
             </p>
           </div>
 
           <div style="margin-bottom: 1.5rem;">
             <h4 style="font-size: 1.05rem; font-weight: 800; color: #000000; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">
-              <i class="fa-solid fa-calculator" style="color: #182B1F;"></i> Rate Analysis &amp; BOQ Connection
+              <i class="fa-solid fa-calculator" style="color: #5C4932;"></i> Rate Analysis &amp; BOQ Connection
             </h4>
-            <p style="font-size: 0.98rem; line-height: 1.7; color: #1e293b; background: #FAF8F4; padding: 1.25rem; border-left: 4px solid #182B1F; border: 1px solid #D8D3C9; border-left-width: 4px;">
+            <p style="font-size: 0.98rem; line-height: 1.7; color: #2B2118; background: #EDE5D7; padding: 1.25rem; border-left: 4px solid #5C4932; border: 1px solid #CFC3AE; border-left-width: 4px;">
               ${escapeHTML(doc.rate_application)}
             </p>
           </div>
 
           <div style="margin-bottom: 1.5rem;">
             <h4 style="font-size: 1.05rem; font-weight: 800; color: #000000; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">
-              <i class="fa-solid fa-diagram-project" style="color: #182B1F;"></i> Interconnected Government Documents (${doc.connections.length})
+              <i class="fa-solid fa-diagram-project" style="color: #5C4932;"></i> Interconnected Government Documents (${doc.connections.length})
             </h4>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
               ${connectedHtml}
@@ -398,7 +398,7 @@
           <a href="${doc.source_url}" target="_blank" rel="noopener noreferrer" class="btn-doc-download" style="padding: 0.85rem 1.75rem; font-size: 1.05rem;">
             <i class="fa-solid fa-cloud-arrow-down"></i> Download Official Gazette PDF
           </a>
-          <button type="button" class="btn-modal-close" onclick="window.closeDocModal()" style="background: #ffffff; color: #000000; border: 2px solid #000000; padding: 0.85rem 1.5rem; font-weight: 800; cursor: pointer;">
+          <button type="button" class="btn-modal-close" onclick="window.closeDocModal()" style="background: #FBF8F2; color: #000000; border: 2px solid #000000; padding: 0.85rem 1.5rem; font-weight: 800; cursor: pointer;">
             Close Window
           </button>
         </div>
@@ -660,7 +660,7 @@
               <td>Ch. 16, Subhead 1, 4, 6</td>
               <td class="text-right">${document.getElementById('part6-cost')?.innerText || ''}</td>
             </tr>
-            <tr style="background: #f8fafc; font-weight: bold;">
+            <tr style="background: #F3ECE0; font-weight: bold;">
               <td colspan="3">NET DIRECT CIVIL &amp; MEP ESTIMATE</td>
               <td class="text-right">${document.getElementById('direct-total-cost')?.innerText || ''}</td>
             </tr>

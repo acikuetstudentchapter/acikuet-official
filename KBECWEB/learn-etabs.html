@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FAF8F4">
+  <meta name="theme-color" content="#F6F1E7">
   <title>ACI KUET Student Chapter | CSI ETABS Master Roadmap</title>
   <meta name="description" content="Complete civil engineering learning roadmap for CSI ETABS 21: Zero to Pro for beginners and Beginner to Pro for BNBC 2020 high-rise structural design. Department of Civil Engineering, KUET.">
   <link rel="canonical" href="https://acikuet.vercel.app/learn-etabs.html">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=10.0">
+  <link rel="stylesheet" href="css/styles.css?v=11.0">
   <style>
     .roadmap-track-switch {
       display: flex;
@@ -28,9 +28,9 @@
       flex-wrap: wrap;
     }
     .track-btn {
-      background: #ffffff;
+      background: #FBF8F2;
       border: 2px solid #000000;
-      color: #182B1F;
+      color: #5C4932;
       padding: 1.15rem 2.25rem;
       font-size: 1.1rem;
       font-weight: 800;
@@ -39,18 +39,18 @@
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.9);
+      box-shadow: none;
       transition: all 0.2s ease;
     }
     .track-btn:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 4px 12px rgba(60, 45, 28, 0.12);
     }
     .track-btn.active {
-      background: #182B1F;
+      background: #5C4932;
       color: #ffffff;
-      border-color: #182B1F;
-      box-shadow: 4px 4px 0px rgba(24, 43, 31, 0.6);
+      border-color: #5C4932;
+      box-shadow: 4px 4px 0px rgba(92, 73, 50, 0.6);
     }
     .track-pane {
       display: none;
@@ -64,12 +64,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .video-hero-card {
-      background: #000000;
-      border: 2px solid #000000;
+      background: #241C15;
+      border: 1px solid #5C4932;
       border-radius: 0;
       padding: 1.5rem;
       color: #ffffff;
-      box-shadow: 8px 8px 0px rgba(24, 43, 31, 0.14);
+      box-shadow: 8px 8px 0px rgba(92, 73, 50, 0.14);
       margin-bottom: 3.5rem;
     }
     .video-aspect-wrap {
@@ -77,8 +77,8 @@
       padding-bottom: 56.25%; /* 16:9 */
       height: 0;
       overflow: hidden;
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: #241C15;
+      border: 1px solid #3F342A;
     }
     .video-aspect-wrap iframe {
       position: absolute;
@@ -89,10 +89,10 @@
       border: 0;
     }
     .milestone-step {
-      background: #ffffff;
-      border: 1.5px solid #182B1F;
-      border-left: 6px solid #182B1F;
-      box-shadow: 0 4px 16px rgba(24, 43, 31, 0.08);
+      background: #FBF8F2;
+      border: 1.5px solid #5C4932;
+      border-left: 6px solid #5C4932;
+      box-shadow: 0 4px 16px rgba(92, 73, 50, 0.08);
       padding: 2rem 2.25rem;
       margin-bottom: 2rem;
       border-radius: 0;
@@ -100,9 +100,9 @@
     }
     .milestone-badge {
       display: inline-block;
-      background: #FAF8F4;
-      color: #182B1F;
-      border: 1px solid #D8D3C9;
+      background: #EDE5D7;
+      color: #5C4932;
+      border: 1px solid #CFC3AE;
       font-family: 'Space Mono', monospace;
       font-size: 0.82rem;
       font-weight: 700;
@@ -113,16 +113,16 @@
       font-family: 'Merriweather', serif;
       font-size: 1.35rem;
       font-weight: 900;
-      color: #182B1F;
+      color: #5C4932;
       margin-bottom: 0.75rem;
     }
     .pro-tip-box {
-      background: #f8fafc;
+      background: #F3ECE0;
       border-left: 4px solid #ca8a04;
       padding: 1.25rem 1.5rem;
       margin-top: 1.25rem;
       font-size: 0.92rem;
-      color: #334155;
+      color: #3F342A;
       line-height: 1.65;
     }
     .interactive-checklist {
@@ -138,13 +138,13 @@
       align-items: center;
       gap: 0.75rem;
       font-size: 0.95rem;
-      color: #1e293b;
+      color: #2B2118;
       font-weight: 500;
     }
     .interactive-checklist input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: #182B1F;
+      accent-color: #5C4932;
       cursor: pointer;
     }
   </style>
@@ -259,16 +259,16 @@
   </section>
 
   <!-- Main Roadmap Content Container -->
-  <section style="background: #ffffff; padding: 4rem 0 6rem;">
+  <section style="background: #F6F1E7; padding: 4rem 0 6rem;">
     <div class="container" style="max-width: 1050px;">
 
       <!-- Track Switcher -->
       <div style="text-align: center;">
-        <span style="color: #182B1F; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Choose Your Learning Trajectory</span>
-        <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 900; color: #182B1F; margin-top: 0.35rem;">
+        <span style="color: #5C4932; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Choose Your Learning Trajectory</span>
+        <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 900; color: #5C4932; margin-top: 0.35rem;">
           Select Your Current Expertise Level
         </h2>
-        <p style="color: #64748b; font-size: 1rem; margin-top: 0.35rem;">
+        <p style="color: #6E5F4E; font-size: 1rem; margin-top: 0.35rem;">
         Whether you are opening ETABS for the very first time or seeking mastery in real-world structural consultancy and high-rise modeling, choose your roadmap track below:
         </p>
       </div>
@@ -291,27 +291,27 @@
         <div class="video-hero-card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <span style="background: #182B1F; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Most-Viewed Beginner Guide</span>
+              <span style="background: #5C4932; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Most-Viewed Beginner Guide</span>
               <h3 style="font-size: 1.25rem; font-weight: 800; margin-top: 0.35rem; color: #ffffff;">ETABS Full Structural Modeling Course: From Scratch to Full Building</h3>
             </div>
-            <div style="font-size: 0.85rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
+            <div style="font-size: 0.85rem; color: #CABB9F; font-family: 'Space Mono', monospace;">
               <i class="fa-solid fa-eye"></i> 1.2M+ Views &bull; Curated for Undergrads
             </div>
           </div>
           <div class="video-aspect-wrap">
             <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLzje_yq4m4q7Q9mUv5Z3d9Jg0h4E9l-g8" title="ETABS Beginner Course" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0.85rem; line-height: 1.5;">
+          <p style="font-size: 0.88rem; color: #DFD5C3; margin-top: 0.85rem; line-height: 1.5;">
             <strong>Video Overview:</strong> Complete walkthrough from a blank screen to grid definition, member drafting, support assignment, and 3D deformation viewing.
           </p>
         </div>
 
         <!-- Humanized Step-by-Step Roadmap (Bengali + Technical Terms) -->
         <div style="margin-bottom: 2.5rem;">
-          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #182B1F; margin-bottom: 0.75rem;">
+          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #5C4932; margin-bottom: 0.75rem;">
             Architecting Your First Complete 3D Building Model from Scratch
           </h3>
-          <p style="font-size: 1.02rem; color: #334155; line-height: 1.75;">
+          <p style="font-size: 1.02rem; color: #3F342A; line-height: 1.75;">
             When approaching computational structural modeling for the first time, complex coordinate systems and menus can feel daunting. This structured milestone roadmap breaks down every step into intuitive civil engineering logic.
           </p>
         </div>
@@ -320,8 +320,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 01 &bull; System Setup</span>
           <h4 class="milestone-title">Unit Configuration &amp; Architectural Grid Definition</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Upon launching ETABS, first verify <strong>Display Units</strong> (US Customary or Metric SI). Define exact column coordinate intersections and vertical story levels:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Upon launching ETABS, first verify <strong>Display Units</strong> (US Customary or Metric SI). Define exact column coordinate intersections and vertical story levels:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Define Base to Plinth Level (GL to PL: 4 to 6 ft) as the foundation tie-beam elevation</li>
@@ -329,7 +329,7 @@
             <li><input type="checkbox"> Activate Master Story and Similar Story editing modes to streamline repetitive floor drafting</li>
           </ul>
           <div class="pro-tip-box">
-          <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #182B1F;"><strong>KUET Senior Tip:</strong> Never round off architectural grid dimensions casually. Always cross-check centerline offsets with architectural AutoCAD drawings before placing structural columns.</div>
+          <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #5C4932;"><strong>KUET Senior Tip:</strong> Never round off architectural grid dimensions casually. Always cross-check centerline offsets with architectural AutoCAD drawings before placing structural columns.</div>
           </div>
         </div>
 
@@ -337,8 +337,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 02 &bull; Materials</span>
           <h4 class="milestone-title">Material Property Definition: Concrete &amp; Rebar Grades</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Structural capacity is governed by specified materials. Define characteristic compressive strength and steel yield properties under <strong>Define &gt; Material Properties</strong>:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Structural capacity is governed by specified materials. Define characteristic compressive strength and steel yield properties under <strong>Define &gt; Material Properties</strong>:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Concrete Grade: 20 MPa / 25 MPa / 4000 psi (Modulus of Elasticity: Ec = 4700√f'c MPa per ACI 318)</li>
@@ -351,8 +351,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 03 &bull; Frame Modeling</span>
           <h4 class="milestone-title">Structural Modeling: Columns, Beams &amp; Floor Slabs</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Begin with initial preliminary structural cross-sections based on standard span-to-depth ratios:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Begin with initial preliminary structural cross-sections based on standard span-to-depth ratios:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Place column sections at grid intersections using the Quick Draw Columns tool</li>
@@ -366,8 +366,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 04 &bull; Load Assignment</span>
           <h4 class="milestone-title">Gravity Load Application: Dead, Live, Floor Finish &amp; Partition Walls</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">ETABS automatically computes concrete member self-weights based on material density. Superimposed dead and live loads must be applied manually per BNBC 2020 Part 6:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">ETABS automatically computes concrete member self-weights based on material density. Superimposed dead and live loads must be applied manually per BNBC 2020 Part 6:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Floor Finish (FF): 25 to 30 psf (1.2 to 1.5 kN/m²) uniform dead load on slabs</li>
@@ -380,7 +380,7 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 05 &bull; Quality Audit</span>
           <h4 class="milestone-title">Geometric Integrity Audit &amp; Analysis Execution</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
             <li><input type="checkbox"> Navigate to Analyze &gt; Check Model to verify zero element overlaps and joint alignment tolerance</li>
           </p>
           <ul class="interactive-checklist">
@@ -389,7 +389,7 @@
             <li><input type="checkbox"> Inspect the animated 3D Deformed Shape to verify overall structural equilibrium and joint continuity</li>
           </ul>
           <div class="pro-tip-box">
-          <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #182B1F;"><strong>Common Beginner Pitfall:</strong> If an animated frame shows disconnected beams flying off, your joints did not snap properly to grid intersections. Re-align joint coordinates before reading bending moments!</div>
+          <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #5C4932;"><strong>Common Beginner Pitfall:</strong> If an animated frame shows disconnected beams flying off, your joints did not snap properly to grid intersections. Re-align joint coordinates before reading bending moments!</div>
           </div>
         </div>
 
@@ -404,26 +404,26 @@
         <div class="video-hero-card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <span style="background: #182B1F; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Top Industry Lecture</span>
+              <span style="background: #5C4932; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Top Industry Lecture</span>
               <h3 style="font-size: 1.25rem; font-weight: 800; margin-top: 0.35rem; color: #ffffff;">BNBC 2020 Multi-Storey Building Seismic &amp; Wind Design Masterclass</h3>
             </div>
-            <div style="font-size: 0.85rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
+            <div style="font-size: 0.85rem; color: #CABB9F; font-family: 'Space Mono', monospace;">
               <i class="fa-solid fa-graduation-cap"></i> Senior Structural Consultancy Level
             </div>
           </div>
           <div class="video-aspect-wrap">
             <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLzje_yq4m4q4B5E8B1b0fJb8_h7p6A8v1" title="BNBC 2020 Advanced ETABS Design" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0.85rem; line-height: 1.5;">
+          <p style="font-size: 0.88rem; color: #DFD5C3; margin-top: 0.85rem; line-height: 1.5;">
             <strong>Lecture Overview:</strong> Comprehensive procedure for BNBC 2020 Equivalent Static, Response Spectrum scaling, Diaphragm assignment, and P-Delta stability analysis.
           </p>
         </div>
 
         <div style="margin-bottom: 2.5rem;">
-          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #182B1F; margin-bottom: 0.75rem;">
+          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #5C4932; margin-bottom: 0.75rem;">
             Core Workflows of Professional Structural Consultancy Engineers
           </h3>
-          <p style="font-size: 1.02rem; color: #334155; line-height: 1.75;">
+          <p style="font-size: 1.02rem; color: #3F342A; line-height: 1.75;">
             Structural engineering extends far beyond gravity frame modeling. Real-world high-rise towers in Bangladesh must be rigorously designed against cyclone winds, seismic ground motions, and non-linear second-order lateral drift:
           </p>
         </div>
@@ -432,8 +432,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 01 &bull; Code Formulation</span>
           <h4 class="milestone-title">Rigid Diaphragm Modeling &amp; Lateral Mass Source Definition</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">To ensure floor slabs distribute horizontal seismic and wind forces across resisting lateral vertical elements like a monolithic rigid plate:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">To ensure floor slabs distribute horizontal seismic and wind forces across resisting lateral vertical elements like a monolithic rigid plate:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Assign Rigid Diaphragms (Assign &gt; Shell &gt; Diaphragms &gt; D1) across every floor slab plane</li>
@@ -446,8 +446,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 02 &bull; Lateral Loads</span>
           <h4 class="milestone-title">BNBC 2020 Wind Tunnel Parameters &amp; Response Spectrum Functions</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Assign windward and leeward pressures alongside spectral accelerations based on local geotechnical and tectonic zone coefficients:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Assign windward and leeward pressures alongside spectral accelerations based on local geotechnical and tectonic zone coefficients:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> <strong>Wind Load (BNBC 2020):</strong> Basic Wind Speed V = 63 m/s (Khulna), Exposure Category B or C, Gust Effect Factor G = 0.85</li>
@@ -460,8 +460,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 03 &bull; Stiffness Modifiers</span>
           <h4 class="milestone-title">P-Delta Geometric Non-Linearity &amp; Cracked Section Property Modifiers</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">During lateral seismic excursions, micro-cracks form in concrete, reducing effective cross-sectional stiffness. ACI 318 and BNBC mandate moment of inertia modifiers:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">During lateral seismic excursions, micro-cracks form in concrete, reducing effective cross-sectional stiffness. ACI 318 and BNBC mandate moment of inertia modifiers:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Column Moment of Inertia Modifier: <strong>I22 = 0.70, I33 = 0.70</strong></li>
@@ -475,8 +475,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 04 &bull; Serviceability &amp; Drift</span>
           <h4 class="milestone-title">Story Drift Limits &amp; Torsional Irregularity Audit</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Beyond strength, lateral drift must be strictly constrained to prevent cladding failure, glass breakage, and human discomfort:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Beyond strength, lateral drift must be strictly constrained to prevent cladding failure, glass breakage, and human discomfort:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Maximum Inelastic Story Drift: <strong>Δm = 0.7 · R · Δs ≤ 0.04 hsx</strong> (BNBC 2020 limit)</li>
@@ -489,8 +489,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 05 &bull; Member Design</span>
           <h4 class="milestone-title">Reinforced Concrete Frame Design &amp; Longitudinal Steel Optimization</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Initiating <strong>Design &gt; Concrete Frame Design &gt; Start Design Check</strong> generates required longitudinal rebar area (Ast) across all critical sections:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Initiating <strong>Design &gt; Concrete Frame Design &gt; Start Design Check</strong> generates required longitudinal rebar area (Ast) across all critical sections:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Column Reinforcement Ratio: <strong>1.0% ≤ ρ ≤ 4.0%</strong> (Never exceed 4% in practice to prevent concrete placement rebar congestion)</li>
@@ -498,7 +498,7 @@
             <li><input type="checkbox"> Shear wall Pier and Spandrel reinforcement detailing with special boundary elements where compressive strains exceed 0.002</li>
           </ul>
           <div class="pro-tip-box">
-          <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #182B1F;"><strong>Consultancy Interview Pro-Tip:</strong> If a column fails in an engineering test, interviewers will ask: "Do you increase concrete grade or column dimensions?" In tall buildings, increasing column depth along the weak axis is exponentially more effective due to the cubic inertia term (b·h³/12)!</div>
+          <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #5C4932;"><strong>Consultancy Interview Pro-Tip:</strong> If a column fails in an engineering test, interviewers will ask: "Do you increase concrete grade or column dimensions?" In tall buildings, increasing column depth along the weak axis is exponentially more effective due to the cubic inertia term (b·h³/12)!</div>
           </div>
         </div>
 
@@ -521,9 +521,9 @@
         <div class="footer-left-club-intro">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
             <img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #182B1F;">ACI KUET Student Chapter</h3>
+            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #5C4932;">ACI KUET Student Chapter</h3>
           </div>
-          <p style="color: #182B1F; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
+          <p style="color: #5C4932; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
             Rooted in the Department of Civil Engineering at KUET and chartered by the American Concrete Institute (ACI), the ACI KUET Student Chapter is a dynamic platform for aspiring civil and materials engineers. We strive to cultivate hands-on innovation, sustainable construction practices, and leadership.
           </p>
           <div class="footer-social-row">
@@ -572,8 +572,8 @@
           <div>
             <h4 class="footer-col-title">Department address</h4>
             <div class="footer-location-block">
-              <i class="fa-solid fa-location-dot" style="color: #182B1F; font-size: 1.15rem; margin-top: 3px;"></i>
-              <p style="color: #182B1F; font-size: 0.92rem; line-height: 1.6; font-weight: 500;">
+              <i class="fa-solid fa-location-dot" style="color: #5C4932; font-size: 1.15rem; margin-top: 3px;"></i>
+              <p style="color: #5C4932; font-size: 0.92rem; line-height: 1.6; font-weight: 500;">
                 Department of Civil Engineering<br>
                 Khulna University of Engineering &amp; Technology (KUET)<br>
                 Teligati, Khulna-9203, Bangladesh.
@@ -590,7 +590,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=10.0"></script>
+  <script src="js/app.js?v=11.0"></script>
   <script>
     function switchTrack(track) {
       const btnZero = document.getElementById('btn-track-zero');

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FAF8F4">
+  <meta name="theme-color" content="#F6F1E7">
   <title>ACI KUET Student Chapter | CSI SAP2000 Master Roadmap</title>
   <meta name="description" content="Civil engineering learning roadmap for CSI SAP2000: Finite Element Analysis (FEM), Space Trusses, Bridge Girders, and Culverts. Department of Civil Engineering, KUET.">
   <link rel="canonical" href="https://acikuet.vercel.app/learn-sap2000.html">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=10.0">
+  <link rel="stylesheet" href="css/styles.css?v=11.0">
   <style>
     .roadmap-track-switch {
       display: flex;
@@ -28,9 +28,9 @@
       flex-wrap: wrap;
     }
     .track-btn {
-      background: #ffffff;
+      background: #FBF8F2;
       border: 2px solid #000000;
-      color: #182B1F;
+      color: #5C4932;
       padding: 1.15rem 2.25rem;
       font-size: 1.1rem;
       font-weight: 800;
@@ -39,18 +39,18 @@
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.9);
+      box-shadow: none;
       transition: all 0.2s ease;
     }
     .track-btn:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 4px 12px rgba(60, 45, 28, 0.12);
     }
     .track-btn.active {
-      background: #182B1F;
+      background: #5C4932;
       color: #ffffff;
-      border-color: #182B1F;
-      box-shadow: 4px 4px 0px rgba(24, 43, 31, 0.6);
+      border-color: #5C4932;
+      box-shadow: 4px 4px 0px rgba(92, 73, 50, 0.6);
     }
     .track-pane {
       display: none;
@@ -64,12 +64,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .video-hero-card {
-      background: #000000;
-      border: 2px solid #000000;
+      background: #241C15;
+      border: 1px solid #5C4932;
       border-radius: 0;
       padding: 1.5rem;
       color: #ffffff;
-      box-shadow: 8px 8px 0px rgba(24, 43, 31, 0.14);
+      box-shadow: 8px 8px 0px rgba(92, 73, 50, 0.14);
       margin-bottom: 3.5rem;
     }
     .video-aspect-wrap {
@@ -77,8 +77,8 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: #241C15;
+      border: 1px solid #3F342A;
     }
     .video-aspect-wrap iframe {
       position: absolute;
@@ -89,10 +89,10 @@
       border: 0;
     }
     .milestone-step {
-      background: #ffffff;
-      border: 1.5px solid #182B1F;
-      border-left: 6px solid #182B1F;
-      box-shadow: 0 4px 16px rgba(24, 43, 31, 0.08);
+      background: #FBF8F2;
+      border: 1.5px solid #5C4932;
+      border-left: 6px solid #5C4932;
+      box-shadow: 0 4px 16px rgba(92, 73, 50, 0.08);
       padding: 2rem 2.25rem;
       margin-bottom: 2rem;
       border-radius: 0;
@@ -100,9 +100,9 @@
     }
     .milestone-badge {
       display: inline-block;
-      background: #FAF8F4;
-      color: #182B1F;
-      border: 1px solid #D8D3C9;
+      background: #EDE5D7;
+      color: #5C4932;
+      border: 1px solid #CFC3AE;
       font-family: 'Space Mono', monospace;
       font-size: 0.82rem;
       font-weight: 700;
@@ -113,16 +113,16 @@
       font-family: 'Merriweather', serif;
       font-size: 1.35rem;
       font-weight: 900;
-      color: #182B1F;
+      color: #5C4932;
       margin-bottom: 0.75rem;
     }
     .pro-tip-box {
-      background: #f8fafc;
+      background: #F3ECE0;
       border-left: 4px solid #ca8a04;
       padding: 1.25rem 1.5rem;
       margin-top: 1.25rem;
       font-size: 0.92rem;
-      color: #334155;
+      color: #3F342A;
       line-height: 1.65;
     }
     .interactive-checklist {
@@ -138,13 +138,13 @@
       align-items: center;
       gap: 0.75rem;
       font-size: 0.95rem;
-      color: #1e293b;
+      color: #2B2118;
       font-weight: 500;
     }
     .interactive-checklist input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: #182B1F;
+      accent-color: #5C4932;
       cursor: pointer;
     }
   </style>
@@ -259,16 +259,16 @@
   </section>
 
   <!-- Main Roadmap Content Container -->
-  <section style="background: #ffffff; padding: 4rem 0 6rem;">
+  <section style="background: #F6F1E7; padding: 4rem 0 6rem;">
     <div class="container" style="max-width: 1050px;">
 
       <!-- Track Switcher -->
       <div style="text-align: center;">
-        <span style="color: #182B1F; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Choose Your Learning Trajectory</span>
-        <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 900; color: #182B1F; margin-top: 0.35rem;">
+        <span style="color: #5C4932; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Choose Your Learning Trajectory</span>
+        <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 900; color: #5C4932; margin-top: 0.35rem;">
           Select Your Current Expertise Level
         </h2>
-        <p style="color: #64748b; font-size: 1rem; margin-top: 0.35rem;">
+        <p style="color: #6E5F4E; font-size: 1rem; margin-top: 0.35rem;">
         Whether you are learning SAP2000 for the first time or performing advanced dynamic analysis on bridges and space frames, choose your roadmap track below:
         </p>
       </div>
@@ -288,26 +288,26 @@
         <div class="video-hero-card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <span style="background: #182B1F; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Most-Viewed SAP2000 Beginner Guide</span>
+              <span style="background: #5C4932; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Most-Viewed SAP2000 Beginner Guide</span>
               <h3 style="font-size: 1.25rem; font-weight: 800; margin-top: 0.35rem; color: #ffffff;">SAP2000 Complete Structural Analysis Tutorial: From Trusses to Frames</h3>
             </div>
-            <div style="font-size: 0.85rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
+            <div style="font-size: 0.85rem; color: #CABB9F; font-family: 'Space Mono', monospace;">
               <i class="fa-solid fa-eye"></i> 850K+ Views &bull; Curated for Undergrads
             </div>
           </div>
           <div class="video-aspect-wrap">
             <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLzje_yq4m4q79jHjP6w7mP0V-wQ6e7L" title="SAP2000 Beginner Course" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0.85rem; line-height: 1.5;">
+          <p style="font-size: 0.88rem; color: #DFD5C3; margin-top: 0.85rem; line-height: 1.5;">
             <strong>Video Overview:</strong> Step-by-step demonstration of nodal coordinates, member drafting, joint moment releases for pin-jointed trusses, and deflection verification.
           </p>
         </div>
 
         <div style="margin-bottom: 2.5rem;">
-          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #182B1F; margin-bottom: 0.75rem;">
+          <h3 style="font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 900; color: #5C4932; margin-bottom: 0.75rem;">
             Why Civil Engineers Must Master SAP2000
           </h3>
-          <p style="font-size: 1.02rem; color: #334155; line-height: 1.75;">
+          <p style="font-size: 1.02rem; color: #3F342A; line-height: 1.75;">
             While ETABS specializes in multi-storey regular building systems, <strong>CSI SAP2000 is the universal finite element solver for all civil infrastructure</strong> - including industrial roof trusses, space frames, footover bridges, box culverts, and water reservoirs. Follow the structured milestones below:
           </p>
         </div>
@@ -315,7 +315,7 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 01 &bull; Fundamentals</span>
           <h4 class="milestone-title">Node Coordinates, Grid Systems & Boundary Support Setup</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
             SAP2000 operates on a rigorous node-based finite element formulation. Modeling begins with establishing precise joint coordinates in global space (X, Y, Z).
           </p>
           <ul class="interactive-checklist">
@@ -328,7 +328,7 @@
         <div class="milestone-step">
           <span class="milestone-badge">Step 02 &bull; Truss Analysis</span>
           <h4 class="milestone-title">Creating Ideal Pin-Jointed Truss Members via Internal Moment Releases (M22 &amp; M33)</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
             By fundamental mechanics, ideal truss members carry zero bending moments - only pure axial tension or compression.
           </p>
           <ul class="interactive-checklist">
@@ -337,15 +337,15 @@
             <li><input type="checkbox"> Run structural analysis to inspect Axial Force Diagrams (AFD) and distinguish compression versus tension members</li>
           </ul>
           <div class="pro-tip-box">
-          <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #182B1F;"><strong>KUET Lab Tip:</strong> If you omit moment releases on truss members, SAP2000 treats them as rigid frame joints, generating erroneous parasitic bending moments!</div>
+          <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; color: #5C4932;"><strong>KUET Lab Tip:</strong> If you omit moment releases on truss members, SAP2000 treats them as rigid frame joints, generating erroneous parasitic bending moments!</div>
           </div>
         </div>
 
         <div class="milestone-step">
           <span class="milestone-badge">Step 03 &bull; Continuous Beams</span>
           <h4 class="milestone-title">Continuous Beam Modeling & Moment Distribution Verification</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Verify theoretical continuous beam solutions calculated via Moment Distribution and Slope Deflection methods directly in SAP2000:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Verify theoretical continuous beam solutions calculated via Moment Distribution and Slope Deflection methods directly in SAP2000:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Model multi-span continuous beams subject to uniformly distributed (UDL) and concentrated loads</li>
@@ -362,17 +362,17 @@
         <div class="video-hero-card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <span style="background: #182B1F; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Master-Level Bridge Engineering</span>
+              <span style="background: #5C4932; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; text-transform: uppercase;">Master-Level Bridge Engineering</span>
               <h3 style="font-size: 1.25rem; font-weight: 800; margin-top: 0.35rem; color: #ffffff;">Prestressed Concrete Girder Bridge &amp; Moving Vehicle Load Analysis</h3>
             </div>
-            <div style="font-size: 0.85rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
+            <div style="font-size: 0.85rem; color: #CABB9F; font-family: 'Space Mono', monospace;">
               <i class="fa-solid fa-graduation-cap"></i> RHD / AASHTO Standards
             </div>
           </div>
           <div class="video-aspect-wrap">
             <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLzje_yq4m4q7u1V6B5L7E1a3_W1p4A9b" title="Advanced SAP2000 Bridge Design" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0.85rem; line-height: 1.5;">
+          <p style="font-size: 0.88rem; color: #DFD5C3; margin-top: 0.85rem; line-height: 1.5;">
             <strong>Lecture Overview:</strong> Comprehensive procedure for applying AASHTO HL-93 moving truck loads per RHD bridge design standards and finite element shell meshing.
           </p>
         </div>
@@ -380,8 +380,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 01 &bull; Bridge Engineering</span>
           <h4 class="milestone-title">Moving Vehicle Load Analysis & Traffic Lane Definition (AASHTO HL-93 / BS 5400)</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Bridge engineering standards require generating maximum moment and shear envelopes as vehicular traffic moves across defined lanes:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Bridge engineering standards require generating maximum moment and shear envelopes as vehicular traffic moves across defined lanes:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Define traffic lane geometry and vehicular travel paths (Define &gt; Moving Loads &gt; Lanes)</li>
@@ -393,7 +393,7 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 02 &bull; Shell Meshing</span>
           <h4 class="milestone-title">RCC Box Culverts, Water Reservoirs & Surface Shell Meshing</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
             Rigorous finite element modeling of plates and walls requires adequate element discretization and aspect ratio control:
           </p>
           <ul class="interactive-checklist">
@@ -406,8 +406,8 @@
         <div class="milestone-step">
           <span class="milestone-badge">Pro Step 03 &bull; Dynamic Analysis</span>
           <h4 class="milestone-title">Modal Analysis, Natural Frequencies & Seismic Time-History Simulation</h4>
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">
-          <p style="font-size: 0.98rem; color: #334155; line-height: 1.7;">Verify structural natural frequencies to ensure aerodynamic resonance and excessive wind vortex shedding are prevented:</p>
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">
+          <p style="font-size: 0.98rem; color: #3F342A; line-height: 1.7;">Verify structural natural frequencies to ensure aerodynamic resonance and excessive wind vortex shedding are prevented:</p>
           </p>
           <ul class="interactive-checklist">
             <li><input type="checkbox"> Eigenvector versus Load-Dependent Ritz Vector formulation for rapid modal convergence</li>
@@ -434,9 +434,9 @@
         <div class="footer-left-club-intro">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
             <img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #182B1F;">ACI KUET Student Chapter</h3>
+            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #5C4932;">ACI KUET Student Chapter</h3>
           </div>
-          <p style="color: #182B1F; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
+          <p style="color: #5C4932; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
             Department of Civil Engineering, Khulna University of Engineering &amp; Technology (KUET). Fostering analytical rigor and computational civil engineering mastery.
           </p>
                   <div class="footer-social-row">
@@ -468,7 +468,7 @@
           </div>
           <div>
             <h4 class="footer-col-title">Coordinates</h4>
-            <p style="font-size: 0.9rem; line-height: 1.6; color: #182B1F; font-weight: 500;">
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #5C4932; font-weight: 500;">
               KUET, Teligati, Khulna-9203<br>
               <strong>Email:</strong> aci.kuetsc@gmail.com
             </p>
@@ -482,7 +482,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=10.0"></script>
+  <script src="js/app.js?v=11.0"></script>
   <script>
     function switchTrack(track) {
       const btnZero = document.getElementById('btn-track-zero');

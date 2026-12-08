@@ -9,28 +9,28 @@
   <link rel="icon" href="favicon.ico">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #e7ece9; color: #192c24; font: 1rem/1.45 system-ui,sans-serif; }
-    header { display:flex; align-items:center; gap:.8rem; padding:.8rem clamp(1rem,3vw,3rem); background:#fff; border-bottom:1px solid #c7d1cc; }
+    body { margin: 0; background: #EDE5D7; color: #2B2118; font: 1rem/1.45 system-ui,sans-serif; }
+    header { display:flex; align-items:center; gap:.8rem; padding:.8rem clamp(1rem,3vw,3rem); background: #FBF8F2; border-bottom:1px solid #DDD3C1; }
     header img { width:52px; height:42px; object-fit:contain; }
     h1 { font-size:1.2rem; margin:0; }
-    header small { color:#4a6456; }
+    header small { color:#6E5F4E; }
     main { display:grid; grid-template-columns:minmax(15rem,19rem) minmax(0,1fr); min-height:calc(100svh - 72px); }
-    aside { padding:1.3rem; background:#f8faf9; border-inline-end:1px solid #c7d1cc; }
+    aside { padding:1.3rem; background:#F6F1E7; border-inline-end:1px solid #DDD3C1; }
     label { display:block; margin:0 0 .9rem; font-weight:650; }
     select,button,a { font:inherit; color:inherit; }
-    select,button,.action { min-height:44px; padding:.45rem .65rem; border:1px solid #9cab9f; border-radius:6px; background:white; }
+    select,button,.action { min-height:44px; padding:.45rem .65rem; border:1px solid #CFC3AE; border-radius:6px; background:white; }
     select { display:block; width:100%; margin-top:.25rem; }
     button,.action { cursor:pointer; }
     .actions { display:flex; gap:.45rem; flex-wrap:wrap; }
     .action { display:inline-flex; align-items:center; text-decoration:none; }
-    :focus-visible { outline:3px solid #087648; outline-offset:2px; }
+    :focus-visible { outline:3px solid #5C4932; outline-offset:2px; }
     #stage { min-width:0; padding:18px; display:flex; flex-direction:column; align-items:center; gap:.65rem; overflow:auto; }
     output { font:600 .875rem/1.5 system-ui,sans-serif; }
-    #screen { position:relative; flex:none; box-shadow:0 0 0 4px #28342d, 0 6px 18px #132b1929; background:white; }
+    #screen { position:relative; flex:none; box-shadow:0 0 0 4px #3B2F23, 0 6px 18px #132b1929; background:white; }
     iframe { position:absolute; inset:0 auto auto 0; border:0; transform-origin:top left; background:white; }
     @media(max-width:700px) {
       main { display:block; }
-      aside { padding:.8rem 1rem; border-bottom:1px solid #c7d1cc; }
+      aside { padding:.8rem 1rem; border-bottom:1px solid #DDD3C1; }
       .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
       label { margin-bottom:.55rem; }
       .page-field { grid-column:1/-1; }
