@@ -3018,13 +3018,11 @@ body:not([data-theme="dark"]) th {
   color: #cbd5e1;
 }
 
-/* Dual Team Leaders Grid */
+/* Website Team Centered Lead Grid */
 .webteam-dual-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem;
-  align-items: stretch;
+  display: flex;
   justify-content: center;
+  align-items: stretch;
   margin-bottom: 2.5rem;
 }
 
@@ -3033,6 +3031,7 @@ body:not([data-theme="dark"]) th {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  max-width: 560px;
 }
 
 .webteam-lead-wrapper .webteam-card-container {
