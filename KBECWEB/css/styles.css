@@ -635,16 +635,16 @@ a {
   }
 }
 
-/* High-Grade Dark Film Overlay: Rich vignette so white text pops completely */
+/* Soft Whitish-Cream Atelier Veil: Bright, airy photography without dark gloom */
 .hero-photo-banner::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 17, 32, 0.88) 0%,
-    rgba(4, 13, 24, 0.82) 40%,
-    rgba(0, 5, 12, 0.94) 100%
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(251, 248, 242, 0.25) 45%,
+    rgba(246, 241, 231, 0.46) 100%
   );
   z-index: 1;
 }
@@ -664,7 +664,7 @@ a {
   line-height: 1.05;
   color: #ffffff !important;
   margin-bottom: 1.25rem;
-  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 4px 26px rgba(28, 21, 14, 0.68), 0 2px 8px rgba(28, 21, 14, 0.55);
   min-height: 1.15em;
   display: inline-block;
   white-space: nowrap !important;
@@ -1941,10 +1941,12 @@ section {
   }
   .brand-aci, .brand-kuet { font-size: 1.08rem !important; }
   .brand-sub { font-size: 0.78rem !important; letter-spacing: 0.3px !important; }
-  .hero-photo-motto {
-    font-size: clamp(1.15rem, 4.8vw, 1.45rem) !important;
+  .hero-photo-motto,
+  .hero-photo-banner .hero-photo-motto,
+  .hero-photo-banner .chapter-motto {
+    font-size: clamp(1.35rem, 6.2vw, 2.05rem) !important;
     letter-spacing: -0.5px !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
   }
   .hero-photo-sub { font-size: 0.95rem !important; margin-bottom: 0.85rem !important; }
   .hero-photo-tagline { font-size: 0.88rem !important; line-height: 1.5 !important; padding: 0 0.5rem !important; }
@@ -1954,7 +1956,9 @@ section {
 
 @media (max-width: 380px) {
   /* Extra refinement for Galaxy S23 (360px) and iPhone SE (375px) */
-  .hero-photo-motto { font-size: 1.22rem !important; line-height: 1.15 !important; white-space: nowrap !important; }
+  .hero-photo-motto,
+  .hero-photo-banner .hero-photo-motto,
+  .hero-photo-banner .chapter-motto { font-size: clamp(1.22rem, 5.8vw, 1.75rem) !important; line-height: 1.15 !important; white-space: normal !important; }
   .hero-photo-sub { font-size: 0.85rem !important; margin-bottom: 0.75rem !important; }
   .hero-photo-tagline { font-size: 0.80rem !important; line-height: 1.45 !important; }
   .navbar-container { padding: 0 0.65rem !important; }
@@ -2570,7 +2574,7 @@ body:not([data-theme="dark"]) th {
 .hero-photo-tagline {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+  text-shadow: 0 4px 24px rgba(28, 21, 14, 0.68), 0 2px 8px rgba(28, 21, 14, 0.55) !important;
 }
 
 /* Moderator Social & Scholar Profiles */
@@ -5453,7 +5457,15 @@ button.nav-link {
   .cuet-table-responsive { min-width: 0; max-width: 100%; overflow-x: auto; }
 }
 @media screen and (max-width: 640px) {
-  .hero-photo-banner { min-height: clamp(25rem, 68svh, 37rem); }
+  .hero-photo-banner { min-height: clamp(24rem, 64svh, 35rem); }
+  .hero-photo-banner .hero-photo-motto,
+  .hero-photo-banner .chapter-motto {
+    white-space: normal !important;
+    font-size: clamp(1.5rem, 6.2vw, 2.2rem) !important;
+    line-height: 1.15 !important;
+    max-width: 100%;
+    padding: 0 0.75rem;
+  }
   .hero-photo-banner .hero-photo-tagline { font-size: 1rem !important; }
   .hero-photo-actions { gap: .6rem; }
   .hero-photo-actions a { padding-inline: .8rem; }
@@ -5477,7 +5489,7 @@ button.nav-link {
 
 .hero-photo-banner .chapter-motto {
   margin: 0;
-  font-size: clamp(1.5rem, 7vw, 4.8rem) !important;
+  font-size: clamp(1.35rem, 6.4vw, 4.6rem) !important;
 }
 @media (prefers-reduced-motion: no-preference) {
   .chapter-motto > span {
