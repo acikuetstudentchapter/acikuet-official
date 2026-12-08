@@ -287,7 +287,7 @@ a {
 }
 
 .nav-brand-logo-box {
-  background: #FBF8F2 !important; /* Solid white background guarantees logo lines & truss stay 100% visible even in dark mode */
+  background: #FFFFFF !important; /* Solid pure white background guarantees logo lines & truss stay crisp */
   padding: 6px 10px;
   border-radius: 6px;
   display: flex;
@@ -305,14 +305,14 @@ a {
 }
 
 [data-theme="dark"] .nav-brand-logo-box {
-  background: #FBF8F2 !important; /* Solid crisp white backing ensures logo lines/truss stay 100% visible in dark mode */
+  background: #FFFFFF !important; /* Solid pure white backing ensures logo lines/truss stay crisp */
   border-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
 }
 
 /* Ensure official logo ALWAYS has a clean solid white backing in dark mode across all pages */
 [data-theme="dark"] .nav-brand-logo {
-  background: #FBF8F2 !important;
+  background: #FFFFFF !important;
   border-radius: 6px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
@@ -1248,6 +1248,18 @@ section {
 }
 
 /* Left Column */
+.footer-left-club-intro img[src*="aci-kuet-official-logo"] {
+  background: #FFFFFF !important;
+  padding: 6px 10px;
+  border: 1px solid #DDD3C1;
+  box-shadow: 0 2px 10px rgba(60, 45, 28, 0.08);
+  height: 58px !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
 .footer-left-club-intro h3 {
   font-size: 1.35rem;
   font-weight: 900;
@@ -1255,7 +1267,19 @@ section {
   margin-bottom: 1rem;
 }
 
-[data-theme="dark"] .footer-left-club-intro h3 {
+[data-theme="dark"] .footer-left-club-intro img[src*="aci-kuet-official-logo"] {
+  background: #FFFFFF !important;
+  padding: 6px 10px;
+  border: 1px solid #DDD3C1;
+  box-shadow: 0 2px 10px rgba(60, 45, 28, 0.08);
+  height: 58px !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-left-club-intro h3 {
   color: #ffffff;
 }
 
