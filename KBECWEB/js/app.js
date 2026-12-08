@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHomepageCinematicAnimations();
   initContactForm();
   initAllNetlifyForms();
+  initCookieNotice();
+  initCookiePageControls();
 });
 
 // Suppress Netlify HUD & Injected Badges
@@ -538,46 +540,93 @@ function initCertificateVerifier() {
 
   if (!btn || !input || !resultCard) return;
 
-  input.form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const certId = input.value.trim().toUpperCase();
-    if (!certId) {
-      alert('Please enter a valid Certificate ID (e.g. ACI-KUET-2026-001 or REINFORCE-1.0-042)');
-      return;
-    }
+  function makeEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderLookup(rawId) {
+    const certId = (rawId || '').trim().toUpperCase();
+    if (!certId) return;
 
     const cert = VERIFIED_CERTIFICATES[certId];
+    resultCard.style.display = 'block';
+    resultCard.replaceChildren();
+
+    const slip = makeEl('div', 'atelier-ledger-slip');
+    const head = makeEl('div', 'atelier-ledger-head');
+
     if (cert) {
-      resultCard.style.display = 'block';
-      resultCard.innerHTML = `
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-          <h4 style="color: #16a34a; font-size: 1.15rem; font-weight: 800;">
-            <i class="fa-solid fa-circle-check"></i> Matching record
-          </h4>
-          <span style="background: #16a34a; color: #fff; padding: 0.2rem 0.6rem; border-radius: 0; font-size: 0.75rem; font-weight: 700;">ID match</span>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.9rem;">
-          <div><strong>Recipient:</strong> ${escapeHtml(cert.recipient)}</div>
-          <div><strong>Roll / Affiliation:</strong> ${escapeHtml(cert.roll)}</div>
-          <div><strong>Event / Program:</strong> ${escapeHtml(cert.event)}</div>
-          <div><strong>Issue Date:</strong> ${escapeHtml(cert.issueDate)}</div>
-        </div>
-        <div style="margin-top: 1rem; font-size: 0.78rem; color: #64748b;">
-          Compare these details with your certificate. For written confirmation, contact the chapter.
-        </div>
-      `;
+      head.appendChild(makeEl('span', 'atelier-ledger-eyebrow', 'Archival Record Match'));
+      head.appendChild(makeEl('span', 'atelier-ledger-status', 'Verified Active'));
+      slip.appendChild(head);
+
+      const cols = makeEl('div', 'atelier-ledger-cols');
+
+      const c1 = makeEl('div', 'atelier-ledger-cell');
+      c1.appendChild(makeEl('div', 'atelier-ledger-key', 'Recipient'));
+      c1.appendChild(makeEl('div', 'atelier-ledger-val', cert.recipient));
+      c1.appendChild(makeEl('div', 'atelier-ledger-sub', 'KUET Civil · ' + cert.roll));
+
+      const c2 = makeEl('div', 'atelier-ledger-cell');
+      c2.appendChild(makeEl('div', 'atelier-ledger-key', 'Distinction'));
+      c2.appendChild(makeEl('div', 'atelier-ledger-val', cert.event));
+      c2.appendChild(makeEl('div', 'atelier-ledger-sub', cert.status));
+
+      const c3 = makeEl('div', 'atelier-ledger-cell');
+      c3.appendChild(makeEl('div', 'atelier-ledger-key', 'Issuance'));
+      c3.appendChild(makeEl('div', 'atelier-ledger-val', cert.issueDate));
+      const idCode = makeEl('div', 'atelier-ledger-sub', certId);
+      idCode.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+      c3.appendChild(idCode);
+
+      cols.append(c1, c2, c3);
+      slip.appendChild(cols);
     } else {
-      resultCard.style.display = 'block';
-      resultCard.innerHTML = `
-        <div style="color: #dc2626; font-weight: 700;">
-          <i class="fa-solid fa-triangle-exclamation"></i> No matching record
-        </div>
-        <p style="font-size: 0.88rem; color: #64748b; margin-top: 0.5rem;">
-          No record matches ID "<strong>${escapeHtml(certId)}</strong>". Please verify the code or contact ACI KUET Academic Secretariat.
-        </p>
-      `;
+      head.appendChild(makeEl('span', 'atelier-ledger-eyebrow', 'Archival Lookup Result'));
+      head.appendChild(makeEl('span', 'atelier-ledger-status is-missing', 'No Matching Record'));
+      slip.appendChild(head);
+
+      const body = makeEl('div', 'atelier-ledger-cell');
+      body.style.borderRight = 'none';
+      body.appendChild(
+        makeEl(
+          'div',
+          'atelier-ledger-sub',
+          'No departmental certificate matches identifier "' + certId + '". Verify the printed characters or write to aci.kuetsc@gmail.com for manual archival confirmation.'
+        )
+      );
+      slip.appendChild(body);
     }
+
+    resultCard.appendChild(slip);
+  }
+
+  if (input.form) {
+    input.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renderLookup(input.value);
+    });
+  }
+
+  document.querySelectorAll('[data-sample-cert]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const sample = chip.getAttribute('data-sample-cert') || '';
+      input.value = sample;
+      renderLookup(sample);
+    });
   });
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialCert = params.get('cert') || params.get('id');
+    if (initialCert) {
+      input.value = initialCert;
+      renderLookup(initialCert);
+    }
+  } catch (e) {}
 }
 
 function initContactForm() {
@@ -610,17 +659,17 @@ function initContactForm() {
         throw new Error('Submission declined');
       }
       form.innerHTML = `
-        <div style="background: #f0fdf4; border: 2px solid #166534; padding: 2.5rem 2rem; text-align: center; border-radius: 0; box-shadow: 0 4px 14px rgba(22, 101, 52, 0.08);">
-          <div style="font-size: 3rem; color: #166534; margin-bottom: 1rem;">
+        <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 2.5rem 2rem; text-align: center; border-radius: 0;">
+          <div style="font-size: 2.5rem; color: #182B1F; margin-bottom: 1rem;">
             <i class="fa-solid fa-circle-check"></i>
           </div>
-          <h4 style="font-size: 1.4rem; font-weight: 800; color: #166534; margin-bottom: 0.6rem;">
+          <h4 style="font-size: 1.4rem; font-weight: 700; color: #182B1F; margin-bottom: 0.6rem;">
             Message submitted
           </h4>
-          <p style="color: #0f172a; font-size: 0.98rem; line-height: 1.7; max-width: 500px; margin: 0 auto 1.25rem;">
+          <p style="color: #1C1D1F; font-size: 0.98rem; line-height: 1.7; max-width: 500px; margin: 0 auto 1.25rem;">
             Thank you for contacting the chapter. The committee can reply using the email address you provided.
           </p>
-          <div style="font-size: 0.85rem; color: #64748b; font-weight: 600;">
+          <div style="font-size: 0.85rem; color: #6F5C3E; font-weight: 600;">
             Department of Civil Engineering &bull; Khulna University of Engineering &amp; Technology
           </div>
         </div>
@@ -695,14 +744,14 @@ function initAllNetlifyForms() {
       .then(response => {
         if (!response.ok) throw new Error('Submission declined');
         f.innerHTML = `
-          <div style="background: #f0fdf4; border: 2px solid #166534; padding: 2rem 1.5rem; text-align: center; border-radius: 0;">
-            <div style="font-size: 2.5rem; color: #166534; margin-bottom: 0.75rem;">
+          <div style="background: #FAF8F4; border: 1.5px solid #182B1F; padding: 2rem 1.5rem; text-align: center; border-radius: 0;">
+            <div style="font-size: 2.25rem; color: #182B1F; margin-bottom: 0.75rem;">
               <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h4 style="font-size: 1.3rem; font-weight: 800; color: #166534; margin-bottom: 0.5rem;">
+            <h4 style="font-size: 1.3rem; font-weight: 700; color: #182B1F; margin-bottom: 0.5rem;">
               ${cfg.title}
             </h4>
-            <p style="color: #0f172a; font-size: 0.95rem; line-height: 1.6; margin: 0 auto;">
+            <p style="color: #1C1D1F; font-size: 0.95rem; line-height: 1.6; margin: 0 auto;">
               ${cfg.msg}
             </p>
           </div>
@@ -931,9 +980,9 @@ function setOfficerFilter(cat, btn) {
   });
   if (btn) {
     btn.classList.add('active');
-    btn.style.background = '#166534';
+    btn.style.background = '#182B1F';
     btn.style.color = '#ffffff';
-    btn.style.borderColor = '#166534';
+    btn.style.borderColor = '#182B1F';
   }
   filterOfficers();
 }
@@ -1028,8 +1077,8 @@ function handleMemberVerification(e) {
 function updateMemberAccessUI(isAuth, roll) {
   const triggers = document.querySelectorAll('.member-gate-trigger');
   triggers.forEach(t => {
-    t.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #22c55e;"></i> Unlocked: Download PDF';
-    t.style.background = '#166534';
+    t.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #CABB9F;"></i> Unlocked: Download PDF';
+    t.style.background = '#182B1F';
     t.style.color = '#ffffff';
   });
 }
@@ -1161,3 +1210,236 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+/* ==========================================================================
+   First-Visit Swiss Split Cookie Notice Modal & Cookie Policy Page Controls
+   (Concept 03: KUET Photo Left + 3-Col Hairline Spec Grid + Toggles Right)
+   ========================================================================== */
+const ACIKUET_COOKIE_SEEN_KEY = 'acikuet_cookie_notice_v1';
+const ACIKUET_COOKIE_PREFS_KEY = 'acikuet_cookie_prefs_v1';
+
+function readCookiePrefs() {
+  try {
+    const raw = localStorage.getItem(ACIKUET_COOKIE_PREFS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        calculator: parsed.calculator !== false,
+        media: parsed.media !== false
+      };
+    }
+  } catch (e) {}
+  return { calculator: true, media: true };
+}
+
+function writeCookiePrefs(prefs) {
+  try {
+    localStorage.setItem(ACIKUET_COOKIE_PREFS_KEY, JSON.stringify({
+      essential: true,
+      calculator: Boolean(prefs.calculator),
+      media: Boolean(prefs.media),
+      updatedAt: new Date().toISOString()
+    }));
+    localStorage.setItem(ACIKUET_COOKIE_SEEN_KEY, '1');
+  } catch (e) {}
+}
+
+function showAcikuetCookieModal(forceShow) {
+  if (!document.body || document.getElementById('acikuet-cookie-notice')) return;
+  if (!forceShow) {
+    try {
+      if (localStorage.getItem(ACIKUET_COOKIE_SEEN_KEY) === '1') return;
+      if (new URLSearchParams(window.location.search).get('cookie_dismissed') === '1') return;
+    } catch (e) {}
+    const path = (window.location.pathname || '').toLowerCase();
+    if (/\/(cookies|cookie-policy|404|mobile-preview|color-palettes)(?:\.html)?\/?$/.test(path)) {
+      return;
+    }
+  }
+
+  const prefs = readCookiePrefs();
+  const prevOverflow = document.body.style.overflowY;
+  const prevFocus = document.activeElement;
+  let closed = false;
+
+  function el(tag, cls, txt) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  }
+
+  const overlay = el('div', 'acikuet-cookie-notice');
+  overlay.id = 'acikuet-cookie-notice';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'acikuet-cookie-title');
+
+  const dialog = el('div', 'acikuet-cookie-dialog');
+  dialog.tabIndex = -1;
+
+  // Left Photographic Panel
+  const media = el('div', 'acikuet-cookie-media');
+  const img = el('img', 'acikuet-cookie-img');
+  img.src = 'images/hero-group-photo.webp';
+  img.alt = 'ACI KUET Student Chapter Cohort';
+  img.decoding = 'async';
+  media.appendChild(img);
+  media.appendChild(el('div', 'acikuet-cookie-scrim'));
+  media.appendChild(el('p', 'acikuet-cookie-media-eyebrow', '00 / PRIVACY STANDARD'));
+
+  const mediaCopy = el('div', 'acikuet-cookie-media-copy');
+  mediaCopy.appendChild(el('h3', 'acikuet-cookie-media-title', 'Privacy First Engineering.'));
+  mediaCopy.appendChild(el('p', 'acikuet-cookie-media-sub', 'Zero behavioral ad trackers. Minimal local storage only.'));
+  media.appendChild(mediaCopy);
+
+  // Right Pure White Swiss Hairline Panel
+  const content = el('div', 'acikuet-cookie-content');
+  const topWrap = el('div', '');
+  topWrap.appendChild(el('p', 'acikuet-cookie-eyebrow', 'KUET CIVIL PORTAL · STORAGE NOTICE'));
+
+  const title = el('h2', 'acikuet-cookie-title', 'Manage Your Preferences');
+  title.id = 'acikuet-cookie-title';
+  topWrap.appendChild(title);
+
+  topWrap.appendChild(
+    el(
+      'p',
+      'acikuet-cookie-copy',
+      'We keep your browsing private. This portal uses lightweight local browser storage solely for Concrete Mix & PWD Estimator inputs and display consistency, with zero third-party ad tracking.'
+    )
+  );
+
+  // 3-Column Swiss Hairline Spec Grid
+  const specs = el('div', 'acikuet-cookie-specs');
+  [
+    ['ESSENTIAL', 'Always On'],
+    ['AD TRACKERS', 'None (0)'],
+    ['MEDIA', 'No-Cookie']
+  ].forEach(([k, v]) => {
+    const cell = el('div', 'acikuet-cookie-spec');
+    cell.appendChild(el('p', 'acikuet-cookie-spec-label', k));
+    cell.appendChild(el('p', 'acikuet-cookie-spec-val', v));
+    specs.appendChild(cell);
+  });
+  topWrap.appendChild(specs);
+
+  // Toggle Switches
+  const toggles = el('div', 'acikuet-cookie-toggles');
+
+  const row1 = el('label', 'acikuet-cookie-toggle-row');
+  row1.appendChild(el('span', '', 'Essential Layout & Navigation State'));
+  const sw1 = el('input', 'acikuet-switch');
+  sw1.type = 'checkbox';
+  sw1.checked = true;
+  sw1.disabled = true;
+  row1.appendChild(sw1);
+
+  const row2 = el('label', 'acikuet-cookie-toggle-row');
+  row2.appendChild(el('span', '', 'Concrete Mix & PWD Calculator Memory'));
+  const sw2 = el('input', 'acikuet-switch');
+  sw2.type = 'checkbox';
+  sw2.checked = prefs.calculator;
+  row2.appendChild(sw2);
+
+  const row3 = el('label', 'acikuet-cookie-toggle-row');
+  row3.appendChild(el('span', '', 'YouTube Privacy-Enhanced Playlists'));
+  const sw3 = el('input', 'acikuet-switch');
+  sw3.type = 'checkbox';
+  sw3.checked = prefs.media;
+  row3.appendChild(sw3);
+
+  toggles.append(row1, row2, row3);
+  topWrap.appendChild(toggles);
+
+  // Action Buttons
+  const actions = el('div', 'acikuet-cookie-actions');
+  const policyLink = el('a', 'acikuet-cookie-link', 'Cookie Policy');
+  policyLink.href = 'cookies.html';
+
+  const acceptBtn = el('button', 'acikuet-cookie-btn', 'Accept & Continue');
+  acceptBtn.type = 'button';
+
+  actions.append(policyLink, acceptBtn);
+  topWrap.appendChild(actions);
+
+  content.appendChild(topWrap);
+  content.appendChild(el('p', 'acikuet-cookie-foot', 'ACI KUET STUDENT CHAPTER · DEPT. OF CIVIL ENGINEERING, KUET'));
+
+  dialog.append(media, content);
+  overlay.appendChild(dialog);
+
+  function closeNotice(save) {
+    if (closed) return;
+    closed = true;
+    if (save) {
+      writeCookiePrefs({ calculator: sw2.checked, media: sw3.checked });
+    }
+    document.removeEventListener('keydown', onEsc);
+    document.body.style.overflowY = prevOverflow;
+    overlay.classList.add('is-closing');
+    window.setTimeout(() => {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 220);
+    if (prevFocus && typeof prevFocus.focus === 'function') {
+      try { prevFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function onEsc(e) {
+    if (e.key === 'Escape') closeNotice(true);
+  }
+
+  acceptBtn.addEventListener('click', () => closeNotice(true));
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeNotice(true);
+  });
+
+  document.addEventListener('keydown', onEsc);
+  document.body.style.overflowY = 'hidden';
+  document.body.appendChild(overlay);
+
+  try { dialog.focus({ preventScroll: true }); } catch (e) {}
+}
+
+window.openAcikuetCookieNotice = function () {
+  showAcikuetCookieModal(true);
+};
+
+function initCookieNotice() {
+  showAcikuetCookieModal(false);
+}
+
+function initCookiePageControls() {
+  const calcToggle = document.getElementById('cookie-page-calc');
+  const mediaToggle = document.getElementById('cookie-page-media');
+  const saveBtn = document.getElementById('cookie-page-save');
+  const essentialBtn = document.getElementById('cookie-page-essential');
+  const statusEl = document.getElementById('cookie-page-status');
+
+  if (!calcToggle || !mediaToggle) return;
+  const prefs = readCookiePrefs();
+  calcToggle.checked = prefs.calculator;
+  mediaToggle.checked = prefs.media;
+
+  function announce(msg) {
+    if (statusEl) statusEl.textContent = msg;
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      writeCookiePrefs({ calculator: calcToggle.checked, media: mediaToggle.checked });
+      announce('Your browser storage preferences have been saved locally.');
+    });
+  }
+
+  if (essentialBtn) {
+    essentialBtn.addEventListener('click', () => {
+      calcToggle.checked = false;
+      mediaToggle.checked = false;
+      writeCookiePrefs({ calculator: false, media: false });
+      announce('Saved: Strictly essential storage only. Optional calculator cache cleared.');
+    });
+  }
+}

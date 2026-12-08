@@ -1,646 +1,155 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACI KUET Mobile Simulator &amp; Device Preview Tool</title>
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>মোবাইল সিমুলেটর | ACI KUET</title>
+  <link rel="icon" href="favicon.ico">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    /* Top Control Bar */
-    .sim-header {
-      background: #1e293b;
-      border-bottom: 2px solid #334155;
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      z-index: 100;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .sim-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .sim-brand img {
-      height: 38px;
-      width: auto;
-    }
-
-    .sim-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.2px;
-    }
-
-    .sim-subtitle {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      font-family: 'Space Mono', monospace;
-    }
-
-    /* Controls Group */
-    .sim-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .control-label {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .sim-select, .sim-input {
-      background: #0f172a;
-      border: 1.5px solid #475569;
-      color: #ffffff;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.85rem;
-      font-family: inherit;
-      border-radius: 4px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .sim-select:focus, .sim-input:focus {
-      border-color: #22c55e;
-    }
-
-    .btn-group {
-      display: inline-flex;
-      background: #0f172a;
-      border: 1.5px solid #475569;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .sim-btn {
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: all 0.15s;
-    }
-
-    .sim-btn:hover {
-      background: #334155;
-      color: #ffffff;
-    }
-
-    .sim-btn.active {
-      background: #15803D;
-      color: #ffffff;
-    }
-
-    .action-btn {
-      background: #334155;
-      border: 1px solid #475569;
-      color: #ffffff;
-      padding: 0.45rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: background 0.15s;
-    }
-
-    .action-btn:hover {
-      background: #475569;
-    }
-
-    .dim-pill {
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: #4ade80;
-    }
-
-    /* Simulation Stage */
-    .sim-stage {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.5rem;
-      background: radial-gradient(circle at center, #1e293b 0%, #090e17 100%);
-      overflow: auto;
-      min-height: 850px;
-    }
-
-    /* Device Container / Frame */
-    .device-scaler {
-      transform-origin: top center;
-      transition: transform 0.25s ease;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .device-mockup {
-      position: relative;
-      background: #000000;
-      border-radius: 54px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 12px #27272a, 0 0 0 14px #3f3f46;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* iPhone 15 Pro Bezel Styling */
-    .device-mockup.iphone-15-pro {
-      width: 393px;
-      height: 852px;
-    }
-
-    .device-mockup.iphone-se {
-      width: 375px;
-      height: 667px;
-      border-radius: 36px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
-    }
-
-    .device-mockup.android-galaxy {
-      width: 360px;
-      height: 800px;
-      border-radius: 40px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 10px #18181b, 0 0 0 12px #27272a;
-    }
-
-    .device-mockup.ipad-mini {
-      width: 768px;
-      height: 1024px;
-      border-radius: 32px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 12px #27272a, 0 0 0 14px #3f3f46;
-    }
-
-    /* Landscape Mode */
-    .device-mockup.landscape.iphone-15-pro {
-      width: 852px;
-      height: 393px;
-    }
-
-    .device-mockup.landscape.iphone-se {
-      width: 667px;
-      height: 375px;
-    }
-
-    .device-mockup.landscape.android-galaxy {
-      width: 800px;
-      height: 360px;
-    }
-
-    .device-mockup.landscape.ipad-mini {
-      width: 1024px;
-      height: 768px;
-    }
-
-    /* Dynamic Island & Notch */
-    .device-status-bar {
-      height: 48px;
-      background: #ffffff;
-      width: 100%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #052E16;
-      border-bottom: 1px solid #f1f5f9;
-      position: relative;
-      z-index: 15;
-    }
-
-    .device-status-time {
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-      letter-spacing: -0.2px;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .device-status-icons {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #052E16;
-    }
-
-    .device-mockup.android-galaxy .device-status-bar {
-      height: 32px;
-      padding: 0 16px;
-      font-size: 12px;
-    }
-
-    .dynamic-island {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 120px;
-      height: 32px;
-      background: #000000;
-      border-radius: 20px;
-      z-index: 20;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-    }
-
-    .galaxy-punch-hole {
-      position: absolute;
-      top: 9px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 14px;
-      background: #000000;
-      border-radius: 50%;
-      z-index: 20;
-      display: none;
-    }
-
-    .device-mockup.android-galaxy .galaxy-punch-hole {
-      display: block;
-    }
-
-    .island-camera {
-      width: 12px;
-      height: 12px;
-      background: #111827;
-      border-radius: 50%;
-      box-shadow: inset 0 0 2px #38bdf8;
-    }
-
-    .island-sensor {
-      width: 8px;
-      height: 8px;
-      background: #0f172a;
-      border-radius: 50%;
-    }
-
-    /* iPhone Bottom Home Bar */
-    .home-indicator {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 135px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 10px;
-      z-index: 20;
-      pointer-events: none;
-    }
-
-    /* Live Webpage Iframe */
-    .sim-iframe {
-      width: 100%;
-      flex: 1;
-      height: calc(100% - 48px);
-      border: none;
-      background: #ffffff;
-      display: block;
-    }
-
-    .device-mockup.android-galaxy .sim-iframe {
-      height: calc(100% - 32px);
-    }
-
-    /* Quick Guide Box */
-    .sim-footer-bar {
-      background: #1e293b;
-      border-top: 1px solid #334155;
-      padding: 0.6rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: #94a3b8;
-    }
-
-    .sim-footer-bar a {
-      color: #4ade80;
-      text-decoration: none;
-      font-weight: 600;
-    }
-  @media (max-width: 768px) {
-      .sim-header { padding: 1rem; }
-      .sim-controls, .sim-select { min-width: 0; max-width: 100%; }
-      .sim-controls { width: 100%; gap: .5rem; }
-      .btn-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
-      .sim-select, .sim-btn, .action-btn { min-height: 44px; }
-      .sim-select { font-size: 1rem; }
-      .sim-stage { min-height: 0; padding: 1rem 0; align-items: flex-start; }
-      .device-scaler { flex-shrink: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7ece9; color: #192c24; font: 1rem/1.45 system-ui,sans-serif; }
+    header { display:flex; align-items:center; gap:.8rem; padding:.8rem clamp(1rem,3vw,3rem); background:#fff; border-bottom:1px solid #c7d1cc; }
+    header img { width:52px; height:42px; object-fit:contain; }
+    h1 { font-size:1.2rem; margin:0; }
+    header small { color:#4a6456; }
+    main { display:grid; grid-template-columns:minmax(15rem,19rem) minmax(0,1fr); min-height:calc(100svh - 72px); }
+    aside { padding:1.3rem; background:#f8faf9; border-inline-end:1px solid #c7d1cc; }
+    label { display:block; margin:0 0 .9rem; font-weight:650; }
+    select,button,a { font:inherit; color:inherit; }
+    select,button,.action { min-height:44px; padding:.45rem .65rem; border:1px solid #9cab9f; border-radius:6px; background:white; }
+    select { display:block; width:100%; margin-top:.25rem; }
+    button,.action { cursor:pointer; }
+    .actions { display:flex; gap:.45rem; flex-wrap:wrap; }
+    .action { display:inline-flex; align-items:center; text-decoration:none; }
+    :focus-visible { outline:3px solid #087648; outline-offset:2px; }
+    #stage { min-width:0; padding:18px; display:flex; flex-direction:column; align-items:center; gap:.65rem; overflow:auto; }
+    output { font:600 .875rem/1.5 system-ui,sans-serif; }
+    #screen { position:relative; flex:none; box-shadow:0 0 0 4px #28342d, 0 6px 18px #132b1929; background:white; }
+    iframe { position:absolute; inset:0 auto auto 0; border:0; transform-origin:top left; background:white; }
+    @media(max-width:700px) {
+      main { display:block; }
+      aside { padding:.8rem 1rem; border-bottom:1px solid #c7d1cc; }
+      .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+      label { margin-bottom:.55rem; }
+      .page-field { grid-column:1/-1; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Controls -->
-  <header class="sim-header">
-    <div class="sim-brand">
-      <img src="images/aci-kuet-official-logo.webp" alt="ACI KUET Logo">
-      <div>
-        <div class="sim-title">ACI KUET Mobile Simulator</div>
-        <div class="sim-subtitle">Local Device Rendering &amp; Inspection Lab</div>
-      </div>
-    </div>
-
-    <!-- Page Selection -->
-    <div class="sim-controls">
-      <label class="control-label">View Page:</label>
-      <select id="page-selector" class="sim-select">
-        <option value="index.html" selected>Home (index.html)</option>
-        <option value="color-palettes.html">100 Color Palettes Explorer</option>
-        <option value="resources.html">Technical Resources Library</option>
-        <option value="estimation.html">Civil Estimation Hub (95 Docs + BOQ)</option>
-        <option value="learn-etabs.html">CSI ETABS 21 Roadmap (Zero to Pro)</option>
-        <option value="learn-sap2000.html">CSI SAP2000 Roadmap (Zero to Pro)</option>
-        <option value="learn-safe.html">CSI SAFE 20 Roadmap (Zero to Pro)</option>
-        <option value="learn-autocad.html">AutoCAD Structural Roadmap (Zero to Pro)</option>
-        <option value="about-membership.html">Membership Application Form</option>
-        <option value="panel-officers.html">Executive Officers 2026-27</option>
-        <option value="panel-webteam.html">Website Team (Shakil Ilhan)</option>
-        <option value="events-major.html">Events &amp; Competitions Arena</option>
-        <option value="contact.html">Official Message Desk &amp; Contact</option>
-        <option value="verify-certificate.html">Certificate Verifier</option>
-        <option value="achievements.html">Chapter Achievements</option>
-        <option value="news.html">News &amp; Bulletins</option>
-        <option value="sponsors.html">Corporate Sponsors</option>
-        <option value="about-lab.html">Inside KUET Concrete Lab</option>
-        <option value="about-alumni.html">Alumni Spotlight &amp; Mentorship</option>
+<header>
+  <img src="images/aci-kuet-official-logo-small.webp" alt="">
+  <div><small lang="en">ACI KUET Student Chapter</small><h1>মোবাইল সিমুলেটর</h1></div>
+</header>
+<main>
+  <aside aria-label="প্রিভিউ নিয়ন্ত্রণ">
+    <div class="fields">
+      <label class="page-field">পেজ<select id="page">
+        <option value="index.html">হোমপেজ</option>
+        <option value="404.html">Structural Landmark Not Found</option>
+        <option value="about-alumni.html">Alumni in Industry Spotlight</option>
+        <option value="about-lab.html">Inside KUET Concrete Laboratory</option>
+        <option value="about-membership.html">Why Join ACI KUET?</option>
         <option value="about-us.html">Chapter Overview &amp; Mission</option>
-      </select>
+        <option value="achievements.html">Awards, Honors &amp; Global Recognition Roadmap</option>
+        <option value="banner-concept-preview.html">ACI KUET STUDENT CHAPTER</option>
+        <option value="color-palettes.html">100 Color Palettes</option>
+        <option value="contact.html">Contact ACI Student Chapter, KUET</option>
+        <option value="desktop-preview-sections.html">Desktop Sections Visual Inspection</option>
+        <option value="estimation.html">Civil Engineering &amp; Building Estimation Knowledge Base</option>
+        <option value="events-aci.html">All-Bangladesh ACI Student Chapters Conclave &amp; Rally</option>
+        <option value="events-inhouse-1-1.html">ReinforCE 1.1: Mechanics Mania</option>
+        <option value="events-inhouse-1-2.html">ReinforCE 1.2: Truss Challenge</option>
+        <option value="events-inhouse-1-3.html">ReinforCE 1.3: The Odyssey</option>
+        <option value="events-inhouse.html">In-House Competitions &amp; Intra Series</option>
+        <option value="events-major.html">All-Bangladesh ACI Student Chapters Conclave &amp; Rally</option>
+        <option value="events-national.html">ReinforCE: Where Civil Minds Connect &amp; Innovate</option>
+        <option value="events-seminars.html">Sigma Omega Series &amp; Career Masterclasses</option>
+        <option value="events-technical.html">Technical Events &amp; Hands-On Engineering Workshops</option>
+        <option value="events-tours.html">Regional Khulna Industrial Field Trips &amp; Mega-Sites</option>
+        <option value="learn-autocad.html">AutoCAD Structural Drafting: The Civil Engineer&#x27;s Pen</option>
+        <option value="learn-etabs.html">CSI ETABS 21: Civil Engineering Master Roadmap</option>
+        <option value="learn-safe.html">CSI SAFE 20: Foundation &amp; Slab Design Mastery</option>
+        <option value="learn-sap2000.html">CSI SAP2000: General Finite Element Mastery</option>
+        <option value="news.html">News, Circulars &amp; Media Releases</option>
+        <option value="panel-officers.html">Executive Committee &amp; Leadership Directory</option>
+        <option value="panel-webteam.html">Website Team</option>
+        <option value="resources.html">Students&#x27; Technical Resource Library</option>
+        <option value="sponsors.html">Corporate Sponsors &amp; Industry Partners</option>
+        <option value="verify-certificate.html">Certificate lookup</option>
+      </select></label>
+      <label>স্ক্রিনের মাপ<select id="device">
+        <option value="320x568">ছোট ফোন · 320 px</option>
+        <option value="360x800">Android · 360 px</option>
+        <option value="375x667">iPhone SE · 375 px</option>
+        <option value="393x852" selected>iPhone 15 Pro · 393 px</option>
+        <option value="430x932">বড় ফোন · 430 px</option>
+        <option value="768x1024">ট্যাবলেট · 768 px</option>
+      </select></label>
+      <label>প্রিভিউ জুম<select id="zoom"><option value="fit">স্ক্রিনে ফিট</option><option value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option></select></label>
     </div>
-
-    <!-- Device Preset Buttons -->
-    <div class="sim-controls">
-      <label class="control-label">Device Preset:</label>
-      <div class="btn-group">
-        <button type="button" class="sim-btn active" data-device="iphone-15-pro" data-w="393" data-h="852">
-          <i class="fa-brands fa-apple"></i> iPhone 15 Pro
-        </button>
-        <button type="button" class="sim-btn" data-device="iphone-se" data-w="375" data-h="667">
-          <i class="fa-solid fa-mobile-screen"></i> iPhone SE (375px)
-        </button>
-        <button type="button" class="sim-btn" data-device="android-galaxy" data-w="360" data-h="800">
-          <i class="fa-brands fa-android"></i> Galaxy S23 (360px)
-        </button>
-        <button type="button" class="sim-btn" data-device="ipad-mini" data-w="768" data-h="1024">
-          <i class="fa-solid fa-tablet-screen-button"></i> Tablet (768px)
-        </button>
-      </div>
-
-      <!-- Orientation Toggle -->
-      <button type="button" id="rotate-btn" class="action-btn" title="Rotate Orientation">
-        <i class="fa-solid fa-rotate"></i> Rotate
-      </button>
-
-      <!-- Refresh Page -->
-      <button type="button" id="reload-btn" class="action-btn" title="Reload Frame">
-        <i class="fa-solid fa-arrows-rotate"></i> Reload
-      </button>
-
-      <!-- Open in New Tab -->
-      <button type="button" id="external-btn" class="action-btn" title="Open Page in Full Window">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
-      </button>
-
-      <!-- Zoom / Scale -->
-      <label class="control-label" style="margin-left: 0.5rem;">Zoom:</label>
-      <select id="scale-selector" class="sim-select" style="width: 85px;">
-        <option value="1">100%</option>
-        <option value="0.9" selected>90%</option>
-        <option value="0.8">80%</option>
-        <option value="0.75">75%</option>
-        <option value="0.65">65%</option>
-      </select>
-
-      <span id="dim-badge" class="dim-pill">393 × 852 px</span>
+    <div class="actions">
+      <button id="rotate" aria-pressed="false">স্ক্রিন ঘোরান</button>
+      <button id="reload">রিলোড</button>
+      <a class="action" id="open" href="index.html" target="_blank" rel="noopener">আলাদা ট্যাবে খুলুন</a>
     </div>
-  </header>
+  </aside>
+  <section id="stage" aria-label="ওয়েবসাইট প্রিভিউ">
+    <output id="size" aria-live="polite"></output>
+    <div id="screen"><iframe id="preview" title="ACI KUET ওয়েবসাইট" src="index.html"></iframe></div>
+  </section>
+</main>
+<script>
+  const page = document.getElementById('page');
+  const device = document.getElementById('device');
+  const zoom = document.getElementById('zoom');
+  const rotate = document.getElementById('rotate');
+  const stage = document.getElementById('stage');
+  const screenBox = document.getElementById('screen');
+  const frame = document.getElementById('preview');
+  const openLink = document.getElementById('open');
+  let landscape = false;
+  if (new URLSearchParams(location.search).get('device') === 'galaxy') device.value = '360x800';
 
-  <!-- Interactive Stage -->
-  <main class="sim-stage">
-    <div class="device-scaler" id="scaler" style="transform: scale(0.9);">
-      <div class="device-mockup iphone-15-pro" id="device">
-        <!-- Authentic Device Status Bar (Protects Header from Camera Cutouts) -->
-        <div class="device-status-bar" id="status-bar">
-          <span class="device-status-time" id="status-time">9:41</span>
-          <!-- iPhone Dynamic Island -->
-          <div class="dynamic-island" id="island">
-            <div class="island-camera"></div>
-            <div class="island-sensor"></div>
-          </div>
-          <!-- Galaxy S23 Punch Hole Camera -->
-          <div class="galaxy-punch-hole" id="galaxy-camera"></div>
-          <span class="device-status-icons" id="status-icons">
-            <i class="fa-solid fa-signal"></i> 
-            <i class="fa-solid fa-wifi"></i> 
-            <i class="fa-solid fa-battery-full"></i>
-          </span>
-        </div>
+  function resizePreview() {
+    const dimensions = device.value.split('x').map(Number);
+    const [width,height] = landscape ? dimensions.reverse() : dimensions;
+    const available = stage.clientWidth - 40;
+    const vertical = innerHeight - stage.getBoundingClientRect().top - scrollY - 75;
+    const fit = Math.min(1, available / width, Math.max(320,vertical) / height);
+    const scale = zoom.value === 'fit' ? fit : Number(zoom.value);
+    frame.style.width = width + 'px';
+    frame.style.height = height + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    screenBox.style.width = width * scale + 'px';
+    screenBox.style.height = height * scale + 'px';
+    screenBox.style.alignSelf = width * scale > available ? 'flex-start' : 'center';
+    document.getElementById('size').textContent = width + ' × ' + height + ' px · ' + Math.round(scale * 100) + '%';
+  }
 
-        <!-- Frame -->
-        <iframe id="preview-frame" class="sim-iframe" src="index.html" title="Mobile Simulator Preview"></iframe>
-
-        <!-- iPhone Home Bar -->
-        <div class="home-indicator" id="home-bar"></div>
-      </div>
-    </div>
-  </main>
-
-  <!-- Footer Info Bar -->
-  <footer class="sim-footer-bar">
-    <div>
-      <i class="fa-solid fa-laptop-code" style="color: #4ade80;"></i>
-      <strong>Local Testing Mode:</strong> Running on port 8080. Zero Netlify deploys or git push needed!
-    </div>
-    <div>
-      Tested Viewports: 360px &bull; 375px &bull; 393px &bull; 768px (Zero Horizontal Scroll Guaranteed)
-    </div>
-  </footer>
-
-  <script>
-    const pageSelector = document.getElementById('page-selector');
-    const previewFrame = document.getElementById('preview-frame');
-    const device = document.getElementById('device');
-    const island = document.getElementById('island');
-    const homeBar = document.getElementById('home-bar');
-    const scaler = document.getElementById('scaler');
-    const scaleSelector = document.getElementById('scale-selector');
-    const rotateBtn = document.getElementById('rotate-btn');
-    const reloadBtn = document.getElementById('reload-btn');
-    const externalBtn = document.getElementById('external-btn');
-    const dimBadge = document.getElementById('dim-badge');
-    const deviceButtons = document.querySelectorAll('[data-device]');
-
-    let currentDevice = 'iphone-15-pro';
-    let isLandscape = false;
-    let baseW = 393;
-    let baseH = 852;
-
-    // Check URL parameters for preset override
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('device') === 'galaxy') {
-      currentDevice = 'android-galaxy';
-      baseW = 360;
-      baseH = 800;
-      deviceButtons.forEach(b => b.classList.toggle('active', b.dataset.device === 'android-galaxy'));
-      setTimeout(updateDeviceClass, 50);
-    }
-
-    // Switch Page
-    pageSelector.addEventListener('change', () => {
-      previewFrame.src = pageSelector.value;
-    });
-
-    // Device Preset Selection
-    deviceButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        deviceButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        currentDevice = btn.dataset.device;
-        baseW = parseInt(btn.dataset.w, 10);
-        baseH = parseInt(btn.dataset.h, 10);
-
-        updateDeviceClass();
-      });
-    });
-
-    // Orientation Rotate
-    rotateBtn.addEventListener('click', () => {
-      isLandscape = !isLandscape;
-      updateDeviceClass();
-    });
-
-    // Reload Frame
-    reloadBtn.addEventListener('click', () => {
-      previewFrame.contentWindow.location.reload();
-    });
-
-    // Open External
-    externalBtn.addEventListener('click', () => {
-      window.open(pageSelector.value, '_blank');
-    });
-
-    // Zoom Scaling
-    function fitPreview() {
-      const width = isLandscape ? baseH : baseW;
-      const height = isLandscape ? baseW : baseH;
-      const compact = window.matchMedia('(max-width: 768px)').matches;
-      const scale = compact ? Math.min(Number(scaleSelector.value), (scaler.parentElement.clientWidth - 32) / width) : Number(scaleSelector.value);
-      scaler.style.transform = `scale(${scale})`;
-      scaler.style.marginBottom = compact ? `${height * (scale - 1)}px` : '';
-    }
-    scaleSelector.addEventListener('change', fitPreview);
-    window.addEventListener('resize', fitPreview);
-    fitPreview();
-
-    function updateDeviceClass() {
-      // Remove all device classes
-      device.className = 'device-mockup';
-      device.classList.add(currentDevice);
-      if (isLandscape) {
-        device.classList.add('landscape');
+  rotate.onclick = () => {
+    landscape = !landscape;
+    rotate.setAttribute('aria-pressed', String(landscape));
+    resizePreview();
+  };
+  device.onchange = zoom.onchange = resizePreview;
+  window.addEventListener('resize', resizePreview);
+  page.onchange = () => { frame.src = page.value; openLink.href = page.value; };
+  frame.addEventListener('load', () => {
+    try {
+      const url = new URL(frame.contentWindow.location.href);
+      const name = url.pathname.split('/').pop() || 'index.html';
+      if ([...page.options].some(option => option.value === name)) {
+        page.value = name;
+        openLink.href = url.href;
       }
-
-      const statusBar = document.getElementById('status-bar');
-      const galaxyCamera = document.getElementById('galaxy-camera');
-      const statusTime = document.getElementById('status-time');
-
-      // Update status bar elements per device preset
-      if (isLandscape) {
-        statusBar.style.display = 'none';
-        island.style.display = 'none';
-        galaxyCamera.style.display = 'none';
-        homeBar.style.display = 'none';
-      } else {
-        statusBar.style.display = 'flex';
-        if (currentDevice === 'iphone-15-pro') {
-          island.style.display = 'flex';
-          galaxyCamera.style.display = 'none';
-          homeBar.style.display = 'block';
-          statusTime.textContent = '9:41';
-        } else if (currentDevice === 'android-galaxy') {
-          island.style.display = 'none';
-          galaxyCamera.style.display = 'block';
-          homeBar.style.display = 'none';
-          statusTime.textContent = '12:30';
-        } else if (currentDevice === 'iphone-se') {
-          island.style.display = 'none';
-          galaxyCamera.style.display = 'none';
-          homeBar.style.display = 'none';
-          statusTime.textContent = '9:41';
-        } else {
-          statusBar.style.display = 'none';
-          island.style.display = 'none';
-          galaxyCamera.style.display = 'none';
-          homeBar.style.display = 'none';
-        }
-      }
-
-      const activeW = isLandscape ? baseH : baseW;
-      const activeH = isLandscape ? baseW : baseH;
-      fitPreview();
-      dimBadge.textContent = `${activeW} × ${activeH} px`;
-    }
-
-    // Auto-sync iframe URL changes with select box
-    previewFrame.addEventListener('load', () => {
-      try {
-        const path = previewFrame.contentWindow.location.pathname.split('/').pop();
-        if (path && pageSelector.querySelector(`option[value="${path}"]`)) {
-          pageSelector.value = path;
-        }
-      } catch (e) {}
-    });
-  </script>
+    } catch { /* Direct file previews can have isolated origins. */ }
+  });
+  document.getElementById('reload').onclick = () => {
+    try { frame.contentWindow.location.reload(); } catch { frame.src = openLink.href; }
+  };
+  resizePreview();
+</script>
 </body>
 </html>

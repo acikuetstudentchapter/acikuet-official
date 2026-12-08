@@ -726,9 +726,17 @@
       .toast-pill { inset-inline: 1rem; overflow-wrap: anywhere; }
       .search-input { font-size: 1rem; }
       .hero-banner { padding: 2.5rem 1rem 1.5rem; }
-      .palettes-grid { grid-template-columns: 1fr; padding: 0 1rem; }
+      .palettes-grid { grid-template-columns: minmax(0,1fr); padding: 0 1rem; }
+      .palette-card { min-width: 0; padding: 1rem; }
+      .p-swatches-grid { grid-template-columns: repeat(auto-fit,minmax(4.25rem,1fr)); height: auto; }
+      .p-swatch { min-height: 44px; }
+      .p-card-action, .p-mock-btns { flex-wrap: wrap; }
       .modal-header { padding: 1rem; flex-direction: column; align-items: flex-start; }
-      .modal-body { padding: 1.25rem; gap: 1.5rem; }
+      .modal-backdrop { padding: .65rem; }
+      .modal-container { max-height: 100%; }
+      .modal-body { padding: 1rem; gap: 1.25rem; overflow-wrap: anywhere; }
+      .sim-component-grid { padding-inline: .75rem; }
+      .modal-header-info, .modal-nav-controls { flex-wrap: wrap; }
       .sim-navbar { flex-direction: column; gap: 0.75rem; text-align: center; }
       .sim-nav-links { display: none; }
     }

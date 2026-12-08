@@ -2,29 +2,29 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#15803D">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>ACI KUET Student Chapter | 404 - Page Not Found</title>
-  <meta name="description" content="The requested page was not found on the official web portal of ACI Student Chapter at KUET.">
+  <meta name="theme-color" content="#FAF8F4">
+  <meta name="robots" content="noindex, nofollow">
+  <title>404 - Page Not Found | ACI KUET Student Chapter</title>
+  <meta name="description" content="The requested coordinates could not be found in the official archive of ACI KUET Student Chapter, Department of Civil Engineering, KUET.">
   <link rel="canonical" href="https://acikuet.vercel.app/404.html">
-  
-  <!-- OpenGraph Metadata for Facebook, WhatsApp & LinkedIn Previews -->
+
+  <!-- OpenGraph Metadata -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ACI Student Chapter - KUET">
-  <meta property="og:title" content="404 - Page Not Found | ACI Student Chapter - KUET">
-  <meta property="og:description" content="The requested page was not found on the official web portal of ACI Student Chapter at KUET.">
+  <meta property="og:site_name" content="ACI KUET Student Chapter">
+  <meta property="og:title" content="404 - Page Not Found | ACI KUET Student Chapter">
+  <meta property="og:description" content="The requested coordinates could not be found in the official archive of ACI KUET Student Chapter at KUET.">
   <meta property="og:image" content="https://acikuet.vercel.app/images/hero-group-photo.webp">
   <meta property="og:url" content="https://acikuet.vercel.app/404.html">
-  
+
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="404 - Page Not Found | ACI Student Chapter - KUET">
-  <meta name="twitter:description" content="The requested page was not found on the official web portal of ACI Student Chapter at KUET.">
+  <meta name="twitter:title" content="404 - Page Not Found | ACI KUET Student Chapter">
+  <meta name="twitter:description" content="The requested coordinates could not be found in the official archive of ACI KUET Student Chapter at KUET.">
   <meta name="twitter:image" content="https://acikuet.vercel.app/images/hero-group-photo.webp">
-  
-    <!-- Favicon with Solid White Circular Backing (Dark Mode Proof for Browser Tabs) -->
+
+  <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
@@ -32,218 +32,298 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=9.4">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-ivory: #FAF8F4;
+      --bg-stone: #E9E6DE;
+      --forest: #182B1F;
+      --forest-deep: #0F1D14;
+      --ink: #1C1D1F;
+      --muted: #555850;
+      --bronze: #6F5C3E;
+      --line: rgba(24, 43, 31, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-ivory);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    .err-split {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .err-left {
+      padding: clamp(32px, 5vw, 68px) clamp(24px, 5.5vw, 84px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+      background: var(--bg-ivory);
+    }
+
+    .err-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .err-brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .err-brand-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .err-main {
+      max-width: 480px;
+    }
+
+    .err-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 12px;
+    }
+
+    .err-code {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-size: clamp(5.25rem, 11vw, 8.5rem);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--forest);
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .err-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .err-copy {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .err-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--forest);
+      border-radius: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .err-btn-primary {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .err-btn-primary:hover {
+      background: var(--forest-deep);
+      border-color: var(--forest-deep);
+    }
+
+    .err-btn-outline {
+      background: transparent;
+      color: var(--forest);
+    }
+
+    .err-btn-outline:hover {
+      background: rgba(24, 43, 31, 0.06);
+    }
+
+    .err-btn:focus-visible,
+    .err-foot a:focus-visible,
+    .err-brand:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    .err-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .err-foot a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #556159;
+      transition: color 0.2s ease;
+    }
+
+    .err-foot a:hover {
+      color: var(--forest);
+    }
+
+    .err-right {
+      position: relative;
+      background: var(--bg-stone);
+      overflow: hidden;
+      min-height: 360px;
+      border-left: 1px solid var(--line);
+    }
+
+    .err-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .err-caption {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(250, 248, 244, 0.95);
+      padding: 11px 16px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width: 920px) {
+      .err-split {
+        grid-template-columns: 1fr;
+      }
+
+      .err-left {
+        padding: 28px 22px 32px;
+        gap: 28px;
+      }
+
+      .err-right {
+        min-height: 340px;
+        height: 46vh;
+        height: 46dvh;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .err-caption {
+        bottom: 16px;
+        right: 16px;
+        max-width: calc(100% - 32px);
+        font-size: 10px;
+        padding: 9px 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .err-actions {
+        flex-direction: column;
+      }
+
+      .err-btn {
+        width: 100%;
+      }
+
+      .err-foot {
+        gap: 12px 18px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <main class="err-split">
+    <section class="err-left" aria-label="404 Page Not Found">
+      <a href="index.html" class="err-brand" aria-label="ACI KUET Student Chapter Home">
+        <img src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Official Logo" onerror="this.onerror=null;this.src='/images/aci-kuet-official-logo-small.webp';">
+        <span class="err-brand-text">ACI KUET</span>
+      </a>
 
-    <!-- Persistent Sticky Top Ribbon (Stays pinned at top as page scrolls) -->
-  <div class="persistent-top-ribbon">
-    <div class="top-ribbon-inner">
-      <div class="top-ribbon-track">
-        <div class="top-ribbon-group">
-          <span class="ribbon-item"><i class="fa-solid fa-landmark ribbon-icon-dark" aria-hidden="true"></i> ACI KUET Student Chapter</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon" aria-hidden="true"></i> Department of Civil Engineering, KUET</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon-dark" aria-hidden="true"></i> Khulna, Bangladesh</span>
-          <span class="ribbon-item"><i class="fa-solid fa-landmark ribbon-icon-dark" aria-hidden="true"></i> ACI KUET Student Chapter</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon" aria-hidden="true"></i> Department of Civil Engineering, KUET</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon-dark" aria-hidden="true"></i> Khulna, Bangladesh</span>
-        </div>
-        <div class="top-ribbon-group" aria-hidden="true">
-          <span class="ribbon-item"><i class="fa-solid fa-landmark ribbon-icon-dark" aria-hidden="true"></i> ACI KUET Student Chapter</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon" aria-hidden="true"></i> Department of Civil Engineering, KUET</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon-dark" aria-hidden="true"></i> Khulna, Bangladesh</span>
-          <span class="ribbon-item"><i class="fa-solid fa-landmark ribbon-icon-dark" aria-hidden="true"></i> ACI KUET Student Chapter</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon" aria-hidden="true"></i> Department of Civil Engineering, KUET</span>
-          <span class="ribbon-item"><i class="fa-solid fa-location-dot ribbon-icon-dark" aria-hidden="true"></i> Khulna, Bangladesh</span>
+      <div class="err-main">
+        <div class="err-eyebrow">Archival Coordinate Status</div>
+        <p class="err-code" aria-label="Error 404">404</p>
+        <h1 class="err-title">These coordinates have stepped out of our archive.</h1>
+        <p class="err-copy">
+          The requested link may have moved or been retired during our 2026 platform restructure. Return to our primary portal or explore our national competitions below.
+        </p>
+        <div class="err-actions">
+          <a href="index.html" class="err-btn err-btn-primary">Return to Portal</a>
+          <a href="events-national.html" class="err-btn err-btn-outline">Explore ReinforCE</a>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Main Slim White Navbar (0.8x Compact, Logo shifted to far left, 3-step stacked brand) -->
-  <header class="main-header">
-    <div class="navbar-container">
-      <nav class="navbar">
-        <!-- Far Left: Official Logo with Solid White Backing + 3-Step Stacked Text -->
-        <a href="index.html" class="nav-brand">
-          <div class="nav-brand-logo-box">
-            <img src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Official Logo" class="nav-brand-logo">
-          </div>
-          <span class="nav-brand-stacked">
-            <span class="brand-step-1">ACI KUET</span>
-            <span class="brand-step-2">STUDENT</span>
-            <span class="brand-step-3">CHAPTER</span>
-          </span>
-        </a>
-
-        <!-- Right Side: Navigation Menu (0.8x compact, bold on click/active) -->
-        <ul class="nav-menu">
-          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-          
-          <!-- Events Dropdown -->
-          <li class="nav-item">
-            <button type="button" class="nav-link" aria-expanded="false">Events <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
-            <ul class="dropdown-menu">
-              <li><a href="events-major.html" class="dropdown-item">ACI Events</a></li>
-              <li><a href="events-national.html" class="dropdown-item">National Events (ReinforCE 1.0 &amp; 2.0)</a></li>
-              <li><a href="events-technical.html" class="dropdown-item">Technical Events</a></li>
-              <li><a href="events-inhouse.html" class="dropdown-item">In-House Competitions (1.1, 1.2, 1.3)</a></li>
-              <li><a href="events-tours.html" class="dropdown-item">Technical Tours</a></li>
-              <li><a href="events-seminars.html" class="dropdown-item">Seminars &amp; Webinars</a></li>
-            </ul>
-          </li>
-
-          <!-- Panel Dropdown -->
-          <li class="nav-item">
-            <button type="button" class="nav-link" aria-expanded="false">Panel <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
-            <ul class="dropdown-menu">
-              <li><a href="panel-officers.html" class="dropdown-item">Executive Committee</a></li>
-              <li><a href="panel-webteam.html" class="dropdown-item">Webpage Team</a></li>
-            </ul>
-          </li>
-
-          <li class="nav-item"><a href="achievements.html" class="nav-link">Achievements</a></li>
-          <li class="nav-item"><a href="news.html" class="nav-link">News</a></li>
-          <li class="nav-item"><a href="resources.html" class="nav-link">Resources</a></li>
-          <li class="nav-item"><a href="verify-certificate.html" class="nav-link">Verify Certificate</a></li>
-          <li class="nav-item"><a href="sponsors.html" class="nav-link">Sponsors</a></li>
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-
-          <!-- About Us Dropdown -->
-          <li class="nav-item">
-            <button type="button" class="nav-link" aria-expanded="false">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
-            <ul class="dropdown-menu">
-              <li><a href="about-membership.html" class="dropdown-item">Why Join ACI KUET?</a></li>
-              <li><a href="about-lab.html" class="dropdown-item">Inside KUET Concrete Lab</a></li>
-              <li><a href="about-alumni.html" class="dropdown-item">Alumni in Industry Spotlight</a></li>
-              <li><a href="about-us.html" class="dropdown-item">Chapter Overview &amp; Mission</a></li>
-            </ul>
-          </li>
-        </ul>
-
-        <div class="nav-actions">
-          <button class="mobile-menu-toggle" aria-label="Menu" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      <nav class="err-foot" aria-label="Quick Chapter Destinations">
+        <a href="events-inhouse.html">Events</a>
+        <a href="panel-officers.html">Committee</a>
+        <a href="resources.html">Mix Calculator</a>
+        <a href="verify-certificate.html">Verify Certificate</a>
+        <a href="cookies.html">Cookie Policy</a>
+        <a href="contact.html">Contact</a>
       </nav>
-    </div>
-  </header>
+    </section>
 
-  <!-- 404 Hero Section -->
-  <section style="background: var(--bg-cream); min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 5rem 1.5rem; text-align: center;">
-    <div class="container" style="max-width: 760px;">
-      
-      <!-- Architectural Monogram -->
-      <div style="font-family: 'Merriweather', serif; font-size: clamp(5.5rem, 14vw, 9.5rem); font-weight: 900; line-height: 1; color: #15803D; letter-spacing: -3px; margin-bottom: 1rem; text-shadow: 0 4px 20px rgba(22, 101, 52, 0.12);">
-        404
-      </div>
-
-      <h1 style="font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 800; color: #052E16; margin-bottom: 1rem; letter-spacing: -0.5px;">
-        Structural Landmark Not Found
-      </h1>
-      
-      <p style="color: #334155; font-size: 1.05rem; line-height: 1.75; max-width: 580px; margin: 0 auto 2.5rem; font-weight: 500;">
-        The requested coordinates do not correspond to any active page or technical resource on <strong>acikuet.vercel.app</strong>. The link may be broken, or the content has been relocated during platform upgrades.
-      </p>
-
-      <!-- Action Buttons (Strict Boxy Geometry) -->
-      <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 3rem;">
-        <a href="index.html" class="btn btn-primary" style="padding: 0.95rem 1.75rem; font-size: 0.95rem; border-radius: 0;">
-          <i class="fa-solid fa-house"></i> Return to Homepage
-        </a>
-        <a href="events-national.html" class="btn btn-outline" style="padding: 0.95rem 1.75rem; font-size: 0.95rem; border-radius: 0; background: #ffffff;">
-          <i class="fa-solid fa-trophy"></i> Explore ReinforCE
-        </a>
-        <a href="contact.html" class="btn btn-outline" style="padding: 0.95rem 1.75rem; font-size: 0.95rem; border-radius: 0; background: #ffffff;">
-          <i class="fa-solid fa-envelope"></i> Contact Secretariat
-        </a>
-      </div>
-
-      <!-- Quick Directory Shortcuts -->
-      <div style="background: #ffffff; border: 1.5px solid var(--border-light); padding: 1.75rem 2rem; border-radius: 0; text-align: left; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);">
-        <h4 style="font-size: 0.95rem; font-weight: 800; color: #052E16; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
-          <i class="fa-solid fa-compass" style="color: #15803D; margin-right: 0.4rem;"></i> Popular Destinations
-        </h4>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0.75rem; font-size: 0.92rem;">
-          <a href="events-inhouse.html" style="color: #15803D; font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i> In-House Events</a>
-          <a href="panel-officers.html" style="color: #15803D; font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i> Executive Committee</a>
-          <a href="resources.html" style="color: #15803D; font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i> Concrete Mix Calculator</a>
-          <a href="verify-certificate.html" style="color: #15803D; font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i> Verify Certificate</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Comprehensive Split Footer -->
-  <footer class="split-footer">
-    <div class="container">
-      <div class="split-footer-top">
-        <div class="footer-left-club-intro">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
-            <img src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #052E16;">ACI KUET Student Chapter</h3>
-          </div>
-          <p style="color: #052E16; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
-            The ACI KUET Student Chapter brings civil engineering students together for concrete testing, design competitions and industry visits in Khulna, Bangladesh.
-          </p>
-          <div class="footer-social-row">
-            <a href="https://www.facebook.com/profile.php?id=61596231034458" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Official Facebook Page" aria-label="Official Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/aci.kuet/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Official Instagram" aria-label="Official Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/company/acikuet/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Official LinkedIn" aria-label="Official LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.youtube.com/@ACIKUETStudentChapter" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Official YouTube" aria-label="Official YouTube"><i class="fa-brands fa-youtube"></i></a>
-          </div>
-        </div>
-
-        <div class="footer-right-columns">
-          <div>
-            <h4 class="footer-col-title">Navigation</h4>
-            <ul class="footer-links-list">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="events-major.html">Events &amp; Competitions</a></li>
-              <li><a href="panel-officers.html">Executive Committee</a></li>
-              <li><a href="achievements.html">Achievements</a></li>
-              <li><a href="news.html">News &amp; Bulletins</a></li>
-              <li><a href="resources.html">Technical Library</a></li>
-              <li><a href="verify-certificate.html">Verify Certificate</a></li>
-              <li><a href="sponsors.html">Sponsors Directory</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="footer-col-title">About Us</h4>
-            <ul class="footer-links-list">
-              <li><a href="about-membership.html">Why Join ACI KUET?</a></li>
-              <li><a href="about-lab.html">Inside KUET Concrete Lab</a></li>
-              <li><a href="about-alumni.html">Alumni in Industry</a></li>
-              <li><a href="about-us.html">Chapter Overview</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="footer-col-title">Department address</h4>
-            <div class="footer-location-block">
-              <i class="fa-solid fa-location-dot" style="color: #15803D; font-size: 1.15rem; margin-top: 3px;"></i>
-              <p style="color: #052E16; font-size: 0.92rem; line-height: 1.6; font-weight: 500;">
-                Department of Civil Engineering<br>
-                Khulna University of Engineering &amp; Technology (KUET)<br>
-                Teligati, Khulna-9203, Bangladesh.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom-legal">
-        <p class="footer-copyright">&copy; 2026 ACI Student Chapter, KUET. All rights reserved. Department of Civil Engineering, Khulna University of Engineering &amp; Technology.</p>
-        <p class="footer-designed-by">Designed by <a href="panel-webteam.html">Shakil Ilhan</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/app.js?v=10"></script>
+    <aside class="err-right" aria-label="KUET Concrete Engineering Laboratory">
+      <img src="images/kuet-concrete-lab-testing.webp" alt="KUET Department of Civil Engineering concrete compression testing laboratory" onerror="this.onerror=null;this.src='/images/kuet-concrete-lab-testing.webp';">
+      <div class="err-caption">Dept. of Civil Engineering &middot; Teligati, KUET</div>
+    </aside>
+  </main>
 </body>
 </html>
