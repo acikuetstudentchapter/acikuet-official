@@ -9,7 +9,7 @@
   <title>ACI KUET Student Chapter | Official Portal</title>
   <meta name="description" content="Official web portal of the American Concrete Institute (ACI) Student Chapter at Khulna University of Engineering & Technology (KUET). Department of Civil Engineering.">
   <link rel="canonical" href="https://acikuet.vercel.app/">
-  
+
   <!-- OpenGraph Metadata for Facebook, WhatsApp & LinkedIn Previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACI KUET Student Chapter">
@@ -17,7 +17,7 @@
   <meta property="og:description" content="Official web portal of the American Concrete Institute (ACI) Student Chapter at Khulna University of Engineering & Technology (KUET). Department of Civil Engineering.">
   <meta property="og:image" content="https://acikuet.vercel.app/images/hero-group-photo.webp">
   <meta property="og:url" content="https://acikuet.vercel.app/">
-  
+
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ACI KUET Student Chapter | Official Web Portal">
@@ -82,7 +82,7 @@
     ]
   }
   </script>
-  
+
   <!-- Google Fonts: Inter, Merriweather, Oswald, Playfair Display -->
     <!-- Favicon with Solid White Circular Backing (Dark Mode Proof for Browser Tabs) -->
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
@@ -99,8 +99,8 @@
 
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <link rel="stylesheet" href="css/styles.css?v=9.3">
+
+  <link rel="stylesheet" href="css/styles.css?v=9.4">
 </head>
 <body>
 
@@ -135,7 +135,7 @@
         <!-- Far Left: Official Logo with Solid White Backing + 3-Step Stacked Text -->
         <a href="index.html" class="nav-brand">
           <div class="nav-brand-logo-box">
-            <img src="images/aci-kuet-official-logo.webp" alt="ACI KUET Official Logo" class="nav-brand-logo">
+            <img src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Official Logo" class="nav-brand-logo">
           </div>
           <span class="nav-brand-stacked">
             <span class="brand-step-1">ACI KUET</span>
@@ -147,10 +147,10 @@
         <!-- Right Side: Navigation Menu (0.8x compact, bold on click/active) -->
         <ul class="nav-menu">
           <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
-          
+
           <!-- Events Dropdown -->
           <li class="nav-item">
-            <span class="nav-link">Events <i class="fa-solid fa-chevron-down dropdown-icon"></i></span>
+            <button type="button" class="nav-link" aria-expanded="false">Events <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
             <ul class="dropdown-menu">
               <li><a href="events-major.html" class="dropdown-item">ACI Events</a></li>
               <li><a href="events-national.html" class="dropdown-item">National Events (ReinforCE 1.0 &amp; 2.0)</a></li>
@@ -163,7 +163,7 @@
 
           <!-- Panel Dropdown -->
           <li class="nav-item">
-            <span class="nav-link">Panel <i class="fa-solid fa-chevron-down dropdown-icon"></i></span>
+            <button type="button" class="nav-link" aria-expanded="false">Panel <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
             <ul class="dropdown-menu">
               <li><a href="panel-officers.html" class="dropdown-item">Executive Committee</a></li>
               <li><a href="panel-webteam.html" class="dropdown-item">Webpage Team</a></li>
@@ -179,7 +179,7 @@
 
           <!-- About Us Dropdown -->
           <li class="nav-item">
-            <span class="nav-link">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></span>
+            <button type="button" class="nav-link" aria-expanded="false">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></button>
             <ul class="dropdown-menu">
               <li><a href="about-membership.html" class="dropdown-item">Why Join ACI KUET?</a></li>
               <li><a href="about-lab.html" class="dropdown-item">Inside KUET Concrete Lab</a></li>
@@ -304,13 +304,13 @@
 
         <!-- 2. Moderator Portrait Photo & Details (Static) -->
         <div class="moderator-portrait-wrap">
-          <img src="images/moderator-portrait.webp" alt="Prof. Dr. Abu Zakir Morshed" class="moderator-img">
-          
+          <img loading="lazy" decoding="async" src="images/moderator-portrait.webp" alt="Prof. Dr. Abu Zakir Morshed" class="moderator-img">
+
           <div>
             <h3 class="moderator-name">Prof. Dr. Abu Zakir Morshed</h3>
             <div class="moderator-title">Moderator</div>
             <div class="moderator-affil">Department of Civil Engineering<br>ACI Student Chapter, KUET</div>
-            
+
             <!-- Moderator Social & Scholar Profiles -->
             <div class="moderator-social-row">
               <a href="https://www.facebook.com/azmhappy" target="_blank" rel="noopener noreferrer" class="moderator-social-btn" title="Facebook Profile" aria-label="Facebook Profile">
@@ -342,7 +342,7 @@
       </div>
 
       <!-- Achievement Cards: National Case Champions slides in from Right to Left over 2.0s -->
-      <div class="achieve-grid-slide-right anim-slide-right" id="achieve-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+      <div class="achieve-grid-slide-right anim-slide-right" id="achieve-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem;">
         <div class="human-card">
           <h3>National Case Champions</h3>
           <p>First place awards in structural forensic case analysis and composite FRP retrofitting challenges across premier university engineering festivals.</p>
@@ -374,7 +374,7 @@
         <div class="photo-gallery-grid-four" id="gallery-grid">
           <!-- Photo 1: ICCESD Conference -> links to events-major.html -->
           <a href="events-major.html" class="photo-box-raised gallery-slide-card active" data-index="0" title="Explore ACI Events & ICCESD Conference">
-            <img src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="photo-box-img">
+            <img loading="lazy" decoding="async" src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="photo-box-img">
             <div class="photo-box-caption">
               <div class="photo-caption-title">ICCESD International Conference</div>
               <div class="photo-caption-sub">Department of Civil Engineering, KUET Delegation &rarr;</div>
@@ -383,7 +383,7 @@
 
           <!-- Photo 2: KUET Concrete Materials Lab -> links to about-lab.html -->
           <a href="about-lab.html" class="photo-box-raised gallery-slide-card active" data-index="1" title="Inside KUET Concrete Testing Laboratory">
-            <img src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="photo-box-img">
+            <img loading="lazy" decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="photo-box-img">
             <div class="photo-box-caption">
               <div class="photo-caption-title">KUET Concrete Testing Laboratory</div>
               <div class="photo-caption-sub">High-Strength Concrete Casting &amp; Digital UTM &rarr;</div>
@@ -392,7 +392,7 @@
 
           <!-- Photo 3: ReinforCE Structural Truss Testing -> links to events-national.html -->
           <a href="events-national.html" class="photo-box-raised gallery-slide-card active" data-index="2" title="ReinforCE National Civil Engineering Competition">
-            <img src="images/kuet-reinforce-competition.webp" alt="ReinforCE Structural Truss Testing Arena" class="photo-box-img">
+            <img loading="lazy" decoding="async" src="images/kuet-reinforce-competition.webp" alt="ReinforCE Structural Truss Testing Arena" class="photo-box-img">
             <div class="photo-box-caption">
               <div class="photo-caption-title">ReinforCE National Competition</div>
               <div class="photo-caption-sub">Truss Triumph &bull; Structural Mechanics Challenge &rarr;</div>
@@ -401,7 +401,7 @@
 
           <!-- Photo 4: Regional Technical Site Tour -> links to events-tours.html -->
           <a href="events-tours.html" class="photo-box-raised gallery-slide-card active" data-index="3" title="Regional Technical Tours & Field Expeditions">
-            <img src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour and Precast Yard Expedition" class="photo-box-img">
+            <img loading="lazy" decoding="async" src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour and Precast Yard Expedition" class="photo-box-img">
             <div class="photo-box-caption">
               <div class="photo-caption-title">Regional Technical Site Tour</div>
               <div class="photo-caption-sub">Mega-Bridge &bull; Precast Concrete Infrastructure &rarr;</div>
@@ -439,7 +439,7 @@
         <!-- Message from Chapter President (Maharajul Islam) - Slides in from Left -->
         <div class="leader-card anim-leader-left" id="president-card">
           <div class="leader-card-header">
-            <img src="images/officers/pres-maharajul.png" alt="Maharajul Islam" class="leader-photo-cutout">
+            <img loading="lazy" decoding="async" src="images/officers/pres-maharajul-small.webp" alt="Maharajul Islam" class="leader-photo-cutout">
             <div>
               <h4>MAHARAJUL ISLAM</h4>
               <span>President &bull; Executive Committee 2026&ndash;27</span>
@@ -462,7 +462,7 @@
         <!-- Message from General Secretary (Syed Mazidul Islam Nazib) - Slides in from Right -->
         <div class="leader-card anim-leader-right" id="secretary-card">
           <div class="leader-card-header">
-            <img src="images/officers/gs-nazib.png" alt="Syed Mazidul Islam Nazib" class="leader-photo-cutout">
+            <img loading="lazy" decoding="async" src="images/officers/gs-nazib-small.webp" alt="Syed Mazidul Islam Nazib" class="leader-photo-cutout">
             <div>
               <h4>SYED MAZIDUL ISLAM NAZIB</h4>
               <span>General Secretary &bull; Executive Committee 2026&ndash;27</span>
@@ -491,7 +491,7 @@
       <div class="split-footer-top">
         <div class="footer-left-club-intro">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
-            <img src="images/aci-kuet-official-logo.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
+            <img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
             <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #052E16;">ACI KUET Student Chapter</h3>
           </div>
           <p style="color: #052E16; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
@@ -543,10 +543,6 @@
                 Teligati, Khulna-9203, Bangladesh.
               </p>
             </div>
-            <div style="margin-top: 1rem; font-size: 0.88rem; color: #052E16; font-weight: 600; line-height: 1.6;">
-              <strong>Convener:</strong> Shakil Ilhan (2301044)<br>
-              <strong>Email:</strong> aci.kuetsc@gmail.com
-            </div>
           </div>
         </div>
       </div>
@@ -558,7 +554,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=8.7"></script>
+  <script src="js/app.js?v=10"></script>
 
 </body>
 </html>

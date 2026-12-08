@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>100 World-Class Color Palettes Explorer | ACI KUET Design Lab</title>
+  <title>100 Color Palettes Explorer | ACI KUET Design Lab</title>
   <link rel="icon" type="image/x-icon" href="images/aci-kuet-official-logo.webp">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
       margin: 0 auto 5rem;
       padding: 0 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
       gap: 2rem;
     }
 
@@ -613,7 +613,7 @@
     }
     .swatch-detail-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
       gap: 1rem;
     }
     .swatch-detail-card {
@@ -720,7 +720,11 @@
     }
 
     @media (max-width: 640px) {
-      .top-bar { padding: 0.75rem 1rem; }
+      .top-bar { padding: .75rem 1rem; flex-wrap: wrap; position: static; }
+      .top-bar > div { flex-wrap: wrap; }
+      .btn-action, .modal-nav-btn, .modal-close-btn { min-height: 44px; }
+      .toast-pill { inset-inline: 1rem; overflow-wrap: anywhere; }
+      .search-input { font-size: 1rem; }
       .hero-banner { padding: 2.5rem 1rem 1.5rem; }
       .palettes-grid { grid-template-columns: 1fr; padding: 0 1rem; }
       .modal-header { padding: 1rem; flex-direction: column; align-items: flex-start; }
@@ -751,7 +755,7 @@
   <!-- Hero Header -->
   <section class="hero-banner">
     <span class="hero-tag">Master 100-Palette Color System</span>
-    <h1>100 World-Class Color Palettes</h1>
+    <h1>100 Color Palettes</h1>
     <p>
       An exhaustive, research-grade design suite inspired by world-famous universities (Oxford, Harvard, Cambridge, MIT), top structural engineering consultancies (Foster+Partners, Zaha Hadid, Le Corbusier), and modern dark-luxury tech giants (Linear, Vercel, Stripe, Raycast).
     </p>

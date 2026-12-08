@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSocialDropdown();
   initCertificateVerifier();
   initScrollAnimations();
-  initHeroTypewriter();
   initHomepageCinematicAnimations();
   initContactForm();
   initAllNetlifyForms();
@@ -31,60 +30,6 @@ function removeNetlifyHud() {
   if (document.body) {
     observer.observe(document.body, { childList: true, subtree: true });
   }
-}
-
-// ==========================================================================
-// Hero Section: Live Typewriter Effect & Bottom Snap Pop-Up Animation
-// ==========================================================================
-function initHeroTypewriter() {
-  const mottoEl = document.getElementById('hero-typewriter-motto');
-  const bottomWrap = document.getElementById('hero-bottom-wrap');
-
-  if (!mottoEl) return;
-
-  const fullText = "Design. Build. Endure.";
-  mottoEl.textContent = '';
-  mottoEl.classList.add('is-typing');
-
-  const charDelay = 45; // ~1.0s crisp cadence across 60Hz and 120Hz displays
-  let startTime = null;
-  let lastCharCount = 0;
-  let bottomShown = false;
-
-  function step(timestamp) {
-    if (!startTime) startTime = timestamp;
-    const elapsed = timestamp - startTime;
-    const targetChars = Math.min(fullText.length, Math.floor(elapsed / charDelay));
-
-    if (targetChars > lastCharCount) {
-      mottoEl.textContent = fullText.slice(0, targetChars);
-      lastCharCount = targetChars;
-    }
-
-    // Trigger bottom snap pop-up midway through motto typing (~400ms)
-    if (!bottomShown && elapsed >= 400) {
-      bottomShown = true;
-      if (bottomWrap) {
-        bottomWrap.classList.add('is-visible');
-      }
-    }
-
-    if (targetChars < fullText.length) {
-      requestAnimationFrame(step);
-    } else {
-      mottoEl.textContent = fullText;
-      if (!bottomShown && bottomWrap) {
-        bottomWrap.classList.add('is-visible');
-        bottomShown = true;
-      }
-      setTimeout(() => {
-        mottoEl.classList.remove('is-typing');
-      }, 1800);
-    }
-  }
-
-  // Kick off frame-synchronized typewriter
-  requestAnimationFrame(step);
 }
 
 // ==========================================================================
@@ -248,6 +193,7 @@ function initGalleryCarousel() {
 
   function startTimer() {
     stopTimer();
+    if (matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) return;
     autoTimer = setInterval(() => {
       updateCarousel(currentIndex + 1);
     }, 6000); // 6.0 seconds per user request
@@ -417,6 +363,8 @@ function initMobileNav() {
   const navMenu = document.querySelector('.nav-menu');
 
   if (toggleBtn && navMenu) {
+    navMenu.id ||= 'chapter-navigation';
+    toggleBtn.setAttribute('aria-controls', navMenu.id);
     // Ensure backdrop exists
     let backdrop = document.querySelector('.nav-backdrop');
     if (!backdrop) {
@@ -431,20 +379,29 @@ function initMobileNav() {
       toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
       toggleBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
-      navMenu.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+      navMenu.querySelectorAll('.nav-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+      });
     };
 
     toggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isActive = navMenu.classList.toggle('active');
-      if (backdrop) backdrop.classList.toggle('active', isActive);
-      toggleBtn.innerHTML = isActive 
-        ? '<i class="fa-solid fa-xmark"></i>' 
-        : '<i class="fa-solid fa-bars"></i>';
-      toggleBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-      document.body.style.overflow = isActive ? 'hidden' : '';
-      if (!isActive) {
-        navMenu.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+      if (navMenu.classList.contains('active')) {
+        closeMenu();
+        return;
+      }
+      navMenu.classList.add('active');
+      backdrop.classList.add('active');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    window.matchMedia('(max-width: 1120px)').addEventListener('change', closeMenu);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+        closeMenu();
+        toggleBtn.focus();
       }
     });
 
@@ -463,7 +420,7 @@ function initMobileNav() {
     // Close when tapping any regular link inside menu
     navMenu.querySelectorAll('a.nav-link, .dropdown-item').forEach(link => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 1040) {
+        if (window.innerWidth <= 1120) {
           closeMenu();
         }
       });
@@ -480,16 +437,20 @@ function initNavDropdowns() {
     if (trigger && menu) {
       trigger.addEventListener('click', (e) => {
         // Toggle accordion on mobile or when trigger is a category header
-        if (window.innerWidth <= 1040 || trigger.tagName.toLowerCase() === 'span') {
+        if (window.innerWidth <= 1120 || trigger.matches('span, button')) {
           e.preventDefault();
           e.stopPropagation();
           const isOpen = item.classList.contains('open');
           // If already open, close it; otherwise close siblings and open this one
+          trigger.setAttribute('aria-expanded', String(!isOpen));
           if (isOpen) {
             item.classList.remove('open');
           } else {
             navItems.forEach(other => {
-              if (other !== item) other.classList.remove('open');
+              if (other !== item && other.classList.contains('open')) {
+                other.classList.remove('open');
+                other.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+              }
             });
             item.classList.add('open');
           }
@@ -499,9 +460,10 @@ function initNavDropdowns() {
   });
 
   document.addEventListener('click', (e) => {
-    if (window.innerWidth > 1040) {
+    if (window.innerWidth > 1120) {
       navItems.forEach(item => {
-        if (!item.contains(e.target)) {
+        if (!item.contains(e.target) && item.classList.contains('open')) {
+          item.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
           item.classList.remove('open');
         }
       });
@@ -576,7 +538,8 @@ function initCertificateVerifier() {
 
   if (!btn || !input || !resultCard) return;
 
-  btn.addEventListener('click', () => {
+  input.form.addEventListener('submit', (event) => {
+    event.preventDefault();
     const certId = input.value.trim().toUpperCase();
     if (!certId) {
       alert('Please enter a valid Certificate ID (e.g. ACI-KUET-2026-001 or REINFORCE-1.0-042)');
@@ -589,9 +552,9 @@ function initCertificateVerifier() {
       resultCard.innerHTML = `
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
           <h4 style="color: #16a34a; font-size: 1.15rem; font-weight: 800;">
-            <i class="fa-solid fa-circle-check"></i> Authentic Certificate Verified
+            <i class="fa-solid fa-circle-check"></i> Matching record
           </h4>
-          <span style="background: #16a34a; color: #fff; padding: 0.2rem 0.6rem; border-radius: 0; font-size: 0.75rem; font-weight: 700;">${escapeHtml(cert.status)}</span>
+          <span style="background: #16a34a; color: #fff; padding: 0.2rem 0.6rem; border-radius: 0; font-size: 0.75rem; font-weight: 700;">ID match</span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.9rem;">
           <div><strong>Recipient:</strong> ${escapeHtml(cert.recipient)}</div>
@@ -600,17 +563,17 @@ function initCertificateVerifier() {
           <div><strong>Issue Date:</strong> ${escapeHtml(cert.issueDate)}</div>
         </div>
         <div style="margin-top: 1rem; font-size: 0.78rem; color: #64748b;">
-          Cryptographically registered under ACI KUET Student Chapter Archive Records.
+          Compare these details with your certificate. For written confirmation, contact the chapter.
         </div>
       `;
     } else {
       resultCard.style.display = 'block';
       resultCard.innerHTML = `
         <div style="color: #dc2626; font-weight: 700;">
-          <i class="fa-solid fa-triangle-exclamation"></i> Certificate Not Found
+          <i class="fa-solid fa-triangle-exclamation"></i> No matching record
         </div>
         <p style="font-size: 0.88rem; color: #64748b; margin-top: 0.5rem;">
-          No verified certificate matches ID "<strong>${escapeHtml(certId)}</strong>". Please verify the code or contact ACI KUET Academic Secretariat.
+          No record matches ID "<strong>${escapeHtml(certId)}</strong>". Please verify the code or contact ACI KUET Academic Secretariat.
         </p>
       `;
     }
@@ -627,8 +590,6 @@ function initContactForm() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Dispatching Message...';
 
-    const formData = new FormData(form);
-    
     // Direct dispatch payload to aci.kuet.student.chapter@gmail.com
     const emailPayload = {
       name: form.elements['name'] ? form.elements['name'].value : '',
@@ -640,39 +601,35 @@ function initContactForm() {
       _captcha: 'false'
     };
 
-    // Parallel dispatch: 1) Direct Email to aci.kuet.student.chapter@gmail.com, 2) Netlify Form capture
-    const emailPromise = fetch('https://formsubmit.co/ajax/aci.kuet.student.chapter@gmail.com', {
+    fetch('https://formsubmit.co/ajax/aci.kuet.student.chapter@gmail.com', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(emailPayload)
-    }).catch(e => console.warn('FormSubmit note:', e));
-
-    const netlifyPromise = fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(formData).toString()
-    }).catch(e => console.warn('Netlify form note:', e));
-
-    Promise.allSettled([emailPromise, netlifyPromise]).then(() => {
+    }).then(async response => {
+      if (!response.ok || String((await response.json()).success) !== 'true') {
+        throw new Error('Submission declined');
+      }
       form.innerHTML = `
         <div style="background: #f0fdf4; border: 2px solid #166534; padding: 2.5rem 2rem; text-align: center; border-radius: 0; box-shadow: 0 4px 14px rgba(22, 101, 52, 0.08);">
           <div style="font-size: 3rem; color: #166534; margin-bottom: 1rem;">
             <i class="fa-solid fa-circle-check"></i>
           </div>
           <h4 style="font-size: 1.4rem; font-weight: 800; color: #166534; margin-bottom: 0.6rem;">
-            Official Inquiry Dispatched
+            Message submitted
           </h4>
           <p style="color: #0f172a; font-size: 0.98rem; line-height: 1.7; max-width: 500px; margin: 0 auto 1.25rem;">
-            Thank you! Your official message has been dispatched directly to our mailbox at <strong>aci.kuet.student.chapter@gmail.com</strong>. Our executive committee will review and respond promptly.
+            Thank you for contacting the chapter. The committee can reply using the email address you provided.
           </p>
           <div style="font-size: 0.85rem; color: #64748b; font-weight: 600;">
             Department of Civil Engineering &bull; Khulna University of Engineering &amp; Technology
           </div>
         </div>
       `;
+    }).catch(() => {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+      form.querySelector('[role="status"]').textContent =
+        'Your message could not be submitted. Try again or use the email link on this page.';
     });
   });
 }
@@ -700,6 +657,26 @@ function initAllNetlifyForms() {
   forms.forEach(cfg => {
     const f = document.getElementById(cfg.id);
     if (!f) return;
+    if (location.hostname.endsWith('.vercel.app')) {
+      const subject = f.getAttribute('name').replaceAll('-', ' ');
+      f.querySelector('button[type="submit"]').textContent = 'Prepare email';
+      const status = f.querySelector('[role="status"]');
+      status.textContent = 'Complete the form to prepare an email to the chapter. Review and send it in your email app.';
+      f.addEventListener('submit', event => {
+        event.preventDefault();
+        const lines = [];
+        for (const [key, value] of new FormData(f)) {
+          if (key !== 'form-name') lines.push(key.replaceAll('_', ' ') + ': ' + value);
+        }
+        const draft = document.createElement('a');
+        draft.textContent = 'Open email draft';
+        draft.href = 'mailto:aci.kuetsc@gmail.com?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(lines.join('\n'));
+        status.replaceChildren(draft, ' or send your details to aci.kuetsc@gmail.com.');
+        draft.focus();
+      });
+      return;
+    }
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const btn = f.querySelector('button[type="submit"]');
@@ -715,7 +692,8 @@ function initAllNetlifyForms() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(formData).toString()
       })
-      .then(() => {
+      .then(response => {
+        if (!response.ok) throw new Error('Submission declined');
         f.innerHTML = `
           <div style="background: #f0fdf4; border: 2px solid #166534; padding: 2rem 1.5rem; text-align: center; border-radius: 0;">
             <div style="font-size: 2.5rem; color: #166534; margin-bottom: 0.75rem;">
@@ -735,7 +713,8 @@ function initAllNetlifyForms() {
           btn.disabled = false;
           btn.innerHTML = orig;
         }
-        alert('Network connection error. Please email us directly at aci.kuet.student.chapter@gmail.com');
+        const status = f.querySelector('[role="status"]');
+        status.innerHTML = 'Your details could not be submitted. <a href="mailto:aci.kuetsc@gmail.com">Email the chapter</a> to complete your request.';
       });
     });
   });
@@ -1137,6 +1116,7 @@ function initEventCinematicAnimations() {
 }
 
 function initTypewriterEffect() {
+  if (matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)').matches) return;
   const typewriterEls = document.querySelectorAll('[data-typewriter]');
   if (!typewriterEls.length) return;
 

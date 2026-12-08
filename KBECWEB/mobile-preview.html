@@ -367,6 +367,16 @@
       text-decoration: none;
       font-weight: 600;
     }
+  @media (max-width: 768px) {
+      .sim-header { padding: 1rem; }
+      .sim-controls, .sim-select { min-width: 0; max-width: 100%; }
+      .sim-controls { width: 100%; gap: .5rem; }
+      .btn-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
+      .sim-select, .sim-btn, .action-btn { min-height: 44px; }
+      .sim-select { font-size: 1rem; }
+      .sim-stage { min-height: 0; padding: 1rem 0; align-items: flex-start; }
+      .device-scaler { flex-shrink: 0; }
+    }
   </style>
 </head>
 <body>
@@ -386,7 +396,7 @@
       <label class="control-label">View Page:</label>
       <select id="page-selector" class="sim-select">
         <option value="index.html" selected>Home (index.html)</option>
-        <option value="color-palettes.html">100 World-Class Color Palettes Explorer</option>
+        <option value="color-palettes.html">100 Color Palettes Explorer</option>
         <option value="resources.html">Technical Resources Library</option>
         <option value="estimation.html">Civil Estimation Hub (95 Docs + BOQ)</option>
         <option value="learn-etabs.html">CSI ETABS 21 Roadmap (Zero to Pro)</option>
@@ -561,9 +571,17 @@
     });
 
     // Zoom Scaling
-    scaleSelector.addEventListener('change', () => {
-      scaler.style.transform = `scale(${scaleSelector.value})`;
-    });
+    function fitPreview() {
+      const width = isLandscape ? baseH : baseW;
+      const height = isLandscape ? baseW : baseH;
+      const compact = window.matchMedia('(max-width: 768px)').matches;
+      const scale = compact ? Math.min(Number(scaleSelector.value), (scaler.parentElement.clientWidth - 32) / width) : Number(scaleSelector.value);
+      scaler.style.transform = `scale(${scale})`;
+      scaler.style.marginBottom = compact ? `${height * (scale - 1)}px` : '';
+    }
+    scaleSelector.addEventListener('change', fitPreview);
+    window.addEventListener('resize', fitPreview);
+    fitPreview();
 
     function updateDeviceClass() {
       // Remove all device classes
@@ -610,6 +628,7 @@
 
       const activeW = isLandscape ? baseH : baseW;
       const activeH = isLandscape ? baseW : baseH;
+      fitPreview();
       dimBadge.textContent = `${activeW} × ${activeH} px`;
     }
 
