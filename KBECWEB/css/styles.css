@@ -5385,3 +5385,20 @@ button.nav-link {
   .footer-social-link { min-width: 44px; min-height: 44px; }
   #cert-result-box > div[style*="grid"], #achieve-grid { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+.hero-photo-banner .chapter-motto {
+  margin: 0;
+  font-size: clamp(1.5rem, 7vw, 4.8rem) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-motto > span {
+    display: inline-block;
+    animation: chapter-word-in .7s cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  .chapter-motto > span:nth-child(2) { animation-delay: .12s; }
+  .chapter-motto > span:nth-child(3) { animation-delay: .24s; }
+}
+@keyframes chapter-word-in {
+  from { opacity: 0; transform: translateY(.16em); }
+  to { opacity: 1; transform: translateY(0); }
+}
