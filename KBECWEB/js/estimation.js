@@ -354,13 +354,13 @@
               <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> ${doc.size_str}
             </span>
           </div>
-          <h2 style="font-family: 'Merriweather', serif; font-size: 1.6rem; font-weight: 900; color: #000000; margin-bottom: 0.35rem; line-height: 1.3;">
+          <h2 style="font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1.6rem; font-weight: 900; color: #000000; margin-bottom: 0.35rem; line-height: 1.3;">
             ${escapeHTML(doc.title_en)}
           </h2>
           <div style="font-size: 1.1rem; font-weight: 700; color: #5C4932; margin-bottom: 0.75rem;">
             ${escapeHTML(doc.title_bn)}
           </div>
-          <div style="font-family: 'Space Mono', monospace; font-size: 0.82rem; color: #57493B; background: #F3ECE0; padding: 0.4rem 0.75rem; border: 1px solid #DDD3C1; display: inline-block;">
+          <div style="font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.82rem; color: #57493B; background: #F3ECE0; padding: 0.4rem 0.75rem; border: 1px solid #DDD3C1; display: inline-block;">
             Item ID: <strong>${doc.id}</strong> | Directory: ${escapeHTML(doc.category)}
           </div>
         </div>

@@ -6,12 +6,22 @@
              Moderator Card, Split Footer, and ReinforCE 1.0 Layout
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@font-face { font-family: 'Gotham'; src: url('../fonts/Gotham-Thin.woff') format('woff'); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamLight.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamBook.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamBookItalic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamMedium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamMediumItalic.woff') format('woff'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamMedium.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamBold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamBoldItalic.woff') format('woff'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/GothamBold.woff') format('woff'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gotham'; src: url('../fonts/Gotham-Black.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; }
 
 :root {
   /* Typography Variables */
-  --font-main: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Playfair Display', 'Merriweather', Georgia, serif;
+  --font-main: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* ==========================================================================
      URBAIN Cream, Warm Beige & Antique Bronze Architectural System (Zero Green)
@@ -110,7 +120,7 @@ html {
 }
 
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -119,7 +129,6 @@ body {
   background-color: #F6F1E7;
   color: #2B2118;
   line-height: 1.65;
-  overflow-x: hidden;
 }
 
 /* Headings with Merriweather Serif */
@@ -1088,11 +1097,13 @@ section {
 
 .moderator-img {
   width: 220px;
-  height: 260px;
+  height: 242px;
   border-radius: 0;
   object-fit: cover;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  border: 1px solid #DDD3C1;
+  object-position: center top;
+  background: #EDE5D7;
+  box-shadow: 0 4px 16px rgba(60, 45, 28, 0.08);
+  border: none;
   margin: 0 auto 1.25rem;
   display: block;
 }
@@ -2343,7 +2354,7 @@ section {
 }
 
 .sponsors-fest-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 3rem;
   font-weight: 900;
   color: var(--text-dark); /* Pure Bold Black */
@@ -3030,7 +3041,7 @@ body:not([data-theme="dark"]) th {
 }
 
 .webteam-page-title {
-  font-family: 'Plus Jakarta Sans', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 3.5rem;
   font-weight: 800;
   color: #5C4932; /* Deep elegant green matching reference title */
@@ -3044,7 +3055,7 @@ body:not([data-theme="dark"]) th {
 }
 
 .webteam-page-subtitle {
-  font-family: 'Plus Jakarta Sans', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.2rem;
   font-weight: 500;
   color: #2B2118; /* Deep slate navy matching reference subtitle */
@@ -3218,7 +3229,7 @@ body:not([data-theme="dark"]) th {
 }
 
 .webteam-under-name {
-  font-family: 'Plus Jakarta Sans', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.15rem;
   font-weight: 800;
   color: #2B2118;
@@ -3451,7 +3462,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .countdown-num {
-  font-family: 'Space Mono', monospace, 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.4rem;
   font-weight: 900;
   color: #5C4932;
@@ -3461,7 +3472,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .countdown-label {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -3510,7 +3521,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .est-hero-title {
-  font-family: 'Merriweather', serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.75rem;
   font-weight: 900;
   color: var(--text-dark);
@@ -3557,7 +3568,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .est-kpi-num {
-  font-family: 'Space Mono', monospace, 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.2rem;
   font-weight: 900;
   color: #5C4932;
@@ -3721,7 +3732,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .doc-size-badge {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   color: #2B2118;
@@ -3733,7 +3744,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .doc-item-id {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   color: #5C4932;
@@ -3741,7 +3752,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .doc-title-en {
-  font-family: 'Merriweather', serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-dark);
@@ -3871,7 +3882,7 @@ table, pre, code, .cuet-table-responsive {
   border: 2px solid #000000;
   font-size: 1.05rem;
   font-weight: 700;
-  font-family: 'Space Mono', monospace, sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   box-sizing: border-box;
 }
 
@@ -3896,7 +3907,7 @@ table, pre, code, .cuet-table-responsive {
 }
 
 .est-summary-banner .big-num {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.2rem;
   font-weight: 900;
   color: #ffffff;
@@ -4455,6 +4466,48 @@ body {
   width: 100%;
 }
 
+.events-row-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.events-row-four .event-box-link {
+  padding: 1.85rem 1.45rem;
+}
+
+.events-row-four .event-box-link h3 {
+  font-size: 1.12rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.events-row-four .event-box-link p {
+  font-size: 0.89rem;
+  line-height: 1.62;
+}
+
+.events-row-four .event-box-action {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 1120px) {
+  .events-row-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .events-row-four {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
 .anim-slide-right {
   opacity: 0;
   transform: translateX(150px);
@@ -4767,7 +4820,7 @@ body {
   background: #5C4932;
   border-bottom: 1.5px solid rgba(245, 158, 11, 0.25);
   padding: 6px 1.5rem;
-  font-family: 'Oswald', 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.8rem;
   letter-spacing: 1.8px;
   color: #fbbf24;
@@ -4879,7 +4932,7 @@ body {
   border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fbbf24;
   padding: 0.35rem 1rem;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.82rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -4891,7 +4944,7 @@ body {
 .hero-big-title-stacked,
 .remians-hero-section h1.hero-big-title-stacked,
 .remians-hero-section h1.hero-big-title-stacked span {
-  font-family: 'Playfair Display', 'Merriweather', serif !important;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 3.8rem;
   font-weight: 900 !important;
   color: #fbbf24 !important;
@@ -4919,7 +4972,7 @@ body {
 }
 
 .motto-segment {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4933,7 +4986,7 @@ body {
 
 .hero-legacy-tagline,
 .remians-hero-section .hero-legacy-tagline {
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 1.12rem !important;
   font-weight: 600 !important;
   color: #ffffff !important;
@@ -4946,7 +4999,7 @@ body {
 
 .hero-est-year,
 .remians-hero-section .hero-est-year {
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 0.92rem !important;
   font-weight: 500 !important;
   color: #DDD3C1 !important;
@@ -4965,7 +5018,7 @@ body {
 .btn-remians-center {
   background: #fbbf24;
   color: #5C4932 !important;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.98rem;
   font-weight: 800;
   padding: 0.75rem 2rem;
@@ -4989,7 +5042,7 @@ body {
 .btn-remians-outline {
   background: rgba(0, 0, 0, 0.5);
   color: #ffffff !important;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.98rem;
   font-weight: 700;
   padding: 0.75rem 1.85rem;
@@ -5477,7 +5530,7 @@ button.nav-link {
 }
 
 .atelier-serif-h1 {
-  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(2.15rem, 4.2vw, 3.1rem);
   font-weight: 400;
   line-height: 1.14;
@@ -5580,7 +5633,7 @@ button.nav-link {
 }
 
 .atelier-verify-lead {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 400;
   line-height: 1.48;
@@ -5877,7 +5930,7 @@ button.nav-link {
 }
 
 .acikuet-cookie-media-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.25;
@@ -5914,7 +5967,7 @@ button.nav-link {
 .acikuet-cookie-title {
   margin: 0 0 10px;
   color: #5C4932 !important;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -6181,7 +6234,7 @@ button.nav-link {
 }
 
 .atelier-policy-block h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.5rem;
   font-weight: 400;
   color: #5C4932;
@@ -6275,4 +6328,98 @@ html, body {
 
 .brand-step-2 {
   color: #6F5C3E !important;
+}
+
+/* ==========================================================================
+   Gotham Editorial Typography Calibration (v12.0)
+   ========================================================================== */
+body, p, span, li, a, label, button, input, textarea, select, td, th, div {
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.page-banner-title,
+.atelier-serif-h1,
+.acikuet-cookie-title,
+.acikuet-cookie-media-title,
+.atelier-policy-block h2,
+.moderator-name,
+.leader-card h4,
+.cuet-page-title,
+.footer-col-title {
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: -0.025em;
+}
+
+.atelier-serif-h1 {
+  font-weight: 700 !important;
+  font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+}
+
+.atelier-verify-lead {
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.18rem, 1.9vw, 1.48rem) !important;
+  line-height: 1.48 !important;
+  letter-spacing: -0.02em;
+}
+
+.acikuet-cookie-title {
+  font-weight: 700 !important;
+  font-size: 1.48rem !important;
+  letter-spacing: -0.025em !important;
+}
+
+.acikuet-cookie-media-title {
+  font-weight: 600 !important;
+  font-size: 1.25rem !important;
+}
+
+.atelier-policy-block h2 {
+  font-weight: 700 !important;
+  font-size: 1.32rem !important;
+}
+
+.atelier-sample-chip,
+.atelier-verify-input {
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+}
+
+.hero-photo-motto {
+  font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
+}
+
+/* Ensure crisp single-line desktop navbar sizing with Gotham */
+@media (min-width: 1121px) and (max-width: 1580px) {
+  .nav-link {
+    font-size: 0.94rem !important;
+    padding: 0.42rem 0.44rem !important;
+    font-weight: 600;
+  }
+  .brand-step-1, .brand-step-2, .brand-step-3 {
+    font-size: 1.12rem !important;
+  }
+  .nav-brand-logo {
+    height: 60px !important;
+  }
+}
+
+@media (max-width: 1320px) and (min-width: 1121px) {
+  .nav-link {
+    font-size: 0.82rem !important;
+    padding: 0.36rem 0.34rem !important;
+  }
+  .nav-menu {
+    gap: 0.14rem !important;
+  }
 }

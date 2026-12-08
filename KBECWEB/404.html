@@ -29,12 +29,13 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="shortcut icon" href="images/favicon.ico">
+<style>
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamLight.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamBook.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamMedium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamMedium.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamBold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
     :root {
       --bg-ivory: #F4EDE1;
       --bg-stone: #E5DBC9;
@@ -59,7 +60,7 @@
       min-height: 100dvh;
       background: var(--bg-ivory);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
@@ -98,10 +99,10 @@
     }
 
     .err-brand-text {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 15px;
-      letter-spacing: 0.22em;
-      font-weight: 600;
+      font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      font-weight: 700;
       text-transform: uppercase;
       color: var(--forest);
     }
@@ -120,9 +121,9 @@
     }
 
     .err-code {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-      font-size: clamp(5.25rem, 11vw, 8.5rem);
-      font-weight: 400;
+      font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(4.75rem, 10vw, 7.6rem);
+      font-weight: 300;
       line-height: 0.9;
       letter-spacing: -0.04em;
       color: #3D2E1E;

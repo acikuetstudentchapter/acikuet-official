@@ -38,33 +38,38 @@ function removeNetlifyHud() {
 // Homepage Cinematic Animations (2.0s / 2.2s Transitions & Looping Gallery)
 // ==========================================================================
 function initHomepageCinematicAnimations() {
-  // 1. Events Section (3-line header drops down over 2.0s; Row 1 from right 2.0s, Row 2 from left 2.0s)
+  // 1. Events Section (Header drops; 4 side-by-side cards slide smoothly into view)
   const eventsSec = document.getElementById('events-section');
   const eventsHead = document.querySelector('.events-head-anim');
   const rowTop = document.querySelector('.events-row-top');
   const rowBottom = document.querySelector('.events-row-bottom');
+  const rowFourCards = document.querySelectorAll('.events-row-four .event-box-link');
 
   if (eventsSec) {
     const eventsObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // 3-line header drops with slight 250ms delay for human eye notice
           if (eventsHead) {
             setTimeout(() => {
               eventsHead.classList.add('is-visible');
-            }, 250);
+            }, 180);
           }
-          // Row 1 slides from right over 2.0s
           if (rowTop) {
             setTimeout(() => {
               rowTop.classList.add('is-visible');
-            }, 450);
+            }, 350);
           }
-          // Row 2 slides from left over 2.0s
           if (rowBottom) {
             setTimeout(() => {
               rowBottom.classList.add('is-visible');
-            }, 650);
+            }, 520);
+          }
+          if (rowFourCards.length) {
+            rowFourCards.forEach((card, idx) => {
+              setTimeout(() => {
+                card.classList.add('is-visible');
+              }, 260 + idx * 110);
+            });
           }
           obs.unobserve(entry.target);
         }
@@ -150,6 +155,7 @@ function initHomepageCinematicAnimations() {
       eventsHead.classList.add('is-visible');
       if (rowTop) rowTop.classList.add('is-visible');
       if (rowBottom) rowBottom.classList.add('is-visible');
+      rowFourCards.forEach(c => c.classList.add('is-visible'));
     }
     if (leadersSec && leadersSec.getBoundingClientRect().top < vh) {
       if (leadersHead) leadersHead.classList.add('is-visible');
@@ -579,7 +585,8 @@ function initCertificateVerifier() {
       c3.appendChild(makeEl('div', 'atelier-ledger-key', 'Issuance'));
       c3.appendChild(makeEl('div', 'atelier-ledger-val', cert.issueDate));
       const idCode = makeEl('div', 'atelier-ledger-sub', certId);
-      idCode.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+      idCode.style.fontFamily = "'Gotham', -apple-system, BlinkMacSystemFont, sans-serif";
+      idCode.style.fontVariantNumeric = 'tabular-nums';
       c3.appendChild(idCode);
 
       cols.append(c1, c2, c3);

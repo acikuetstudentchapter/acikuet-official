@@ -92,16 +92,10 @@
   <link rel="shortcut icon" href="images/favicon.ico">
 
   <!-- Core Web Vitals LCP Preload: Hero Background Image -->
-  <link rel="preload" as="image" href="images/hero-group-photo.webp" type="image/webp" fetchpriority="high">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome CDN -->
+  <link rel="preload" as="image" href="images/hero-group-photo.webp" type="image/webp" fetchpriority="high"><!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/styles.css?v=11.0">
+  <link rel="stylesheet" href="css/styles.css?v=12.0">
 </head>
 <body>
 
@@ -206,63 +200,45 @@
     </div>
   </section>
 
-  <!-- Events Section: 3-line drop-down entrance (2.0s) & 3x2 Grid (Row 1 from Right, Row 2 from Left) -->
+  <!-- Events Section: 4 Side-by-Side Chapter Activities Cards -->
   <section id="events-section" class="scroll-reveal" style="background: #F6F1E7; padding: 5rem 0;">
-    <div class="container">
+    <div class="container" style="max-width: 1280px;">
       <div class="section-clean-head events-head-anim">
         <span class="section-tag events-tag-anim">Chapter activities</span>
         <h2 class="section-title events-title-anim">Events &amp; competitions</h2>
-        <p class="events-desc-anim" style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
+        <p class="events-desc-anim" style="color: var(--text-muted); font-size: 1.02rem; margin-top: 0.5rem;">
           Find rules for your competition, see what a workshop covers or explore past site visits.
         </p>
       </div>
 
       <div class="events-rows-wrapper" id="events-grid-interactive">
-        <!-- Row 1: Top 3 Cards (Slides in from RIGHT over 2.0s) -->
-        <div class="events-row-top anim-slide-right">
-          <!-- 1. ACI Events -->
-          <a href="events-major.html" class="event-box-link">
-            <h3>ACI Events &amp; General Meetings</h3>
-            <p>Agendas and activities for general meetings and ACI student conventions.</p>
-            <span class="event-box-action">Explore ACI Events &rarr;</span>
+        <div class="events-row-four">
+          <!-- 1. ReinforCE In-House & National Competitions -->
+          <a href="events-national.html" class="event-box-link slide-from-left">
+            <h3>ReinforCE In-House &amp; National Competitions</h3>
+            <p>National tracks (Truss Triumph, Crack the Case, 3MT, Concrete Mix) and KUET In-House contests including Balsa Truss and Speed CAD.</p>
+            <span class="event-box-action">Explore Competitions &rarr;</span>
           </a>
 
-          <!-- 2. National Events (ReinforCE) -->
-          <a href="events-national.html" class="event-box-link">
-            <h3>ReinforCE national competitions</h3>
-            <p>Student competitions include Truss Triumph, Crack the Case, Photo Quest, 3MT, and Concrete Mix Prototyping.</p>
-            <span class="event-box-action">Explore ReinforCE &rarr;</span>
-          </a>
-
-          <!-- 3. Technical Events -->
-          <a href="events-technical.html" class="event-box-link">
+          <!-- 2. Technical Events & Lab Workshops -->
+          <a href="events-technical.html" class="event-box-link slide-from-left">
             <h3>Technical Events &amp; Lab Workshops</h3>
-            <p>Cast concrete specimens, measure compressive strength and practise structural modelling.</p>
+            <p>Cast concrete specimens, measure compressive strength, test mix proportions, and practise structural modelling.</p>
             <span class="event-box-action">View Technical Events &rarr;</span>
           </a>
-        </div>
 
-        <!-- Row 2: Bottom 3 Cards (Slides in from LEFT over 2.0s) -->
-        <div class="events-row-bottom anim-slide-left">
-          <!-- 4. In-House Competitions -->
-          <a href="events-inhouse.html" class="event-box-link">
-            <h3>In-House Competitions</h3>
-            <p>Departmental contests include Balsa Truss Challenge, Speed CAD Master, Mechanics Mania, and The Odyssey.</p>
-            <span class="event-box-action">View student competitions &rarr;</span>
-          </a>
-
-          <!-- 5. Technical Tours -->
-          <a href="events-tours.html" class="event-box-link">
+          <!-- 3. Regional Technical Tours -->
+          <a href="events-tours.html" class="event-box-link slide-from-right">
             <h3>Regional Technical Tours</h3>
-            <p>Featured sites include Seven Rings VRM plant, Akij Cement Noapara, Bashundhara RMC, and Rupsha Rail Bridge.</p>
+            <p>Featured field visits include Seven Rings VRM plant, Akij Cement Noapara, Bashundhara RMC, and Rupsha Rail Bridge.</p>
             <span class="event-box-action">Explore Site Tours &rarr;</span>
           </a>
 
-          <!-- 6. Seminars & Webinars -->
-          <a href="events-seminars.html" class="event-box-link">
-            <h3>Seminars &amp; Webinars (Sigma Omega)</h3>
-            <p>Sessions on postgraduate study, the Bangladesh Civil Service, research and careers in industry.</p>
-            <span class="event-box-action">Browse seminars &rarr;</span>
+          <!-- 4. Seminars & Webinars -->
+          <a href="events-seminars.html" class="event-box-link slide-from-right">
+            <h3>Seminars &amp; Webinars</h3>
+            <p>Sigma Omega sessions on postgraduate study, the Bangladesh Civil Service, research, and careers in industry.</p>
+            <span class="event-box-action">Browse Seminars &rarr;</span>
           </a>
         </div>
       </div>
@@ -354,73 +330,8 @@
     </div>
   </section>
 
-  <!-- Main Media Gallery Section (4 Photos Side-by-Side, Clickable Links to Respective Pages, Slides up over 2.0s, Looping Carousel with 6s duration) -->
-  <section id="gallery-section" class="scroll-reveal" style="background: #EDE5D7; padding: 5rem 0; border-top: 1px solid var(--border-light);">
-    <div class="container gallery-slide-up" id="gallery-slide-container">
-      <div class="section-clean-head gallery-head-box">
-        <span class="section-tag">Photo Archive</span>
-        <h2 class="section-title gallery-title-anim">Chapter photographs</h2>
-        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
-          Select a photograph to explore the event, laboratory or site visit.
-        </p>
-      </div>
-
-      <div class="photo-gallery-carousel-wrap" id="gallery-carousel-wrap">
-        <div class="photo-gallery-grid-four" id="gallery-grid">
-          <!-- Photo 1: ICCESD Conference -> links to events-major.html -->
-          <a href="events-major.html" class="photo-box-raised gallery-slide-card active" data-index="0" title="Explore ACI Events & ICCESD Conference">
-            <img loading="lazy" decoding="async" src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">ICCESD International Conference</div>
-              <div class="photo-caption-sub">Department of Civil Engineering, KUET Delegation &rarr;</div>
-            </div>
-          </a>
-
-          <!-- Photo 2: KUET Concrete Materials Lab -> links to about-lab.html -->
-          <a href="about-lab.html" class="photo-box-raised gallery-slide-card active" data-index="1" title="Inside KUET Concrete Testing Laboratory">
-            <img loading="lazy" decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">KUET Concrete Testing Laboratory</div>
-              <div class="photo-caption-sub">High-Strength Concrete Casting &amp; Digital UTM &rarr;</div>
-            </div>
-          </a>
-
-          <!-- Photo 3: ReinforCE Structural Truss Testing -> links to events-national.html -->
-          <a href="events-national.html" class="photo-box-raised gallery-slide-card active" data-index="2" title="ReinforCE National Civil Engineering Competition">
-            <img loading="lazy" decoding="async" src="images/kuet-reinforce-competition.webp" alt="ReinforCE Structural Truss Testing Arena" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">ReinforCE National Competition</div>
-              <div class="photo-caption-sub">Truss Triumph &bull; Structural Mechanics Challenge &rarr;</div>
-            </div>
-          </a>
-
-          <!-- Photo 4: Regional Technical Site Tour -> links to events-tours.html -->
-          <a href="events-tours.html" class="photo-box-raised gallery-slide-card active" data-index="3" title="Regional Technical Tours & Field Expeditions">
-            <img loading="lazy" decoding="async" src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour and Precast Yard Expedition" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">Regional Technical Site Tour</div>
-              <div class="photo-caption-sub">Mega-Bridge &bull; Precast Concrete Infrastructure &rarr;</div>
-            </div>
-          </a>
-        </div>
-
-        <!-- Carousel Indicators & Navigation -->
-        <div class="gallery-carousel-controls">
-          <button class="gallery-nav-btn prev-btn" id="gallery-prev-btn" aria-label="Previous Photo"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="gallery-carousel-dots" id="gallery-carousel-dots">
-            <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
-            <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
-            <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
-            <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
-          </div>
-          <button class="gallery-nav-btn next-btn" id="gallery-next-btn" aria-label="Next Photo"><i class="fa-solid fa-chevron-right"></i></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Message from President and Secretary -->
-  <section id="leaders-section" style="background: #F6F1E7; padding: 5rem 0; border-top: 1px solid var(--border-light); overflow-x: hidden;">
+  <!-- Executive Voice: Message from President and Secretary (Placed above Chapter Photographs) -->
+  <section id="leaders-section" style="background: #EDE5D7; padding: 5rem 0; border-top: 1px solid var(--border-light); overflow-x: hidden;">
     <div class="container">
       <div class="section-clean-head leaders-head-box" id="leaders-head-box">
         <span class="section-tag">Executive Voice</span>
@@ -441,7 +352,7 @@
               <div style="font-size: 0.78rem; color: var(--text-muted);">Dept. of Civil Engineering, KUET | ACI Student Chapter</div>
             </div>
           </div>
-          <h5 style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.75rem;">
+          <h5 style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">
             Learning through practical work
           </h5>
           <div class="leader-statement-body">
@@ -464,7 +375,7 @@
               <div style="font-size: 0.78rem; color: var(--text-muted);">Dept. of Civil Engineering, KUET | ACI Student Chapter</div>
             </div>
           </div>
-          <h5 style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.75rem;">
+          <h5 style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">
             Organising chapter activities
           </h5>
           <div class="leader-statement-body">
@@ -475,6 +386,71 @@
               Together, we are building an inclusive academic ecosystem at KUET Civil Engineering that empowers students to lead, innovate, and represent our department with distinction across the nation.
             </p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Media Gallery Section (Photos & Captions Below Executive Voice) -->
+  <section id="gallery-section" class="scroll-reveal" style="background: #F6F1E7; padding: 5rem 0; border-top: 1px solid var(--border-light);">
+    <div class="container gallery-slide-up" id="gallery-slide-container">
+      <div class="section-clean-head gallery-head-box">
+        <span class="section-tag">Photo Archive</span>
+        <h2 class="section-title gallery-title-anim">Chapter photographs</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
+          Select a photograph to explore the event, laboratory or site visit.
+        </p>
+      </div>
+
+      <div class="photo-gallery-carousel-wrap" id="gallery-carousel-wrap">
+        <div class="photo-gallery-grid-four" id="gallery-grid">
+          <!-- Photo 1: ICCESD Conference -> links to events-major.html -->
+          <a href="events-major.html" class="photo-box-raised gallery-slide-card active" data-index="0" title="Explore ACI Events & ICCESD Conference">
+            <img decoding="async" src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="photo-box-img">
+            <div class="photo-box-caption">
+              <div class="photo-caption-title">ICCESD International Conference</div>
+              <div class="photo-caption-sub">Department of Civil Engineering, KUET Delegation &rarr;</div>
+            </div>
+          </a>
+
+          <!-- Photo 2: KUET Concrete Materials Lab -> links to about-lab.html -->
+          <a href="about-lab.html" class="photo-box-raised gallery-slide-card active" data-index="1" title="Inside KUET Concrete Testing Laboratory">
+            <img decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="photo-box-img">
+            <div class="photo-box-caption">
+              <div class="photo-caption-title">KUET Concrete Testing Laboratory</div>
+              <div class="photo-caption-sub">High-Strength Concrete Casting &amp; Digital UTM &rarr;</div>
+            </div>
+          </a>
+
+          <!-- Photo 3: ReinforCE Structural Truss Testing -> links to events-national.html -->
+          <a href="events-national.html" class="photo-box-raised gallery-slide-card active" data-index="2" title="ReinforCE National Civil Engineering Competition">
+            <img decoding="async" src="images/kuet-reinforce-competition.webp" alt="ReinforCE Structural Truss Testing Arena" class="photo-box-img">
+            <div class="photo-box-caption">
+              <div class="photo-caption-title">ReinforCE National Competition</div>
+              <div class="photo-caption-sub">Truss Triumph &bull; Structural Mechanics Challenge &rarr;</div>
+            </div>
+          </a>
+
+          <!-- Photo 4: Regional Technical Site Tour -> links to events-tours.html -->
+          <a href="events-tours.html" class="photo-box-raised gallery-slide-card active" data-index="3" title="Regional Technical Tours & Field Expeditions">
+            <img decoding="async" src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour and Precast Yard Expedition" class="photo-box-img">
+            <div class="photo-box-caption">
+              <div class="photo-caption-title">Regional Technical Site Tour</div>
+              <div class="photo-caption-sub">Mega-Bridge &bull; Precast Concrete Infrastructure &rarr;</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Carousel Indicators & Navigation -->
+        <div class="gallery-carousel-controls">
+          <button class="gallery-nav-btn prev-btn" id="gallery-prev-btn" aria-label="Previous Photo"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="gallery-carousel-dots" id="gallery-carousel-dots">
+            <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
+          </div>
+          <button class="gallery-nav-btn next-btn" id="gallery-next-btn" aria-label="Next Photo"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
     </div>
@@ -550,7 +526,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=11.0"></script>
+  <script src="js/app.js?v=12.0"></script>
 
 </body>
 </html>
