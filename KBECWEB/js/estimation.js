@@ -577,7 +577,7 @@
       <head>
         <title>ACI-KUET Standard G+3 BOQ Project Estimate</title>
         <style>
-          body { font-family: 'Helvetica Neue', Arial, sans-serif; padding: 40px; color: #000; font-size: 13px; line-height: 1.5; }
+          body { font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; padding: 40px; color: #000; font-size: 13px; line-height: 1.5; }
           .header { text-align: center; border-bottom: 3px double #000; padding-bottom: 15px; margin-bottom: 25px; }
           .header h1 { font-size: 20px; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
           .header h2 { font-size: 14px; font-weight: normal; margin: 5px 0 0; }

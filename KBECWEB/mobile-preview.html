@@ -8,8 +8,11 @@
   <title>মোবাইল সিমুলেটর | ACI KUET</title>
   <link rel="icon" href="favicon.ico">
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #EDE5D7; color: #2B2118; font: 1rem/1.45 system-ui,sans-serif; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamBook.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamMedium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gotham'; src: url('fonts/GothamBold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+    * { box-sizing: border-box; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; background: #EDE5D7; color: #2B2118; font: 1rem/1.45 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; }
     header { display:flex; align-items:center; gap:.8rem; padding:.8rem clamp(1rem,3vw,3rem); background: #FBF8F2; border-bottom:1px solid #DDD3C1; }
     header img { width:52px; height:42px; object-fit:contain; }
     h1 { font-size:1.2rem; margin:0; }
@@ -25,7 +28,7 @@
     .action { display:inline-flex; align-items:center; text-decoration:none; }
     :focus-visible { outline:3px solid #5C4932; outline-offset:2px; }
     #stage { min-width:0; padding:18px; display:flex; flex-direction:column; align-items:center; gap:.65rem; overflow:auto; }
-    output { font:600 .875rem/1.5 system-ui,sans-serif; }
+    output { font:600 .875rem/1.5 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; }
     #screen { position:relative; flex:none; box-shadow:0 0 0 4px #3B2F23, 0 6px 18px #132b1929; background:white; }
     iframe { position:absolute; inset:0 auto auto 0; border:0; transform-origin:top left; background:white; }
     @media(max-width:700px) {

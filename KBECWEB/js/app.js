@@ -846,7 +846,7 @@ function printMixBatchSheet() {
     <head>
       <title>Concrete Mix Trial Batch Sheet - ACI KUET</title>
       <style>
-        body { font-family: 'Times New Roman', Times, serif; padding: 2.5rem; color: #000; line-height: 1.4; font-size: 14px; }
+        body { font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; padding: 2.5rem; color: #000; line-height: 1.4; font-size: 14px; }
         .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 1rem; margin-bottom: 1.5rem; }
         .header h2 { margin: 0; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
         .header h3 { margin: 4px 0; font-size: 16px; font-weight: bold; color: #5C4932; }
