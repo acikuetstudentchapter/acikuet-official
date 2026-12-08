@@ -176,29 +176,19 @@ function initHomepageCinematicAnimations() {
 
   // 4. Message from Moderator (Static card, no transition or typewriter)
 
-  // 5. Message from President & Convener (Zooms from inside out over 2.5s)
+  // 5. Message from President & Secretary (Header drops top-to-bottom, cards slide from left & right)
   const leadersSec = document.getElementById('leaders-section');
-  const leadersZoomContainer = document.getElementById('leaders-zoom-container');
+  const leadersHead = document.getElementById('leaders-head-box');
   const presCard = document.getElementById('president-card');
-  const convCard = document.getElementById('convener-card');
+  const secCard = document.getElementById('secretary-card');
 
   if (leadersSec) {
     const leadersObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          if (leadersZoomContainer) leadersZoomContainer.classList.add('is-visible');
+          if (leadersHead) leadersHead.classList.add('is-visible');
           if (presCard) presCard.classList.add('is-visible');
-          if (convCard) convCard.classList.add('is-visible');
-          setTimeout(() => {
-            if (presCard) {
-              const body = presCard.querySelector('.leader-type-body');
-              if (body) runSmoothTypewriter(body, 2500);
-            }
-            if (convCard) {
-              const body = convCard.querySelector('.leader-type-body');
-              if (body) runSmoothTypewriter(body, 2500);
-            }
-          }, 350);
+          if (secCard) secCard.classList.add('is-visible');
           obs.unobserve(entry.target);
         }
       });
@@ -213,6 +203,11 @@ function initHomepageCinematicAnimations() {
       eventsHead.classList.add('is-visible');
       if (rowTop) rowTop.classList.add('is-visible');
       if (rowBottom) rowBottom.classList.add('is-visible');
+    }
+    if (leadersSec && leadersSec.getBoundingClientRect().top < vh) {
+      if (leadersHead) leadersHead.classList.add('is-visible');
+      if (presCard) presCard.classList.add('is-visible');
+      if (secCard) secCard.classList.add('is-visible');
     }
   };
   setTimeout(checkInitialScroll, 350);

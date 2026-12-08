@@ -4031,14 +4031,14 @@ div[id*="netlify-badge"] {
   height: 68px;
   min-width: 68px;
   max-width: 68px;
-  object-fit: cover;
-  object-position: center top;
-  border: 1.5px solid #15803D;
+  object-fit: contain;
+  object-position: center bottom;
+  border: 1.5px solid #e2e8f0;
   border-radius: 0 !important;
   display: block;
   flex-shrink: 0;
-  background: #f8fafc;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #f0fdf4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 @media (max-width: 768px) {
@@ -4542,16 +4542,16 @@ body {
   }
 }
 
-/* 4. Leaders Section: Zooms from inside out over 2.5s */
-.leaders-zoom-anim {
+/* 5. Executive Voice Header drops from top; Left/Right Cards slide from sides to center */
+.leaders-head-box {
   opacity: 0;
-  transform: scale(0.65);
-  transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  transform: translateY(-48px);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
 }
 
-.leaders-zoom-anim.is-visible {
+.leaders-head-box.is-visible {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0);
 }
 
 /* Gallery Carousel Controls & Indicators */
@@ -4616,16 +4616,16 @@ body {
   transition: none !important;
 }
 
-/* 5. Executive Voice Cards (Left card from left, right card from right, statement types out) */
+/* 5. Executive Voice Cards (Left card slides from left, right card slides from right to center) */
 .leader-card.anim-leader-left {
   opacity: 0;
-  transform: translateX(-120px);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+  transform: translateX(-110px);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
 }
 .leader-card.anim-leader-right {
   opacity: 0;
-  transform: translateX(120px);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+  transform: translateX(110px);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
 }
 .leader-card.anim-leader-left.is-visible,
 .leader-card.anim-leader-right.is-visible {
@@ -4659,6 +4659,7 @@ body {
   .moderator-card-box,
   .moderator-anim-photo,
   .moderator-anim-meta,
+  .leaders-head-box,
   .leader-card.anim-leader-left,
   .leader-card.anim-leader-right {
     opacity: 1 !important;
