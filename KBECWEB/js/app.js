@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAllNetlifyForms();
   initCookieNotice();
   initCookiePageControls();
+  initMediaPressGalleryModal();
 });
 
 // Suppress Netlify HUD & Injected Badges
@@ -1449,4 +1450,117 @@ function initCookiePageControls() {
       announce('Saved: Strictly essential storage only. Optional calculator cache cleared.');
     });
   }
+}
+
+// Interactive Archival Broadsheet Reader Modal for ACI KUET Media Gallery
+function initMediaPressGalleryModal() {
+  const cards = document.querySelectorAll('.media-clipping-card');
+  if (!cards.length) return;
+
+  function openClipping(card) {
+    const prevFocus = document.activeElement;
+    const isRed = card.classList.contains('media-tone-red');
+    const masthead = card.dataset.masthead || 'ACI KUET ARCHIVE';
+    const date = card.dataset.date || 'Department of Civil Engineering, KUET';
+    const headline = card.dataset.headline || '';
+    const summary = card.dataset.summary || '';
+    const imgSrc = card.dataset.img || 'images/hero-group-photo.webp';
+    const href = card.dataset.href || 'news.html';
+    const ctaText = card.dataset.cta || 'View Full Section';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'media-reader-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', masthead);
+
+    const dialog = document.createElement('div');
+    dialog.className = 'media-reader-dialog';
+
+    const topbar = document.createElement('div');
+    topbar.className = 'media-reader-topbar' + (isRed ? ' is-red' : '');
+
+    const inner = document.createElement('div');
+    inner.className = 'media-reader-inner';
+
+    const head = document.createElement('div');
+    head.className = 'media-reader-head';
+
+    const titleBox = document.createElement('div');
+    const mastEl = document.createElement('p');
+    mastEl.className = 'media-reader-masthead';
+    mastEl.textContent = masthead;
+    const dateEl = document.createElement('div');
+    dateEl.className = 'media-reader-date';
+    dateEl.textContent = date;
+    titleBox.appendChild(mastEl);
+    titleBox.appendChild(dateEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'media-reader-close';
+    closeBtn.setAttribute('aria-label', 'Close media clipping');
+    closeBtn.textContent = '\u00d7';
+
+    head.appendChild(titleBox);
+    head.appendChild(closeBtn);
+
+    const photo = document.createElement('img');
+    photo.className = 'media-reader-photo';
+    photo.src = imgSrc;
+    photo.alt = headline;
+
+    const h3 = document.createElement('h3');
+    h3.className = 'media-reader-headline';
+    h3.textContent = headline;
+
+    const p = document.createElement('p');
+    p.className = 'media-reader-summary';
+    p.textContent = summary;
+
+    const actions = document.createElement('div');
+    actions.className = 'media-reader-actions';
+    const cta = document.createElement('a');
+    cta.className = 'media-reader-cta';
+    cta.href = href;
+    cta.textContent = ctaText + ' \u2192';
+    actions.appendChild(cta);
+
+    inner.appendChild(head);
+    inner.appendChild(photo);
+    inner.appendChild(h3);
+    inner.appendChild(p);
+    inner.appendChild(actions);
+
+    dialog.appendChild(topbar);
+    dialog.appendChild(inner);
+    overlay.appendChild(dialog);
+
+    function closeModal() {
+      document.removeEventListener('keydown', onEsc);
+      document.body.style.overflowY = '';
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      if (prevFocus && typeof prevFocus.focus === 'function') {
+        try { prevFocus.focus({ preventScroll: true }); } catch (err) {}
+      }
+    }
+
+    function onEsc(e) {
+      if (e.key === 'Escape') closeModal();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', onEsc);
+    document.body.style.overflowY = 'hidden';
+    document.body.appendChild(overlay);
+    try { closeBtn.focus({ preventScroll: true }); } catch (err) {}
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => openClipping(card));
+  });
 }

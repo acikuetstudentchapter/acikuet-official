@@ -95,7 +95,7 @@
   <link rel="preload" as="image" href="images/hero-group-photo.webp" type="image/webp" fetchpriority="high"><!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/styles.css?v=18.0">
+  <link rel="stylesheet" href="css/styles.css?v=19.0">
 </head>
 <body>
 
@@ -391,67 +391,246 @@
     </div>
   </section>
 
-  <!-- Main Media Gallery Section (Photos & Captions Below Executive Voice) -->
-  <section id="gallery-section" class="scroll-reveal" style="background: #FCFBF8; padding: 5rem 0; border-top: 1px solid var(--border-light);">
+  <!-- Main Media Gallery Section (2x4 Broadsheet Press & Archival Clippings) -->
+  <section id="gallery-section" class="scroll-reveal media-gallery-section">
     <div class="container gallery-slide-up" id="gallery-slide-container">
-      <div class="section-clean-head gallery-head-box">
-        <span class="section-tag">Photo Archive</span>
-        <h2 class="section-title gallery-title-anim">Chapter photographs</h2>
-        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
-          Select a photograph to explore the event, laboratory or site visit.
-        </p>
+      <div class="media-gallery-header">
+        <span class="media-gallery-eyebrow">ACI KUET</span>
+        <h2 class="media-gallery-title">MEDIA GALLERY</h2>
       </div>
 
-      <div class="photo-gallery-carousel-wrap" id="gallery-carousel-wrap">
-        <div class="photo-gallery-grid-four" id="gallery-grid">
-          <!-- Photo 1: ICCESD Conference -> links to events-major.html -->
-          <a href="events-major.html" class="photo-box-raised gallery-slide-card active" data-index="0" title="Explore ACI Events & ICCESD Conference">
-            <img decoding="async" src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">ICCESD International Conference</div>
-              <div class="photo-caption-sub">Department of Civil Engineering, KUET Delegation &rarr;</div>
-            </div>
-          </a>
+      <div class="media-press-grid" id="media-press-grid">
+        <!-- 1. ICCESD International Conference (Blue Frame) -->
+        <button type="button" class="media-clipping-card media-tone-blue media-wing-tall"
+          data-masthead="KUET CIVIL CHRONICLE"
+          data-date="Archive Dispatch &bull; ICCESD 2024"
+          data-headline="KUET Delegation Showcases Structural Resilience at ICCESD"
+          data-summary="Students and faculty mentors from the Department of Civil Engineering, KUET represented the ACI Student Chapter at the International Conference on Civil Engineering for Sustainable Development (ICCESD), presenting concrete materials research and sustainable infrastructure studies."
+          data-img="images/hero-group-photo.webp"
+          data-href="events-major.html"
+          data-cta="Explore ACI &amp; Major Events">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-blue">KUET CIVIL CHRONICLE</span>
+            <span class="clipping-dateline">Khulna &bull; Academic Edition</span>
+            <span class="clipping-headline">KUET Delegation Presents Research at ICCESD</span>
+            <span class="clipping-body">
+              <span class="clipping-thumb-wrap">
+                <img decoding="async" src="images/hero-group-photo.webp" alt="ICCESD 2024 KUET Delegation" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Department of Civil Engineering students joined international delegates on concrete durability, structural mechanics and climate-resilient design.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
 
-          <!-- Photo 2: KUET Concrete Materials Lab -> links to about-lab.html -->
-          <a href="about-lab.html" class="photo-box-raised gallery-slide-card active" data-index="1" title="Inside KUET Concrete Testing Laboratory">
-            <img decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">KUET Concrete Testing Laboratory</div>
-              <div class="photo-caption-sub">High-Strength Concrete Casting &amp; Digital UTM &rarr;</div>
-            </div>
-          </a>
+        <!-- 2. ReinforCE National Competition (Red Frame) -->
+        <button type="button" class="media-clipping-card media-tone-red media-wing-low"
+          data-masthead="REINFORCE TRIBUNE"
+          data-date="National Arena &bull; Edition 2.0"
+          data-headline="ReinforCE Unites Engineering Teams Across Truss &amp; Mix Tracks"
+          data-summary="The chapter's flagship national civil engineering fest challenges undergraduate teams across Bangladesh in Truss Triumph, Crack the Case forensic problem-solving, 3MT technical pitching, and Concrete Mix Design testing."
+          data-img="images/kuet-reinforce-competition.webp"
+          data-href="events-national.html"
+          data-cta="View National Competitions">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-red">REINFORCE TRIBUNE</span>
+            <span class="clipping-dateline">National Competition Feature</span>
+            <span class="clipping-headline">KUET Hosts National Eco &amp; Structural Tracks</span>
+            <span class="clipping-body clipping-body-vertical">
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">University teams engineer high-efficiency truss spans and structural case solutions under live judging panels.</span>
+              </span>
+              <span class="clipping-thumb-wrap clipping-thumb-wide">
+                <img decoding="async" src="images/kuet-reinforce-competition.webp" alt="ReinforCE National Competition" class="clipping-thumb">
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
 
-          <!-- Photo 3: ReinforCE Structural Truss Testing -> links to events-national.html -->
-          <a href="events-national.html" class="photo-box-raised gallery-slide-card active" data-index="2" title="ReinforCE National Civil Engineering Competition">
-            <img decoding="async" src="images/kuet-reinforce-competition.webp" alt="ReinforCE Structural Truss Testing Arena" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">ReinforCE National Competition</div>
-              <div class="photo-caption-sub">Truss Triumph &bull; Structural Mechanics Challenge &rarr;</div>
-            </div>
-          </a>
+        <!-- 3. KUET Concrete Lab (Blue Frame) -->
+        <button type="button" class="media-clipping-card media-tone-blue media-wing-mid"
+          data-masthead="The Daily KUET Star"
+          data-date="Materials Testing &bull; Lab Report"
+          data-headline="Undergraduates Run Concrete Mix Trials at KUET Structural Lab"
+          data-summary="Through regular departmental lab sessions, ACI KUET members proportion aggregates, cast cylinders and beam specimens, cure mixes systematically, and record compressive failure behavior on digital Universal Testing Machines."
+          data-img="images/kuet-concrete-lab-testing.webp"
+          data-href="about-lab.html"
+          data-cta="Inside KUET Concrete Lab">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-serif">The Daily KUET Star</span>
+            <span class="clipping-dateline">Concrete Laboratory Spotlight</span>
+            <span class="clipping-headline">KUET Civil Researchers Advance Mix Precision</span>
+            <span class="clipping-body clipping-body-vertical">
+              <span class="clipping-thumb-wrap clipping-thumb-wide">
+                <img decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="KUET Concrete Materials Testing Laboratory" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Practical specimen casting and ASTM-aligned testing workflows bridge lecture theory with field engineering standards.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
 
-          <!-- Photo 4: Regional Technical Site Tour -> links to events-tours.html -->
-          <a href="events-tours.html" class="photo-box-raised gallery-slide-card active" data-index="3" title="Regional Technical Tours & Field Expeditions">
-            <img decoding="async" src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour and Precast Yard Expedition" class="photo-box-img">
-            <div class="photo-box-caption">
-              <div class="photo-caption-title">Regional Technical Site Tour</div>
-              <div class="photo-caption-sub">Mega-Bridge &bull; Precast Concrete Infrastructure &rarr;</div>
-            </div>
-          </a>
-        </div>
+        <!-- 4. Regional Technical Tour (Blue Frame) -->
+        <button type="button" class="media-clipping-card media-tone-blue media-wing-mid"
+          data-masthead="ENGINEERING HORIZON"
+          data-date="Field Expedition &bull; Khulna"
+          data-headline="Regional Technical Tours Connect Students to Mega-Infrastructure"
+          data-summary="Structured industrial expeditions take KUET civil undergraduates directly inside Seven Rings Cement VRM operations, Akij Cement Noapara, Bashundhara Ready-Mix plants, and the Rupsha Rail Bridge corridor."
+          data-img="images/kuet-technical-tour.webp"
+          data-href="events-tours.html"
+          data-cta="Explore Field Tours">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-dark">ENGINEERING HORIZON</span>
+            <span class="clipping-dateline">Industry &amp; Site Inspection</span>
+            <span class="clipping-headline">Field Expeditions Inspect Precast &amp; Cement Plants</span>
+            <span class="clipping-body">
+              <span class="clipping-thumb-wrap">
+                <img decoding="async" src="images/kuet-technical-tour.webp" alt="Regional Technical Site Tour" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Students inspect ready-mix batching, clinker grinding and heavy girder erection alongside site engineers.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
 
-        <!-- Carousel Indicators & Navigation -->
-        <div class="gallery-carousel-controls">
-          <button class="gallery-nav-btn prev-btn" id="gallery-prev-btn" aria-label="Previous Photo"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="gallery-carousel-dots" id="gallery-carousel-dots">
-            <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
-            <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
-            <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
-            <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
-          </div>
-          <button class="gallery-nav-btn next-btn" id="gallery-next-btn" aria-label="Next Photo"><i class="fa-solid fa-chevron-right"></i></button>
-        </div>
+        <!-- 5. Sigma Omega Seminars (Red Frame) -->
+        <button type="button" class="media-clipping-card media-tone-red media-wing-low"
+          data-masthead="CAMPUS PRATIDIN"
+          data-date="Career Forum &bull; Sigma Omega"
+          data-headline="Sigma Omega Series Prepares Engineers for Research &amp; Public Service"
+          data-summary="Interactive seminars and webinars invite accomplished KUET civil engineering alumni, academics, and industry specialists to mentor undergraduates on graduate admissions, BCS pathways, and structural practice."
+          data-img="images/hero-group-photo.webp"
+          data-href="events-seminars.html"
+          data-cta="Browse Seminars &amp; Webinars">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-dark">CAMPUS PRATIDIN</span>
+            <span class="clipping-dateline">Seminar &amp; Career Digest</span>
+            <span class="clipping-headline">Sigma Omega Connects Alumni Mentors with Undergraduates</span>
+            <span class="clipping-body clipping-body-vertical">
+              <span class="clipping-thumb-wrap clipping-thumb-wide">
+                <img decoding="async" src="images/hero-group-photo.webp" alt="Sigma Omega Alumni Mentors and Seminars" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Guided sessions demystify structural consultancy, overseas scholarships, and civil service milestones.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
+
+        <!-- 6. In-House Competitions (Red Frame) -->
+        <button type="button" class="media-clipping-card media-tone-red media-wing-low"
+          data-masthead="KHULNA GAZETTE"
+          data-date="Campus Series &bull; 1.1 &ndash; 1.3"
+          data-headline="In-House Contests Build Structural Intuition Across All Batches"
+          data-summary="From freshman Balsa Truss framing to rapid Speed CAD drafting rounds, ACI KUET's sequential 1.1, 1.2, and 1.3 campus contests nurture competitive readiness year-round."
+          data-img="images/kuet-reinforce-competition.webp"
+          data-href="events-inhouse.html"
+          data-cta="See In-House Roadmap">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-blue">KHULNA GAZETTE</span>
+            <span class="clipping-dateline">Departmental Contests</span>
+            <span class="clipping-headline">Balsa Truss &amp; Speed CAD Draw Strong Batch Participation</span>
+            <span class="clipping-body clipping-body-vertical">
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Multi-stage departmental events prepare student teams early for national structural engineering arenas.</span>
+              </span>
+              <span class="clipping-thumb-wrap clipping-thumb-wide">
+                <img decoding="async" src="images/kuet-reinforce-competition.webp" alt="KUET In-House Competition" class="clipping-thumb">
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
+
+        <!-- 7. Software & Technical Bootcamps (Red Frame) -->
+        <button type="button" class="media-clipping-card media-tone-red media-wing-low"
+          data-masthead="STRUCTURAL DIGEST"
+          data-date="Technical Lab &bull; Computing"
+          data-headline="Students Master AutoCAD, ETABS, SAFE &amp; SAP2000 Workflows"
+          data-summary="Hands-on departmental workshops walk civil engineering batches step-by-step through 2D drafting, 3D multi-story seismic analysis in ETABS, slab design in SAFE, and PWD estimation sheets."
+          data-img="images/kuet-concrete-lab-testing.webp"
+          data-href="events-technical.html"
+          data-cta="View Technical Workshops">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-red">STRUCTURAL DIGEST</span>
+            <span class="clipping-dateline">Software &amp; Lab Bulletin</span>
+            <span class="clipping-headline">Computing Labs Train Undergraduates in Analysis &amp; CAD</span>
+            <span class="clipping-body">
+              <span class="clipping-thumb-wrap">
+                <img decoding="async" src="images/kuet-concrete-lab-testing.webp" alt="Engineering Software Training" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Peer-led workshops reinforce ETABS modeling, concrete mix ratios, and BNBC design basics.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
+
+        <!-- 8. ACI Global Chapter Pathway (Red Frame) -->
+        <button type="button" class="media-clipping-card media-tone-red media-wing-low"
+          data-masthead="ACI CHAPTER SOMOY"
+          data-date="Recognition &bull; SYPAC Pathway"
+          data-headline="Chapter Advances Towards ACI Outstanding Chapter Distinction"
+          data-summary="Guided by Prof. Dr. Abu Zakir Morshed and the 2026-27 executive committee, ACI KUET documents verified certificates, outreach programs, and laboratory benchmarks aligned with international ACI scoring criteria."
+          data-img="images/kuet-technical-tour.webp"
+          data-href="achievements.html"
+          data-cta="Read Chapter Milestones">
+          <span class="clipping-frame-backing" aria-hidden="true"></span>
+          <span class="clipping-sheet">
+            <span class="clipping-masthead clipping-masthead-dark">ACI CHAPTER SOMOY</span>
+            <span class="clipping-dateline">Institutional Recognition</span>
+            <span class="clipping-headline">Verified Credentials &amp; SYPAC Roadmap Gain Momentum</span>
+            <span class="clipping-body clipping-body-vertical">
+              <span class="clipping-thumb-wrap clipping-thumb-wide">
+                <img decoding="async" src="images/kuet-technical-tour.webp" alt="ACI KUET Recognition Pathway" class="clipping-thumb">
+              </span>
+              <span class="clipping-columns">
+                <span class="clipping-excerpt">Transparent executive governance, verified participant records, and continuous student mentorship anchor chapter excellence.</span>
+              </span>
+            </span>
+          </span>
+          <span class="clipping-footer-bar">
+            <span class="clipping-footer-seal"><img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt=""></span>
+            <span>ACI STUDENT CHAPTER, KUET</span>
+          </span>
+        </button>
       </div>
     </div>
   </section>

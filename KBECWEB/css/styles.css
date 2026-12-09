@@ -6470,3 +6470,402 @@ h1, h2, h3, h4, h5, h6,
     gap: 0.14rem !important;
   }
 }
+
+/* ==========================================================================
+   ACI KUET Broadsheet Press & Archival Media Gallery (2x4 Grid + Reader Modal)
+   ========================================================================== */
+.media-gallery-section {
+  background: #FCFBF8 !important;
+  padding: 5.5rem 0 6rem !important;
+  border-top: 1px solid #EAE3D6;
+}
+
+.media-gallery-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.media-gallery-eyebrow {
+  display: block;
+  font-family: var(--font-main);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: #5E554B;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 0.15rem;
+}
+
+.media-gallery-title {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.95rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  color: #2B2118;
+  text-transform: uppercase;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.media-press-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.45rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.media-clipping-card {
+  --clipping-color: #0B5AB0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 235px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease;
+}
+
+.media-clipping-card.media-tone-blue {
+  --clipping-color: #0B5AB0;
+}
+
+.media-clipping-card.media-tone-red {
+  --clipping-color: #D9231D;
+}
+
+.clipping-frame-backing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: var(--clipping-color);
+  z-index: 1;
+  transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-clipping-card.media-wing-mid .clipping-frame-backing {
+  height: 52%;
+}
+
+.media-clipping-card.media-wing-tall .clipping-frame-backing {
+  height: 82%;
+}
+
+.clipping-sheet {
+  position: relative;
+  z-index: 2;
+  margin: 0 11px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid #EAE3D6;
+  border-bottom: none;
+  padding: 0.78rem 0.75rem 0.65rem;
+  box-shadow: 0 3px 12px rgba(32, 24, 16, 0.06);
+}
+
+.clipping-masthead {
+  display: block;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #1F1F1F;
+  padding-bottom: 0.32rem;
+  margin-bottom: 0.32rem;
+  border-bottom: 1.5px solid #2B2118;
+  box-shadow: 0 2px 0 #FFFFFF, 0 3px 0 #DFD6C7;
+  line-height: 1.15;
+}
+
+.clipping-masthead-blue { color: #0B5AB0; }
+.clipping-masthead-red { color: #D9231D; }
+.clipping-masthead-serif { font-style: italic; letter-spacing: 0.02em; }
+.clipping-masthead-dark { color: #2B2118; }
+
+.clipping-dateline {
+  display: block;
+  text-align: center;
+  font-size: 0.54rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7A7065;
+  margin-bottom: 0.42rem;
+}
+
+.clipping-headline {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #1F1F1F;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.015em;
+}
+
+.clipping-body {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 0.45rem;
+  align-items: start;
+  flex: 1;
+}
+
+.clipping-body-vertical {
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+.clipping-thumb-wrap {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #EAE3D6;
+  background: #F6F2EA;
+}
+
+.clipping-thumb-wide {
+  aspect-ratio: 16 / 7;
+}
+
+.clipping-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.clipping-columns {
+  display: block;
+  min-width: 0;
+}
+
+.clipping-excerpt {
+  display: block;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  color: #4A433B;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clipping-body-vertical .clipping-excerpt {
+  -webkit-line-clamp: 2;
+}
+
+.clipping-footer-bar {
+  position: relative;
+  z-index: 3;
+  height: 24px;
+  background: var(--clipping-color);
+  color: #FFFFFF !important;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.5rem;
+}
+
+.clipping-footer-bar span {
+  color: #FFFFFF !important;
+}
+
+.clipping-footer-seal {
+  width: 16px;
+  height: 16px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5px;
+  flex-shrink: 0;
+}
+
+.clipping-footer-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (hover: hover) {
+  .media-clipping-card:hover,
+  .media-clipping-card:focus-visible {
+    transform: translateY(-5px);
+  }
+  .media-clipping-card:hover .clipping-sheet,
+  .media-clipping-card:focus-visible .clipping-sheet {
+    box-shadow: 0 14px 28px rgba(32, 24, 16, 0.14);
+  }
+}
+
+.media-clipping-card:focus-visible {
+  outline: 2px solid #2B2118;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .media-press-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 560px) {
+  .media-press-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 1.25rem;
+  }
+}
+
+/* Broadsheet Archival Reader Modal */
+.media-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 96000;
+  background: rgba(34, 28, 22, 0.58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.media-reader-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #FFFFFF;
+  border: 1px solid #DFD6C7;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.media-reader-topbar {
+  height: 8px;
+  background: #0B5AB0;
+}
+
+.media-reader-topbar.is-red {
+  background: #D9231D;
+}
+
+.media-reader-inner {
+  padding: 1.85rem 2rem 2rem;
+}
+
+.media-reader-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #EAE3D6;
+}
+
+.media-reader-masthead {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6B553A;
+  margin: 0 0 0.25rem;
+}
+
+.media-reader-date {
+  font-size: 0.78rem;
+  color: #6E5F4E;
+}
+
+.media-reader-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #DFD6C7;
+  background: #FCFBF8;
+  color: #2B2118;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.media-reader-photo {
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #EAE3D6;
+  margin-bottom: 1.25rem;
+}
+
+.media-reader-headline {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  color: #2B2118;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+}
+
+.media-reader-summary {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #3F342A;
+  margin: 0 0 1.5rem;
+}
+
+.media-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.media-reader-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.35rem;
+  background: #6B553A;
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.media-reader-cta:hover {
+  background: #56442F;
+}
+
+@media (max-width: 640px) {
+  .media-reader-inner {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+}
