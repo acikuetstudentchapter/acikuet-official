@@ -666,17 +666,17 @@ function initContactForm() {
         throw new Error('Submission declined');
       }
       form.innerHTML = `
-        <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 2.5rem 2rem; text-align: center; border-radius: 0;">
-          <div style="font-size: 2.5rem; color: #5C4932; margin-bottom: 1rem;">
+        <div style="background: #F6F2EA; border: 1.5px solid #6B553A; padding: 2.5rem 2rem; text-align: center; border-radius: 0;">
+          <div style="font-size: 2.5rem; color: #6B553A; margin-bottom: 1rem;">
             <i class="fa-solid fa-circle-check"></i>
           </div>
-          <h4 style="font-size: 1.4rem; font-weight: 700; color: #5C4932; margin-bottom: 0.6rem;">
+          <h4 style="font-size: 1.4rem; font-weight: 700; color: #6B553A; margin-bottom: 0.6rem;">
             Message submitted
           </h4>
           <p style="color: #1C1D1F; font-size: 0.98rem; line-height: 1.7; max-width: 500px; margin: 0 auto 1.25rem;">
             Thank you for contacting the chapter. The committee can reply using the email address you provided.
           </p>
-          <div style="font-size: 0.85rem; color: #6F5C3E; font-weight: 600;">
+          <div style="font-size: 0.85rem; color: #7E6749; font-weight: 600;">
             Department of Civil Engineering &bull; Khulna University of Engineering &amp; Technology
           </div>
         </div>
@@ -751,11 +751,11 @@ function initAllNetlifyForms() {
       .then(response => {
         if (!response.ok) throw new Error('Submission declined');
         f.innerHTML = `
-          <div style="background: #EDE5D7; border: 1.5px solid #5C4932; padding: 2rem 1.5rem; text-align: center; border-radius: 0;">
-            <div style="font-size: 2.25rem; color: #5C4932; margin-bottom: 0.75rem;">
+          <div style="background: #F6F2EA; border: 1.5px solid #6B553A; padding: 2rem 1.5rem; text-align: center; border-radius: 0;">
+            <div style="font-size: 2.25rem; color: #6B553A; margin-bottom: 0.75rem;">
               <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h4 style="font-size: 1.3rem; font-weight: 700; color: #5C4932; margin-bottom: 0.5rem;">
+            <h4 style="font-size: 1.3rem; font-weight: 700; color: #6B553A; margin-bottom: 0.5rem;">
               ${cfg.title}
             </h4>
             <p style="color: #1C1D1F; font-size: 0.95rem; line-height: 1.6; margin: 0 auto;">
@@ -849,14 +849,14 @@ function printMixBatchSheet() {
         body { font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; padding: 2.5rem; color: #000; line-height: 1.4; font-size: 14px; }
         .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 1rem; margin-bottom: 1.5rem; }
         .header h2 { margin: 0; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
-        .header h3 { margin: 4px 0; font-size: 16px; font-weight: bold; color: #5C4932; }
+        .header h3 { margin: 4px 0; font-size: 16px; font-weight: bold; color: #6B553A; }
         .header p { margin: 2px 0; font-size: 13px; }
         .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 13px; }
         .meta-table td { padding: 5px 8px; border: 1px solid #777; }
         .meta-table td.label { font-weight: bold; background: #f4f4f4; width: 25%; }
         .data-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-size: 13px; }
         .data-table th, .data-table td { border: 1px solid #333; padding: 8px 10px; text-align: left; }
-        .data-table th { background: #DDD3C1; font-weight: bold; }
+        .data-table th { background: #EAE3D6; font-weight: bold; }
         .data-table td.num { font-weight: bold; }
         .signatures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-top: 4rem; text-align: center; }
         .sig-line { border-top: 1px dashed #000; padding-top: 6px; font-weight: bold; font-size: 12px; }
@@ -962,7 +962,7 @@ function printMixBatchSheet() {
       </div>
 
       <div style="text-align: center; margin-top: 2rem;">
-        <button onclick="window.print()" style="background: #5C4932; color: #fff; padding: 10px 24px; border: none; font-size: 14px; font-weight: bold; cursor: pointer;">
+        <button onclick="window.print()" style="background: #6B553A; color: #fff; padding: 10px 24px; border: none; font-size: 14px; font-weight: bold; cursor: pointer;">
           Print / Save as PDF
         </button>
       </div>
@@ -981,15 +981,15 @@ function setOfficerFilter(cat, btn) {
   currentOfficerCategory = cat;
   document.querySelectorAll('.filter-tab-btn').forEach(b => {
     b.classList.remove('active');
-    b.style.background = '#FBF8F2';
+    b.style.background = '#FFFFFF';
     b.style.color = '#000000';
     b.style.borderColor = 'var(--border-color)';
   });
   if (btn) {
     btn.classList.add('active');
-    btn.style.background = '#5C4932';
+    btn.style.background = '#6B553A';
     btn.style.color = '#ffffff';
-    btn.style.borderColor = '#5C4932';
+    btn.style.borderColor = '#6B553A';
   }
   filterOfficers();
 }
@@ -1085,7 +1085,7 @@ function updateMemberAccessUI(isAuth, roll) {
   const triggers = document.querySelectorAll('.member-gate-trigger');
   triggers.forEach(t => {
     t.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #CABB9F;"></i> Unlocked: Download PDF';
-    t.style.background = '#5C4932';
+    t.style.background = '#6B553A';
     t.style.color = '#ffffff';
   });
 }

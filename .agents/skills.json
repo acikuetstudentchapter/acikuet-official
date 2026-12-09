@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "path": "~/.gemini/config/skills"
+    },
+    {
+      "path": "~/.gemini/config/plugins/top25-design-motion-craft/skills"
+    }
+  ]
+}

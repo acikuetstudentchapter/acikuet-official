@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F6F1E7">
+  <meta name="theme-color" content="#FCFBF8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>ACI KUET Student Chapter | Technical Resources</title>
@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="shortcut icon" href="images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=16.0">
+  <link rel="stylesheet" href="css/styles.css?v=17.0">
 </head>
 <body>
 
@@ -146,7 +146,7 @@
       <div class="section-clean-head" data-animate="pop-inside">
         <span class="section-tag">Interactive Engineering Tool</span>
         <h2 class="section-title">ACI 211.1 Concrete Mix Proportioning Calculator</h2>
-        <p style="color: #5C4932; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
+        <p style="color: #6B553A; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
           Quickly compute trial batching proportions for standard cylinder casting, laboratory trials, and competition mixes per ACI 211.1 recommendations.
         </p>
       </div>
@@ -190,33 +190,33 @@
           </div>
 
           <div style="text-align: center;">
-            <button type="button" id="btn-calc-mix" class="btn-hero-solid" style="background: #6F5C3E; color: #fff; padding: 0.85rem 2.5rem; font-size: 1.05rem; font-weight: 800; border: none; cursor: pointer;">
+            <button type="button" id="btn-calc-mix" class="btn-hero-solid" style="background: #7E6749; color: #fff; padding: 0.85rem 2.5rem; font-size: 1.05rem; font-weight: 800; border: none; cursor: pointer;">
               <i class="fa-solid fa-calculator"></i> Compute Batch Quantities (1 m³)
             </button>
           </div>
         </form>
 
         <div id="mix-calc-output" class="mix-result-box" style="display: block;">
-          <h4 style="font-size: 1.25rem; font-weight: 900; color: #5C4932; margin-bottom: 0.5rem;">
+          <h4 style="font-size: 1.25rem; font-weight: 900; color: #6B553A; margin-bottom: 0.5rem;">
             Estimated Batch Proportions per 1.0 m³ (SSD Condition):
           </h4>
-          <p style="font-size: 0.92rem; color: #5C4932; margin-bottom: 1.25rem;">
+          <p style="font-size: 0.92rem; color: #6B553A; margin-bottom: 1.25rem;">
             Recommended Water-Cement Ratio: <strong id="res-wc">0.48</strong> | Estimated Density: <strong>2380 kg/m³</strong>
           </p>
 
           <!-- Visual Material Proportion Distribution Bar & Graph -->
-          <div style="background: #F3ECE0; border: 1.5px solid #DDD3C1; padding: 1.25rem; margin-bottom: 1.5rem;">
+          <div style="background: #F9F6F0; border: 1.5px solid #EAE3D6; padding: 1.25rem; margin-bottom: 1.5rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: #5C4932; letter-spacing: 0.5px;">
+              <span style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: #6B553A; letter-spacing: 0.5px;">
                 <i class="fa-solid fa-chart-pie"></i> Volumetric &amp; Weight Proportion Graph
               </span>
               <span style="font-size: 0.8rem; color: #6E5F4E; font-weight: 600;">Total Batch: 100% SSD Matrix</span>
             </div>
 
             <!-- Proportional Stacked Bar Chart -->
-            <div style="display: flex; width: 100%; height: 26px; border: 1px solid #CFC3AE; overflow: hidden; margin-bottom: 0.85rem;">
-              <div id="bar-cement" style="width: 16.6%; background: #5C4932; transition: width 0.4s ease;" title="Cement"></div>
-              <div id="bar-water" style="width: 8.0%; background: #6F5C3E; transition: width 0.4s ease;" title="Water"></div>
+            <div style="display: flex; width: 100%; height: 26px; border: 1px solid #DFD6C7; overflow: hidden; margin-bottom: 0.85rem;">
+              <div id="bar-cement" style="width: 16.6%; background: #6B553A; transition: width 0.4s ease;" title="Cement"></div>
+              <div id="bar-water" style="width: 8.0%; background: #7E6749; transition: width 0.4s ease;" title="Water"></div>
               <div id="bar-sand" style="width: 31.3%; background: #9C7838; transition: width 0.4s ease;" title="Fine Aggregate"></div>
               <div id="bar-stone" style="width: 44.1%; background: #78716C; transition: width 0.4s ease;" title="Coarse Aggregate"></div>
             </div>
@@ -224,11 +224,11 @@
             <!-- Chart Legend with Percentages -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 0.65rem; font-size: 0.82rem;">
               <div style="display: flex; align-items: center; gap: 0.4rem;">
-                <span style="width: 12px; height: 12px; background: #5C4932; display: inline-block;"></span>
+                <span style="width: 12px; height: 12px; background: #6B553A; display: inline-block;"></span>
                 <span>Cement: <strong id="pct-cement">16.6%</strong></span>
               </div>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
-                <span style="width: 12px; height: 12px; background: #6F5C3E; display: inline-block;"></span>
+                <span style="width: 12px; height: 12px; background: #7E6749; display: inline-block;"></span>
                 <span>Water: <strong id="pct-water">8.0%</strong></span>
               </div>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
@@ -244,7 +244,7 @@
 
           <!-- Mobile Swipeable Horizontal Sliding Table Container -->
           <div style="margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="font-size: 0.82rem; color: #5C4932; font-weight: 700; display: flex; align-items: center; gap: 0.45rem;">
+            <div style="font-size: 0.82rem; color: #6B553A; font-weight: 700; display: flex; align-items: center; gap: 0.45rem;">
               <i class="fa-solid fa-arrows-left-right"></i> Horizontal Table Swipe Enabled (Swipe Horizontally)
             </div>
             <div style="font-size: 0.78rem; color: #6E5F4E;">Scroll right on mobile for tolerance &amp; notes &rarr;</div>
@@ -288,16 +288,16 @@
               </tbody>
             </table>
           </div>
-          <div style="font-size: 0.82rem; color: #5C4932; margin-top: 1rem; font-style: italic;">
+          <div style="font-size: 0.82rem; color: #6B553A; margin-top: 1rem; font-style: italic;">
             * Note: These are initial volumetric trial batch estimates according to ACI 211.1 guidelines. Lab trial casting and slump verification must be executed in the KUET Concrete Materials Lab before structural casting.
           </div>
 
           <!-- Print & PDF Export Toolbar -->
           <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: flex-end; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
-            <button type="button" id="btn-print-mix" onclick="printMixBatchSheet()" class="btn btn-outline" style="border-radius: 0; background: #FBF8F2; color: #5C4932; border: 1.5px solid #5C4932; font-weight: 700; padding: 0.65rem 1.35rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+            <button type="button" id="btn-print-mix" onclick="printMixBatchSheet()" class="btn btn-outline" style="border-radius: 0; background: #FFFFFF; color: #6B553A; border: 1.5px solid #6B553A; font-weight: 700; padding: 0.65rem 1.35rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
               <i class="fa-solid fa-print"></i> Print Lab Batch Sheet
             </button>
-            <button type="button" id="btn-export-pdf" onclick="printMixBatchSheet()" class="btn btn-primary" style="border-radius: 0; background: #5C4932; color: #ffffff; font-weight: 700; padding: 0.65rem 1.35rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+            <button type="button" id="btn-export-pdf" onclick="printMixBatchSheet()" class="btn btn-primary" style="border-radius: 0; background: #6B553A; color: #ffffff; font-weight: 700; padding: 0.65rem 1.35rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
               <i class="fa-solid fa-file-pdf"></i> Export Printable Report (PDF)
             </button>
           </div>
@@ -308,7 +308,7 @@
       <div class="section-clean-head" data-animate="pop-inside" style="margin-top: 5rem;">
         <span class="section-tag">Building Codes &amp; Design Criteria</span>
         <h2 class="section-title">International Concrete Codes &amp; Specifications Directory</h2>
-        <p style="color: #5C4932; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
+        <p style="color: #6B553A; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
           Authoritative technical standards codified by the American Concrete Institute (ACI) and the Bangladesh National Building Code (BNBC).
         </p>
       </div>
@@ -436,14 +436,14 @@
       </div>
 
       <!-- Mega Gateway to 95 Government Documents Portal (Emerges from Within) -->
-      <div data-animate="pop-inside" style="background: #EDE5D7; border: 2px solid #5C4932; padding: 2.5rem; margin: 3.5rem 0; box-shadow: 6px 6px 0px rgba(92, 73, 50, 0.14);">
+      <div data-animate="pop-inside" style="background: #F6F2EA; border: 2px solid #6B553A; padding: 2.5rem; margin: 3.5rem 0; box-shadow: 6px 6px 0px rgba(92, 73, 50, 0.14);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
           <div style="max-width: 750px;">
-            <span style="background: #5C4932; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.35rem 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">NEW &bull; OFFICIAL KNOWLEDGE BASE</span>
-            <h3 style="font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1.8rem; font-weight: 900; color: #5C4932; margin-bottom: 0.5rem;">
+            <span style="background: #6B553A; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.35rem 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">NEW &bull; OFFICIAL KNOWLEDGE BASE</span>
+            <h3 style="font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1.8rem; font-weight: 900; color: #6B553A; margin-bottom: 0.5rem;">
               Civil Engineering &amp; Building Estimation Knowledge Base (95 Official Documents)
             </h3>
-            <p style="font-size: 1rem; color: #5C4932; line-height: 1.6; margin: 0;">
+            <p style="font-size: 1rem; color: #6B553A; line-height: 1.6; margin: 0;">
               Access the complete registry of 95 Government Gazettes, PWD Schedule of Rates 2022 (Civil 33 Chapters &amp; E/M 25 Subheads), BNBC 2020, RAJUK DAP 2016-2035, and the live ACI-KUET G+3 Building BOQ Calculator.
             </p>
           </div>
@@ -457,16 +457,16 @@
       <div class="section-clean-head" data-animate="slide-left" style="margin-top: 5rem;">
         <span class="section-tag">KUET Civil Engineering Archive</span>
         <h2 class="section-title">Departmental Course Manuals &amp; Estimation References</h2>
-        <p style="color: #5C4932; font-size: 1.05rem; margin-top: 0.5rem; max-width: 820px; margin-inline: auto;">
+        <p style="color: #6B553A; font-size: 1.05rem; margin-top: 0.5rem; max-width: 820px; margin-inline: auto;">
           Curated undergraduate lecture manuals, quantity estimation workbooks, and laboratory procedures from the Department of Civil Engineering, KUET. Protected by ACI Student Member Access.
         </p>
       </div>
 
       <div class="code-card-grid">
         <!-- 1. KUET CE Estimation, Costing & Rate Analysis (Slides from Left with Green Border) -->
-        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #5C4932; border-top: 4px solid #5C4932;">
+        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #6B553A; border-top: 4px solid #6B553A;">
           <div>
-            <span class="code-badge" style="background: #EDE5D7; color: #5C4932;">Departmental Course Manual</span>
+            <span class="code-badge" style="background: #F6F2EA; color: #6B553A;">Departmental Course Manual</span>
             <h3>KUET CE: Estimation, Costing &amp; Quantity Analysis Manual</h3>
             <p>
               Comprehensive practical guide to detailed quantity surveying, Bar Bending Schedule (BBS) calculations for beams, slabs, and columns, materials volumetric calculations (cement, sand, stone ballast), and PWD Schedule of Rates.
@@ -484,9 +484,9 @@
         </div>
 
         <!-- 2. KUET Concrete & Materials Testing Lab Manual (Slides from Left with Green Border) -->
-        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #5C4932; border-top: 4px solid #5C4932;">
+        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #6B553A; border-top: 4px solid #6B553A;">
           <div>
-            <span class="code-badge" style="background: #EDE5D7; color: #5C4932;">Laboratory Manual (CE 2100)</span>
+            <span class="code-badge" style="background: #F6F2EA; color: #6B553A;">Laboratory Manual (CE 2100)</span>
             <h3>KUET Materials Lab: Concrete Testing &amp; Quality Control Handbook</h3>
             <p>
               Standard operating procedures (SOP) for experiments conducted in the KUET Concrete Materials Lab: Fineness Modulus (FM) of Sylhet sand, aggregate specific gravity, absorption testing, slump test, and cylinder compressive strength.
@@ -504,9 +504,9 @@
         </div>
 
         <!-- 3. BNBC 2020 Gazetted Part 6 Structural Design (Slides from Left with Green Border) -->
-        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #5C4932; border-top: 4px solid #5C4932;">
+        <div class="code-card" data-animate="slide-left" style="border: 1.5px solid #6B553A; border-top: 4px solid #6B553A;">
           <div>
-            <span class="code-badge" style="background: #EDE5D7; color: #5C4932;">Bangladesh National Code</span>
+            <span class="code-badge" style="background: #F6F2EA; color: #6B553A;">Bangladesh National Code</span>
             <h3>BNBC 2020: Part 6 Structural Design Compendium (Gazetted)</h3>
             <p>
               Official compilation of BNBC 2020 Part 6 covering structural design standards for buildings in Bangladesh, including Wind Loads (Chapter 2), Earthquake Design (Chapter 3), Soils &amp; Foundations (Chapter 4), and Concrete (Chapter 5).
@@ -528,21 +528,21 @@
       <div class="section-clean-head" data-animate="pop-inside" style="margin-top: 5rem;">
         <span class="section-tag">Digital Engineering Toolkit</span>
         <h2 class="section-title">Civil Engineering Software Learning Roadmaps</h2>
-        <p style="color: #5C4932; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
+        <p style="color: #6B553A; font-size: 1.05rem; margin-top: 0.5rem; max-width: 800px; margin-inline: auto;">
           Curated step-by-step pathways for students to achieve industry-ready competence in computational structural modeling, finite element analysis, and building information modeling (BIM).
         </p>
       </div>
 
       <div class="software-grid">
         <!-- 1. ETABS 21 (Slides from Left, Pure English) -->
-        <div class="software-card" data-animate="slide-left" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #5C4932;">
+        <div class="software-card" data-animate="slide-left" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #6B553A;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
               <h3 style="margin: 0;">CSI ETABS 21</h3>
-              <span style="background: #EDE5D7; color: #5C4932; border: 1px solid #CFC3AE; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
+              <span style="background: #F6F2EA; color: #6B553A; border: 1px solid #DFD6C7; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
             </div>
             <div class="software-tag">High-Rise Analysis &amp; RCC Design</div>
-            <p style="font-size: 0.92rem; color: #5C4932; line-height: 1.6; margin-bottom: 1.25rem;">
+            <p style="font-size: 0.92rem; color: #6B553A; line-height: 1.6; margin-bottom: 1.25rem;">
               Primary industry software for 3D modeling of multistorey commercial towers, seismic response spectrum, wind tunnel simulations, and automated reinforcement scheduling.
             </p>
             <ul class="software-topics">
@@ -559,14 +559,14 @@
         </div>
 
         <!-- 2. CSI SAP2000 (Slides from Left, Pure English) -->
-        <div class="software-card" data-animate="slide-left" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #5C4932;">
+        <div class="software-card" data-animate="slide-left" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #6B553A;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
               <h3 style="margin: 0;">CSI SAP2000</h3>
-              <span style="background: #EDE5D7; color: #5C4932; border: 1px solid #CFC3AE; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
+              <span style="background: #F6F2EA; color: #6B553A; border: 1px solid #DFD6C7; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
             </div>
             <div class="software-tag">General FEM, Trusses &amp; Bridges</div>
-            <p style="font-size: 0.92rem; color: #5C4932; line-height: 1.6; margin-bottom: 1.25rem;">
+            <p style="font-size: 0.92rem; color: #6B553A; line-height: 1.6; margin-bottom: 1.25rem;">
               Finite element powerhouse for arbitrary 2D/3D civil geometries: space trusses, cable-stayed spans, culverts, transmission towers, and industrial precast frames.
             </p>
             <ul class="software-topics">
@@ -583,14 +583,14 @@
         </div>
 
         <!-- 3. CSI SAFE (Slides from Right, Pure English) -->
-        <div class="software-card" data-animate="slide-right" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #5C4932;">
+        <div class="software-card" data-animate="slide-right" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #6B553A;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
               <h3 style="margin: 0;">CSI SAFE</h3>
-              <span style="background: #EDE5D7; color: #5C4932; border: 1px solid #CFC3AE; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
+              <span style="background: #F6F2EA; color: #6B553A; border: 1px solid #DFD6C7; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
             </div>
             <div class="software-tag">Foundations, Footings &amp; Slabs</div>
-            <p style="font-size: 0.92rem; color: #5C4932; line-height: 1.6; margin-bottom: 1.25rem;">
+            <p style="font-size: 0.92rem; color: #6B553A; line-height: 1.6; margin-bottom: 1.25rem;">
               Specialized tool for foundation engineering, mat/raft foundations, pile caps, subgrade soil spring stiffness distribution, and punching shear design.
             </p>
             <ul class="software-topics">
@@ -607,14 +607,14 @@
         </div>
 
         <!-- 4. AutoCAD & Detailing (Slides from Right, Pure English) -->
-        <div class="software-card" data-animate="slide-right" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #5C4932;">
+        <div class="software-card" data-animate="slide-right" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 0; border: 1.5px solid #6B553A;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
               <h3 style="margin: 0;">AutoCAD Structural Drafting</h3>
-              <span style="background: #EDE5D7; color: #5C4932; border: 1px solid #CFC3AE; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
+              <span style="background: #F6F2EA; color: #6B553A; border: 1px solid #DFD6C7; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; font-family: 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;">Zero to Pro &bull; Beginner to Pro</span>
             </div>
             <div class="software-tag">Engineering Working Drawings &amp; Rebar Schedules</div>
-            <p style="font-size: 0.92rem; color: #5C4932; line-height: 1.6; margin-bottom: 1.25rem;">
+            <p style="font-size: 0.92rem; color: #6B553A; line-height: 1.6; margin-bottom: 1.25rem;">
               The foundation of site communication. Mastery in structural layout plans, beam schedules, column rebar bend diagrams, and bar bending schedule (BBS) calculation.
             </p>
             <ul class="software-topics">
@@ -636,13 +636,13 @@
 
   <!-- Member Access Verification Modal (Protected Engineering Library) -->
   <div id="member-gate-modal" class="member-modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
-    <div class="member-modal-card" style="background: #FBF8F2; width: 100%; max-width: 520px; border: 2px solid #5C4932; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border-radius: 0;">
-      <div class="member-modal-header" style="background: #EDE5D7; border-bottom: 1.5px solid #CFC3AE; padding: 1.25rem 1.75rem; display: flex; align-items: center; justify-content: space-between;">
+    <div class="member-modal-card" style="background: #FFFFFF; width: 100%; max-width: 520px; border: 2px solid #6B553A; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border-radius: 0;">
+      <div class="member-modal-header" style="background: #F6F2EA; border-bottom: 1.5px solid #DFD6C7; padding: 1.25rem 1.75rem; display: flex; align-items: center; justify-content: space-between;">
         <div style="display: flex; align-items: center; gap: 0.75rem;">
           <img src="images/aci-kuet-official-logo.webp" alt="ACI KUET" style="height: 38px; width: auto;">
           <div>
-            <h4 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #5C4932;">Member Access Verification</h4>
-            <div style="font-size: 0.75rem; color: #5C4932; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">ACI Student Chapter &bull; KUET</div>
+            <h4 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #6B553A;">Member Access Verification</h4>
+            <div style="font-size: 0.75rem; color: #6B553A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">ACI Student Chapter &bull; KUET</div>
           </div>
         </div>
         <button type="button" onclick="closeMemberGateModal()" style="background: none; border: none; font-size: 1.35rem; color: #6E5F4E; cursor: pointer; padding: 0.25rem;">
@@ -652,20 +652,20 @@
       
       <div class="member-modal-body" style="padding: 2rem 1.75rem 1.5rem;">
         <p style="font-size: 0.95rem; color: #3F342A; line-height: 1.6; margin-bottom: 1.5rem;">
-          The selected technical document (<strong id="modal-target-doc-name" style="color: #5C4932;">Manual</strong>) is reserved for verified student members of the <strong>ACI Student Chapter at KUET</strong>. Enter your student roll or Member ID to unlock.
+          The selected technical document (<strong id="modal-target-doc-name" style="color: #6B553A;">Manual</strong>) is reserved for verified student members of the <strong>ACI Student Chapter at KUET</strong>. Enter your student roll or Member ID to unlock.
         </p>
 
         <form id="member-verify-form" onsubmit="handleMemberVerification(event)">
           <div style="margin-bottom: 1.25rem;">
-            <label style="display: block; font-size: 0.88rem; font-weight: 700; color: #5C4932; margin-bottom: 0.4rem;">KUET Student Roll or ACI Member ID *</label>
+            <label style="display: block; font-size: 0.88rem; font-weight: 700; color: #6B553A; margin-bottom: 0.4rem;">KUET Student Roll or ACI Member ID *</label>
             <input type="text" id="member-input-roll" class="verify-input" style="width: 100%; border-radius: 0;" placeholder="e.g. 2301044 or 2301045" required>
           </div>
           <div style="margin-bottom: 1.25rem;">
-            <label style="display: block; font-size: 0.88rem; font-weight: 700; color: #5C4932; margin-bottom: 0.4rem;">Access Passkey *</label>
+            <label style="display: block; font-size: 0.88rem; font-weight: 700; color: #6B553A; margin-bottom: 0.4rem;">Access Passkey *</label>
             <input type="password" id="member-input-pass" class="verify-input" style="width: 100%; border-radius: 0;" placeholder="Default passkey: aci2026 or your roll" required>
           </div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.88rem; color: #57493B;">
-            <input type="checkbox" id="member-remember" checked style="accent-color: #5C4932; cursor: pointer;">
+            <input type="checkbox" id="member-remember" checked style="accent-color: #6B553A; cursor: pointer;">
             <label for="member-remember" style="cursor: pointer;">Remember access on this browser (Persistent Session)</label>
           </div>
           <div id="member-verify-error" style="display: none; color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 0.65rem 0.85rem; font-size: 0.85rem; margin-bottom: 1rem; font-weight: 600;"></div>
@@ -675,8 +675,8 @@
         </form>
       </div>
 
-      <div style="background: #F3ECE0; border-top: 1px solid #DDD3C1; padding: 1rem 1.75rem; font-size: 0.82rem; color: #6E5F4E; text-align: center;">
-        Need credentials? Apply via <a href="about-membership.html" style="color: #5C4932; font-weight: 700;">Student Membership</a> or email <strong>aci.kuet.student.chapter@gmail.com</strong>
+      <div style="background: #F9F6F0; border-top: 1px solid #EAE3D6; padding: 1rem 1.75rem; font-size: 0.82rem; color: #6E5F4E; text-align: center;">
+        Need credentials? Apply via <a href="about-membership.html" style="color: #6B553A; font-weight: 700;">Student Membership</a> or email <strong>aci.kuet.student.chapter@gmail.com</strong>
       </div>
     </div>
   </div>
@@ -688,9 +688,9 @@
         <div class="footer-left-club-intro">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
             <img loading="lazy" decoding="async" src="images/aci-kuet-official-logo-small.webp" alt="ACI KUET Logo" style="height: 52px; width: auto; object-fit: contain;">
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #5C4932;">ACI KUET Student Chapter</h3>
+            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #6B553A;">ACI KUET Student Chapter</h3>
           </div>
-          <p style="color: #5C4932; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
+          <p style="color: #6B553A; font-weight: 500; font-size: 0.95rem; line-height: 1.75;">
             The ACI KUET Student Chapter brings civil engineering students together for concrete testing, design competitions and industry visits in Khulna, Bangladesh.
           </p>
           <div class="footer-social-row">
@@ -733,8 +733,8 @@
           <div>
             <h4 class="footer-col-title">Department address</h4>
             <div class="footer-location-block">
-              <i class="fa-solid fa-location-dot" style="color: #5C4932; font-size: 1.15rem; margin-top: 3px;"></i>
-              <p style="color: #5C4932; font-size: 0.92rem; line-height: 1.6; font-weight: 500;">
+              <i class="fa-solid fa-location-dot" style="color: #6B553A; font-size: 1.15rem; margin-top: 3px;"></i>
+              <p style="color: #6B553A; font-size: 0.92rem; line-height: 1.6; font-weight: 500;">
                 Department of Civil Engineering<br>
                 Khulna University of Engineering &amp; Technology (KUET)<br>
                 Teligati, Khulna-9203, Bangladesh.
